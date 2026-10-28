@@ -992,6 +992,12 @@ msgstr "Could not open Google AI Mode in the browser"
 msgid "Extensión"
 msgstr "Extension"
 
+msgid "Recomendados"
+msgstr "Recommended"
+
+msgid "Cargando sugerencias..."
+msgstr "Loading recommendations..."
+
 #: appinstall/src/ui/windows/main_window.py:968
 msgid "Explorar"
 msgstr "Explore"

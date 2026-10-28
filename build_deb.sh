@@ -60,6 +60,7 @@ cp -r src/ appinstall/usr/share/appinstall/
 cp start.py appinstall/usr/share/appinstall/
 cp styles.css appinstall/usr/share/appinstall/
 cp appimage.png appinstall/usr/share/appinstall/
+cp recommendations.json appinstall/usr/share/appinstall/
 
 # Sincronizar archivos de integración del sistema
 mkdir -p appinstall/usr/share/applications/

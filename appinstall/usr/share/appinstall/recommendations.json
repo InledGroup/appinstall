@@ -1,226 +1,230 @@
 {
   "_format": {
-    "description": "Recomendaciones curadas que se muestran en el inicio de AppInstall. Se publica en el repositorio: basta con editar este archivo para cambiar las secciones del inicio, sin tocar código. Se renderiza tantas secciones como haya en 'sections'.",
-    "sections": "Lista de secciones. Cada una lleva title (obligatorio), desc (opcional) y apps.",
-    "app.name": "Identificador del paquete: app-id de Flatpak, nombre del paquete del sistema/AUR, id de Pulsar Store o uuid de la extensión GNOME.",
-    "app.source": "Una de: flatpak | apt | pacman | aur | dnf | snap | pulsar | gnome-extension",
-    "app.display_name": "Nombre a mostrar (opcional).",
-    "app.desc": "Descripción corta (opcional).",
-    "app.icon": "URL (o ruta local, o nombre simbólico) del icono. TIENE PRIORIDAD: si lo indicas aquí se usa tal cual y no se resuelve automáticamente (ni Flathub, ni el catálogo de Pulsar Store, ni extensions.gnome.org).",
-    "app.distros": "Lista opcional de IDs de distro (ID de /etc/os-release) o ['any']. La app solo se muestra en esas distros. Ej.: ['debian'] para apt, ['arch'] para AUR.",
-    "filtro": "Cada app se muestra solo si este equipo puede instalarla de verdad: la fuente tiene que existir (flatpak/apt/pacman/...) y la distro tiene que coincidir. Si una sección queda vacía, no se pinta."
+    "description": "Curated recommendations shown on AppInstall home screen. Published in the repository: edit this file to update home sections without touching code. Each entry in 'sections' is rendered as a section.",
+    "sections": "List of sections. Each contains title (required), desc (optional), and apps.",
+    "app.name": "Package identifier: Flatpak app-id, system/AUR package name, Pulsar Store id, or GNOME extension uuid.",
+    "app.source": "One of: flatpak | apt | pacman | aur | dnf | snap | pulsar | gnome-extension",
+    "app.display_name": "Display name (optional).",
+    "app.desc": "Short description (optional).",
+    "app.icon": "URL (or local path, or symbolic name) of the icon. Takes priority: if set here it is used as-is and won't be queried from Flathub, Pulsar Store, or extensions.gnome.org.",
+    "app.distros": "Optional list of distro IDs (from /etc/os-release ID) or ['any']. The app is only shown on those distros. E.g. ['debian'] for apt, ['arch'] for AUR.",
+    "filter": "Each app is only displayed if this host can actually install it: package source must exist and distro must match. If a section becomes empty, it is hidden."
   },
   "sections": [
     {
-      "title": "Apps imprescindibles",
-      "desc": "Lo esencial para empezar, desde Flathub",
+      "title": "Essential Apps",
+      "desc": "The essentials to get started, from Flathub",
       "apps": [
         {
           "name": "org.mozilla.firefox",
           "source": "flatpak",
           "display_name": "Firefox",
-          "desc": "Navegador web rápido y respetuoso con tu privacidad",
+          "desc": "Fast and privacy-respecting web browser",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.mozilla.firefox.png"
         },
         {
           "name": "org.libreoffice.LibreOffice",
           "source": "flatpak",
           "display_name": "LibreOffice",
-          "desc": "Suite de oficina completa: documentos, hojas de cálculo y presentaciones",
+          "desc": "Complete office suite: documents, spreadsheets, and presentations",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.libreoffice.LibreOffice.png"
         },
         {
           "name": "org.videolan.VLC",
           "source": "flatpak",
           "display_name": "VLC",
-          "desc": "Reproductor de vídeo y audio que lee casi todo",
+          "desc": "Multimedia player that plays almost everything",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.videolan.VLC.png"
         },
         {
           "name": "org.gimp.GIMP",
           "source": "flatpak",
           "display_name": "GIMP",
-          "desc": "Editor de imágenes profesional y libre",
+          "desc": "Professional free and open-source image editor",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.gimp.GIMP.png"
         },
         {
           "name": "com.spotify.Client",
           "source": "flatpak",
           "display_name": "Spotify",
-          "desc": "Tu música, tus podcasts y tus listas de reproducción",
+          "desc": "Music, podcasts, and playlists",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.spotify.Client.png"
         },
         {
           "name": "org.telegram.desktop",
           "source": "flatpak",
           "display_name": "Telegram",
-          "desc": "Mensajería rápida, segura y sincronizada",
+          "desc": "Fast, secure, and synchronized messaging",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.telegram.desktop.png"
         }
       ]
     },
     {
-      "title": "Lo mejor de la semana",
-      "desc": "Novedades y apps que merece la pena probar",
+      "title": "Best of the Week",
+      "desc": "Trending and noteworthy apps to try",
       "apps": [
         {
           "name": "org.blender.Blender",
           "source": "flatpak",
           "display_name": "Blender",
-          "desc": "Modelado, animación y renderizado 3D",
+          "desc": "3D modeling, animation, and rendering",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.blender.Blender.png"
         },
         {
           "name": "com.obsproject.Studio",
           "source": "flatpak",
           "display_name": "OBS Studio",
-          "desc": "Graba y retransmite tu pantalla en directo",
+          "desc": "Live stream and record your screen",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.obsproject.Studio.png"
         },
         {
           "name": "org.inkscape.Inkscape",
           "source": "flatpak",
           "display_name": "Inkscape",
-          "desc": "Editor de gráficos vectoriales",
+          "desc": "Vector graphics editor",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.inkscape.Inkscape.png"
         },
         {
           "name": "com.github.tchx84.Flatseal",
           "source": "flatpak",
           "display_name": "Flatseal",
-          "desc": "Gestiona los permisos de tus apps de Flatpak",
+          "desc": "Manage Flatpak app permissions",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.github.tchx84.Flatseal.png"
         },
         {
           "name": "io.bassi.Beaker",
           "source": "flatpak",
           "display_name": "Beaker Browser",
-          "desc": "Navegador descentralizado para la web peer-to-peer",
+          "desc": "Peer-to-peer web browser",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.bassi.Beaker.png"
         },
         {
           "name": "dev.geopjr.Tuba",
           "source": "flatpak",
           "display_name": "Tuba",
-          "desc": "Cliente de redes sociales federadas para GNOME",
+          "desc": "Federated social web client for GNOME",
           "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/dev.geopjr.Tuba.png"
         }
       ]
     },
     {
-      "title": "Extensiones para GNOME",
-      "desc": "Personaliza tu escritorio (solo se muestran en GNOME)",
+      "title": "GNOME Extensions",
+      "desc": "Customize your desktop (only shown on GNOME)",
       "apps": [
         {
           "name": "dash-to-dock@micxgx.gmail.com",
           "source": "gnome-extension",
           "display_name": "Dash to Dock",
-          "desc": "Convierte el dock de GNOME en un dock permanente y configurable"
+          "desc": "Turns the GNOME dash into a configurable dock",
+          "icon": "https://extensions.gnome.org/extension-data/icons/icon_307_2.png"
         },
         {
           "name": "blur-my-shell@aunetx",
           "source": "gnome-extension",
           "display_name": "Blur my Shell",
-          "desc": "Añade desenfoque elegante a los elementos del escritorio"
+          "desc": "Adds elegant blur effects to GNOME Shell UI",
+          "icon": "https://extensions.gnome.org/extension-data/icons/icon_3193_QedHJZY.png"
         },
         {
           "name": "clipboard-indicator@tudmotu.com",
           "source": "gnome-extension",
           "display_name": "Clipboard Indicator",
-          "desc": "Guarda tu portapapeles para volver a usar lo que copiaste antes"
+          "desc": "Clipboard manager for your top panel",
+          "icon": "https://extensions.gnome.org/extension-data/icons/icon_779_cGrEoF7.png"
         },
         {
           "name": "gsconnect@andyholmes.github.io",
           "source": "gnome-extension",
           "display_name": "GSConnect",
-          "desc": "Conecta tu móvil con el escritorio (KDE Connect para GNOME)"
+          "desc": "Integrate your mobile device with GNOME Desktop",
+          "icon": "https://extensions.gnome.org/extension-data/icons/icon_1319_VlYFTP0.png"
         }
       ]
     },
     {
-      "title": "De los repositorios del sistema",
-      "desc": "Paquetes nativos, ligeros y actualizados con el propio sistema",
+      "title": "System Repositories",
+      "desc": "Native packages, lightweight and system-updated",
       "apps": [
         {
           "name": "gimp",
           "source": "apt",
           "display_name": "GIMP",
-          "desc": "Editor de imágenes nativo de los repositorios",
+          "desc": "Native image editor from system repositories",
           "distros": ["debian", "ubuntu", "pulsar", "pulsaros", "linuxmint", "pop"]
         },
         {
           "name": "vlc",
           "source": "apt",
           "display_name": "VLC",
-          "desc": "Reproductor multimedia nativo",
+          "desc": "Native multimedia player",
           "distros": ["debian", "ubuntu", "pulsar", "pulsaros", "linuxmint", "pop"]
         },
         {
           "name": "htop",
           "source": "apt",
           "display_name": "htop",
-          "desc": "Monitor de procesos para la terminal",
+          "desc": "Terminal process viewer and system monitor",
           "distros": ["debian", "ubuntu", "pulsar", "pulsaros", "linuxmint", "pop"]
         },
         {
           "name": "neofetch",
           "source": "pacman",
           "display_name": "Neofetch",
-          "desc": "Muestra la información del sistema con estilo",
+          "desc": "Fast, highly customizable system info script",
           "distros": ["arch", "artix", "endeavouros", "manjaro"]
         },
         {
           "name": "git",
           "source": "pacman",
           "display_name": "Git",
-          "desc": "Control de versiones, imprescindible para programar",
+          "desc": "Fast, scalable distributed revision control system",
           "distros": ["arch", "artix", "endeavouros", "manjaro"]
         }
       ]
     },
     {
-      "title": "Solo para Arch",
-      "desc": "Compiladas desde el AUR, disponibles solo en sistemas Arch",
+      "title": "Arch Linux Specials",
+      "desc": "AUR packages, available on Arch-based distributions",
       "apps": [
         {
           "name": "visual-studio-code-bin",
           "source": "aur",
           "display_name": "Visual Studio Code",
-          "desc": "Editor de código ligero y extensible",
+          "desc": "Code editing redefined: lightweight and extensible",
           "distros": ["arch", "artix", "endeavouros", "manjaro"]
         },
         {
           "name": "google-chrome",
           "source": "aur",
           "display_name": "Google Chrome",
-          "desc": "Navegador de Google",
+          "desc": "The web browser from Google",
           "distros": ["arch", "artix", "endeavouros", "manjaro"]
         },
         {
           "name": "spotify",
           "source": "aur",
           "display_name": "Spotify",
-          "desc": "Cliente de Spotify empaquetado para Arch",
+          "desc": "Spotify client packaged for Arch Linux",
           "distros": ["arch", "artix", "endeavouros", "manjaro"]
         }
       ]
     },
     {
-      "title": "Extras de Pulsar Store",
-      "desc": "Paquetes y complementos curados por Pulsar OS",
+      "title": "Pulsar Store Extras",
+      "desc": "Curated packages and addons for Pulsar OS",
       "apps": [
         {
           "name": "pulsar",
           "source": "pulsar",
           "display_name": "Pulsar",
-          "desc": "Editor de código abierto y colaborativo, sucesor de Atom",
+          "desc": "A modern, hackable and community-driven text editor",
           "type": "app"
         },
         {
           "name": "sayri-assistant",
           "source": "pulsar",
           "display_name": "Sayri",
-          "desc": "Asistente inteligente integrado de Pulsar OS",
+          "desc": "Integrated intelligent assistant for Pulsar OS",
           "type": "sayri_skill"
         }
       ]

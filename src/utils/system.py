@@ -4,7 +4,8 @@ import socket
 import subprocess
 import webbrowser
 import re
-from gi.repository import Gtk, Gdk
+import threading
+from gi.repository import Gtk, Gdk, GLib
 
 def get_gnome_shell_version() -> str:
     """Detect the current GNOME Shell major version (e.g., '50', '47')."""
@@ -197,10 +198,26 @@ def get_safe_window_size(default_width, default_height, scale_factor=0.8):
     
     return default_width, default_height
 
+def find_cached_icon(package_id: str) -> str:
+    """Devuelve la ruta al icono en caché si ya existe en disco, o cadena vacía si no existe."""
+    if not package_id:
+        return ""
+    cache_dir = os.path.expanduser("~/.cache/appinstall/icons")
+    safe_filename = "".join([c if c.isalnum() or c in ".-_" else "_" for c in package_id])
+    for candidate_ext in [".png", ".svg", ".gif", ".jpg", ".jpeg", ".webp", ".ico"]:
+        candidate = os.path.join(cache_dir, f"{safe_filename}{candidate_ext}")
+        if os.path.exists(candidate) and os.path.getsize(candidate) > 0:
+            return candidate
+    return ""
+
 def get_cached_icon(icon_url: str, package_id: str) -> str:
     """Descarga un icono de forma segura (PNG, SVG, GIF, JPG, ICO, WebP) y lo guarda en caché local."""
     if not icon_url:
         return ""
+    cached = find_cached_icon(package_id)
+    if cached:
+        return cached
+
     import urllib.parse
     import requests
     
@@ -208,12 +225,6 @@ def get_cached_icon(icon_url: str, package_id: str) -> str:
     os.makedirs(cache_dir, exist_ok=True)
     
     safe_filename = "".join([c if c.isalnum() or c in ".-_" else "_" for c in package_id])
-    
-    # Check if already cached with any supported extension
-    for candidate_ext in [".png", ".svg", ".gif", ".jpg", ".jpeg", ".webp", ".ico"]:
-        candidate = os.path.join(cache_dir, f"{safe_filename}{candidate_ext}")
-        if os.path.exists(candidate) and os.path.getsize(candidate) > 0:
-            return candidate
         
     try:
         r = requests.get(icon_url, headers={"User-Agent": "AppInstall/1.0"}, timeout=6)
@@ -240,20 +251,79 @@ def get_cached_icon(icon_url: str, package_id: str) -> str:
         
     return ""
 
+_icon_download_executor = None
+_icon_download_lock = threading.Lock()
+_pending_icon_callbacks = {}
+
+def _get_icon_download_executor():
+    global _icon_download_executor
+    if _icon_download_executor is None:
+        from concurrent.futures import ThreadPoolExecutor
+        _icon_download_executor = ThreadPoolExecutor(max_workers=8, thread_name_prefix="IconDownload")
+    return _icon_download_executor
+
+def _apply_icon_file_to_image(img, file_path, size):
+    try:
+        import gi
+        gi.require_version('GdkPixbuf', '2.0')
+        from gi.repository import GdkPixbuf, Gdk
+        pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(file_path, size, size, True)
+        tex = Gdk.Texture.new_for_pixbuf(pix)
+        img.set_from_paintable(tex)
+        img.set_pixel_size(size)
+    except Exception:
+        try:
+            img.set_from_file(file_path)
+            img.set_pixel_size(size)
+        except Exception:
+            pass
+
+def queue_icon_download(icon_url: str, package_id: str, callback):
+    """Descarga un icono en segundo plano y ejecuta callback(local_path) en el hilo principal de GTK."""
+    if not icon_url:
+        return
+    key = (icon_url, package_id)
+    with _icon_download_lock:
+        if key in _pending_icon_callbacks:
+            _pending_icon_callbacks[key].append(callback)
+            return
+        _pending_icon_callbacks[key] = [callback]
+
+    def _worker():
+        local_path = ""
+        try:
+            local_path = get_cached_icon(icon_url, package_id)
+        except Exception:
+            pass
+        with _icon_download_lock:
+            cbs = _pending_icon_callbacks.pop(key, [])
+        if local_path:
+            for cb in cbs:
+                try:
+                    GLib.idle_add(cb, local_path)
+                except Exception:
+                    pass
+
+    executor = _get_icon_download_executor()
+    executor.submit(_worker)
+
 def create_app_icon_widget(icon_path_or_url_or_name: str, size: int = 44, fallback: str = "system-software-install-symbolic", package_id: str = "app") -> Gtk.Widget:
-    """Creates a GTK4 widget properly rendering SVG, GIF, PNG, JPG, WebP, ICO, or symbolic icon strictly constrained to size x size."""
+    """Creates a GTK4 widget properly rendering SVG, GIF, PNG, JPG, WebP, ICO, or symbolic icon strictly constrained to size x size without freezing the UI."""
     import gi
     gi.require_version('GdkPixbuf', '2.0')
     from gi.repository import GdkPixbuf, Gdk
 
     path = icon_path_or_url_or_name
+    needs_async = False
     if path and (path.startswith("http://") or path.startswith("https://")):
-        cached = get_cached_icon(path, package_id)
+        cached = find_cached_icon(package_id)
         if cached and os.path.exists(cached):
             path = cached
+        else:
+            needs_async = True
 
     widget = None
-    if path and os.path.isfile(path):
+    if not needs_async and path and os.path.isfile(path):
         try:
             pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, size, size, True)
             tex = Gdk.Texture.new_for_pixbuf(pix)
@@ -269,10 +339,13 @@ def create_app_icon_widget(icon_path_or_url_or_name: str, size: int = 44, fallba
                 pass
 
     if widget is None:
-        icon_name = path if (path and not os.path.isabs(path) and not path.startswith("http")) else fallback
+        icon_name = path if (not needs_async and path and not os.path.isabs(path) and not path.startswith("http")) else fallback
         img = Gtk.Image.new_from_icon_name(icon_name)
         img.set_pixel_size(size)
         widget = img
+
+    if needs_async and path:
+        queue_icon_download(path, package_id, lambda local_path, i=widget, s=size: _apply_icon_file_to_image(i, local_path, s))
 
     box = Gtk.Box()
     box.set_size_request(size, size)

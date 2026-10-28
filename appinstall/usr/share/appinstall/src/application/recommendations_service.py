@@ -8,6 +8,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+from src.infrastructure.services.localization import _
 
 # Icono por defecto del catálogo de Pulsar Store (mismo patrón que usa el
 # adaptador cuando un paquete no trae icono propio)
@@ -158,7 +159,7 @@ class RecommendationsService:
             req = urllib.request.Request(
                 f"https://extensions.gnome.org/extension-query/?search={query}",
                 headers={"User-Agent": "AppInstall/1.0"})
-            with urllib.request.urlopen(req, timeout=5) as resp:
+            with urllib.request.urlopen(req, timeout=2) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             for ext in data.get("extensions", []):
                 if ext.get("uuid") == uuid:
@@ -226,8 +227,8 @@ class RecommendationsService:
             if not apps:
                 continue
             sections.append({
-                "title": str(entry.get("title") or _("Recomendados")),
-                "desc": str(entry.get("desc") or entry.get("description") or ""),
+                "title": str(entry.get("title_en") or entry.get("title") or _("Recomendados")),
+                "desc": str(entry.get("desc_en") or entry.get("desc") or entry.get("description") or ""),
                 "apps": apps,
             })
         return self.enrich_icons(sections)
