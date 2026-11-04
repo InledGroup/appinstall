@@ -426,6 +426,7 @@ class PackageDetailsWidget(Gtk.Box):
         desc_section.append(desc_title)
         
         desc_text = Gtk.Label(label=clean_html(info.get('description', '')), xalign=0)
+        desc_text.add_css_class("card-body-text")
         desc_text.set_wrap(True)
         desc_text.set_max_width_chars(60)
         desc_section.append(desc_text)
@@ -542,16 +543,24 @@ class PackageDetailsWidget(Gtk.Box):
         details_grid.set_row_spacing(10)
         
         # Package size
-        details_grid.attach(Gtk.Label(label=_("Tamaño instalado"), xalign=1), 0, 0, 1, 1)
-        details_grid.attach(Gtk.Label(label=info.get('size', 'N/A'), xalign=0), 1, 0, 1, 1)
+        k_size = Gtk.Label(label=_("Tamaño instalado"), xalign=1)
+        k_size.add_css_class("details-key-label")
+        v_size = Gtk.Label(label=info.get('size', 'N/A'), xalign=0)
+        v_size.add_css_class("details-val-label")
+        details_grid.attach(k_size, 0, 0, 1, 1)
+        details_grid.attach(v_size, 1, 0, 1, 1)
         
         # Package format
         ext = "N/A"
         if 'ext' in info: ext = info['ext']
         if info.get('source') in ['flatpak', 'snap', 'aur', 'brew']:
             ext = info['source']
-        details_grid.attach(Gtk.Label(label=_("Formato"), xalign=1), 0, 1, 1, 1)
-        details_grid.attach(Gtk.Label(label=ext.upper(), xalign=0), 1, 1, 1, 1)
+        k_fmt = Gtk.Label(label=_("Formato"), xalign=1)
+        k_fmt.add_css_class("details-key-label")
+        v_fmt = Gtk.Label(label=ext.upper(), xalign=0)
+        v_fmt.add_css_class("details-val-label")
+        details_grid.attach(k_fmt, 0, 1, 1, 1)
+        details_grid.attach(v_fmt, 1, 1, 1, 1)
 
         # Dependencies
         deps = info.get('dependencies', [])
@@ -565,11 +574,14 @@ class PackageDetailsWidget(Gtk.Box):
         else:
             display_deps = _("Ninguna")
             
+        k_deps = Gtk.Label(label=_("Dependencias"), xalign=1)
+        k_deps.add_css_class("details-key-label")
         deps_label = Gtk.Label(label=display_deps, xalign=0)
+        deps_label.add_css_class("details-val-label")
         deps_label.set_wrap(True)
         deps_label.set_max_width_chars(45)
         
-        details_grid.attach(Gtk.Label(label=_("Dependencias"), xalign=1), 0, 2, 1, 1)
+        details_grid.attach(k_deps, 0, 2, 1, 1)
         details_grid.attach(deps_label, 1, 2, 1, 1)
         
         details_card.append(details_grid)

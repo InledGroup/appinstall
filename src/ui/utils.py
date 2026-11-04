@@ -11,34 +11,32 @@ def load_css():
     
     # CSS adaptativo moderno para GNOME / Libadwaita (Soporte perfecto Modo Claro y Oscuro)
     css_data = """
-    /* La ventana no pinta su propio fondo: así el tema del sistema (y el
-       blur de blur-my-shell) se aplican detrás del contenido. Los widgets
-       y botones de abajo sí mantienen los estilos de la app. */
+    /* Fondo esmerilado que permite el desenfoque de blur-my-shell / liquid-glass
+       pero con suficiente densidad para garantizar contraste óptimo en modos claro y oscuro */
     .main-window {
-        background-color: transparent;
+        background-color: alpha(@window_bg_color, 0.90);
         color: @window_fg_color;
     }
 
     .main-window .background,
     .main-window > .background {
-        background-color: transparent;
+        background-color: alpha(@window_bg_color, 0.90);
     }
     
     .header-bar {
         background-color: transparent;
-        border-bottom: 1px solid alpha(currentColor, 0.08);
+        border-bottom: 1px solid alpha(currentColor, 0.10);
     }
     
-    /* Fondo casi transparente: solo un punto más oscuro que el fondo del
-       sistema (que deja ver el blur) más el borde, para diferenciarla. */
+    /* Tarjetas con contraste nítido y transparencia sutil estilo macOS Liquid Glass */
     .card {
-        background-color: alpha(@card_bg_color, 0.22);
+        background-color: alpha(@card_bg_color, 0.65);
         color: @card_fg_color;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 18px;
         margin: 6px;
-        border: 1px solid alpha(currentColor, 0.08);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        border: 1px solid alpha(currentColor, 0.12);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
     
     .title-label {
@@ -49,7 +47,26 @@ def load_css():
     
     .subtitle-label {
         font-size: 0.9em;
-        color: alpha(currentColor, 0.6);
+        color: alpha(currentColor, 0.75);
+        font-weight: 500;
+    }
+
+    .card-body-text {
+        color: @card_fg_color;
+        font-size: 0.95em;
+        line-height: 1.4;
+    }
+
+    .details-key-label {
+        font-weight: 700;
+        color: alpha(currentColor, 0.75);
+        font-size: 0.92em;
+    }
+
+    .details-val-label {
+        font-weight: 600;
+        color: @card_fg_color;
+        font-size: 0.95em;
     }
     
     .action-button {
@@ -247,13 +264,14 @@ def load_css():
     
     /* Barra lateral */
     .sidebar-container {
-        background-color: alpha(currentColor, 0.025);
-        border-right: 1px solid alpha(currentColor, 0.08);
+        background-color: alpha(currentColor, 0.04);
+        border-right: 1px solid alpha(currentColor, 0.12);
     }
 
     .sidebar-container label {
         color: @window_fg_color;
-        font-weight: 500;
+        font-weight: 600;
+        font-size: 0.95em;
     }
 
     .sidebar-container image {
@@ -263,27 +281,32 @@ def load_css():
     .sidebar-container row {
         border-radius: 8px;
         margin-bottom: 3px;
-        padding: 4px 6px;
+        padding: 6px 8px;
         transition: background-color 0.15s;
     }
 
+    .sidebar-container row:hover {
+        background-color: alpha(currentColor, 0.08);
+    }
+
     .sidebar-container row:selected {
-        background-color: alpha(#0a84ff, 0.16);
+        background-color: #007aff !important;
     }
 
     .sidebar-container row:selected label {
-        color: #0a84ff;
-        font-weight: 600;
+        color: #ffffff !important;
+        font-weight: 700 !important;
     }
 
     .sidebar-container row:selected image {
-        color: #0a84ff;
+        color: #ffffff !important;
     }
     
     .sidebar-search {
         border-radius: 10px;
         margin-bottom: 8px;
-        background-color: alpha(currentColor, 0.05);
+        background-color: alpha(currentColor, 0.08);
+        color: @window_fg_color;
     }
     
     .screenshot-image {
@@ -298,8 +321,8 @@ def load_css():
     }
 
     .bottom-status-bar {
-        background-color: alpha(@card_bg_color, 0.3);
-        border-top: 1px solid alpha(currentColor, 0.08);
+        background-color: alpha(@card_bg_color, 0.4);
+        border-top: 1px solid alpha(currentColor, 0.10);
         padding: 6px 14px 10px 14px;
     }
 
@@ -313,7 +336,7 @@ def load_css():
     .status-log-label {
         font-family: monospace;
         font-size: 0.85em;
-        color: alpha(currentColor, 0.65);
+        color: alpha(currentColor, 0.75);
     }
 
     .bottom-progress-bar {
@@ -323,8 +346,8 @@ def load_css():
     }
     
     .meta-row-container {
-        border-top: 1px solid alpha(currentColor, 0.08);
-        border-bottom: 1px solid alpha(currentColor, 0.08);
+        border-top: 1px solid alpha(currentColor, 0.12);
+        border-bottom: 1px solid alpha(currentColor, 0.12);
         padding-top: 12px;
         padding-bottom: 12px;
         margin-top: 8px;
@@ -352,11 +375,11 @@ def load_css():
 
     .meta-column-label {
         font-size: 11px;
-        font-weight: 600;
-        color: alpha(currentColor, 0.55);
+        font-weight: 700;
+        color: alpha(currentColor, 0.75);
         margin-top: 2px;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
     }
 
     .scrolling-text-container {
