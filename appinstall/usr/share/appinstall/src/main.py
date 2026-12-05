@@ -305,6 +305,10 @@ def main():
     arg = sys.argv[1]
     arg_lower = arg.lower()
 
+    # App Store frontend shortcuts
+    if arg_lower in ('--store', '-s', 'appstore', 'app-store'):
+        return handle_cli_args([sys.argv[0], 'store'])
+
     # CLI commands and flags
     if arg_lower in COMMANDS or arg in ('-h', '--help', 'help', '--version', '-V') or arg_lower in ('-h', '--help', 'help', '--version', '-v', 'version', '--uninstall'):
         return handle_cli_args(sys.argv)

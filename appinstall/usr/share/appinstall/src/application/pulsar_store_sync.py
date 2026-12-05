@@ -122,14 +122,10 @@ class PulsarStoreSync:
 
     @staticmethod
     def _version_newer(v1: str, v2: str) -> bool:
-        """Simple version comparison: returns True if v1 > v2."""
+        """True when v1 is newer than v2 (Pulsar Repo version ordering)."""
+        from src.infrastructure.repos.repo_format import is_newer
+
         try:
-            parts1 = [int(x) for x in v1.split(".") if x.isdigit()]
-            parts2 = [int(x) for x in v2.split(".") if x.isdigit()]
-            # Pad shorter list with zeros
-            max_len = max(len(parts1), len(parts2))
-            parts1.extend([0] * (max_len - len(parts1)))
-            parts2.extend([0] * (max_len - len(parts2)))
-            return parts1 > parts2
+            return is_newer(v1, v2)
         except Exception:
             return False

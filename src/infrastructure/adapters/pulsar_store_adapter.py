@@ -21,6 +21,11 @@ import hashlib
 from typing import List, Dict, Optional, Any
 from src.domain.ports import PackageManager
 from src.utils.system import get_cached_icon
+from src.infrastructure.repos import (
+    RepoError,
+    get_repo_manager,
+)
+from src.infrastructure.repos.installer import installer_command
 
 # ── Catalog URLs & local cache ───────────────────────────────────────────────
 CATALOG_URLS = [
@@ -61,6 +66,7 @@ class PulsarStoreAdapter(PackageManager):
     def __init__(self):
         self._catalog: Optional[List[dict]] = None
         self._meta_cache: Dict[str, dict] = {}
+        self.repo_manager = get_repo_manager()
 
     # ── Availability ────────────────────────────────────────────────────────
 
@@ -95,11 +101,24 @@ class PulsarStoreAdapter(PackageManager):
         return normalized
 
     def _fetch_catalog(self, force: bool = False) -> List[dict]:
-        """Download and cache the Pulsar Store catalog.
+        """Return the catalog from every configured Pulsar repo.
 
-        Returns the list of package dicts from schema/index.json.
-        Uses a local file cache with TTL to avoid hammering the server.
+        Sources are read from the user's repos.json (official + third-party),
+        parsed from the Pulsar Repo Format and cached per URL. If no repo can
+        be reached the legacy store cache is used, then the old flat
+        schema/index.json mirrors, so the store keeps working offline.
         """
+        try:
+            items = self.repo_manager.get_packages(force=force)
+        except Exception as error:
+            print(f"Pulsar repos unavailable: {error}")
+            items = []
+        if items:
+            return items
+        return self._fetch_legacy_catalog(force=force)
+
+    def _fetch_legacy_catalog(self, force: bool = False) -> List[dict]:
+        """Legacy store catalog (flat schema/index.json)."""
         import time
         import urllib.request
 
@@ -250,6 +269,11 @@ class PulsarStoreAdapter(PackageManager):
         download_url = pkg.get("download_url", "")
         pkg_id = pkg.get("id", package)
         version = pkg.get("version", "")
+
+        # Pulsar Repo Format packages go through the audited native installer:
+        # it downloads, verifies sha256 and then runs a fixed action per type.
+        if pkg.get("repo") and pkg.get("repo_type"):
+            return installer_command(pkg)
 
         # 1. Flatpak package / Native distribution package
         if pkg_type == "flatpak":
@@ -595,8 +619,12 @@ class PulsarStoreAdapter(PackageManager):
             "description": pkg.get("description", ""),
             "source": "pulsar",
             "developer": pkg.get("author", "Pulsar OS"),
-            "license": "Open Source",
-            "size": "N/A",
+            "license": pkg.get("license") or "Open Source",
+            "size": pkg.get("size_label") or "N/A",
+            "repo": pkg.get("repo", ""),
+            "repo_name": pkg.get("repo_name", ""),
+            "channel": pkg.get("channel", "stable"),
+            "sha256": pkg.get("sha256", ""),
             "icon": "system-software-install-symbolic",
             "pulsar_type": type_label,
             "pulsar_id": pkg_id,
@@ -659,6 +687,45 @@ class PulsarStoreAdapter(PackageManager):
         """Refresh the local catalog cache."""
         return ["sh", "-c", f"rm -f '{CATALOG_CACHE}' && echo 'Pulsar Store cache cleared'"]
 
+    # ── Repo sources ────────────────────────────────────────────────────────
+
+    def list_sources(self) -> List[dict]:
+        """Configured repos with package counts where known."""
+        info = []
+        for source in self.repo_manager.list_sources():
+            repo_info = self.repo_manager.repo_info(source.id) or {}
+            info.append({
+                "id": source.id,
+                "name": source.name,
+                "url": source.url,
+                "enabled": source.enabled,
+                "official": source.official,
+                "packages": repo_info.get("packages", 0),
+                "legacy": repo_info.get("legacy", False),
+                "error": repo_info.get("error", ""),
+            })
+        return info
+
+    def add_source(self, url: str, name: str = "") -> dict:
+        source = self.repo_manager.add_source(url, name=name)
+        self._catalog = None
+        return source.to_dict()
+
+    def remove_source(self, source_id: str) -> bool:
+        removed = self.repo_manager.remove_source(source_id)
+        self._catalog = None
+        return removed
+
+    def set_source_enabled(self, source_id: str, enabled: bool) -> bool:
+        changed = self.repo_manager.set_enabled(source_id, enabled)
+        self._catalog = None
+        return changed
+
+    def refresh_sources(self, force: bool = True) -> dict:
+        self._catalog = None
+        summary = self.repo_manager.refresh(force=force)
+        return summary
+
     def clean_cache(self) -> List[str]:
         return ["sh", "-c", f"rm -rf '{CACHE_DIR}' && echo 'Pulsar Store cache cleaned'"]
 
@@ -675,8 +742,40 @@ class PulsarStoreAdapter(PackageManager):
         return []
 
     def upgrade_system(self) -> List[str]:
-        """Check for Pulsar Store updates."""
-        return ["sh", "-c", "echo 'Pulsar Store packages up to date'"]
+        """Install every available update for packages installed from a repo."""
+        import shlex
+
+        updates = self.get_updates()
+        if not updates:
+            return ["sh", "-c", "echo 'Pulsar Store packages up to date'"]
+        commands = []
+        for item in updates:
+            print(f"  pulsar: {item.get('name', item.get('id'))} "
+                  f"{item.get('version')} available")
+            commands.append(" ".join(
+                shlex.quote(part) for part in installer_command(item)
+            ))
+        return ["sh", "-c", " && ".join(commands)]
+
+    def get_updates(self) -> List[dict]:
+        """Catalog items whose version is newer than the installed one."""
+        from src.infrastructure.repos.repo_format import is_newer
+
+        db = _load_installed_db()
+        if not db:
+            return []
+        catalog = self._get_catalog()
+        by_id = {pkg.get("id"): pkg for pkg in catalog}
+        updates = []
+        for package_id, installed in db.items():
+            item = by_id.get(package_id)
+            if not item:
+                continue
+            current = str(installed.get("version") or "0")
+            latest = str(item.get("version") or "")
+            if latest and is_newer(latest, current):
+                updates.append(item)
+        return updates
 
     # ── Helpers ─────────────────────────────────────────────────────────────
 

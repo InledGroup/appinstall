@@ -26,6 +26,27 @@ Now Appinstall comes with a brand new CLI interface. A new abstraction layer for
 No strange syntax, all with words that can be dictated. There are no scripts or other elements, just words.
 You can type `pkm help` in your terminal to see how to use it. Even if you get the wrong command, there is compatibility with synonyms.
 
+## Pulsar Store & repos
+
+AppInstall ships the official Pulsar Store as one more source, and can read any
+static repo that follows the [Pulsar Repo Format v1](docs/PULSAR_REPO_SPEC.md):
+
+```bash
+pkm store                                  # App Store-style PulsarUI frontend
+pkm repo list                              # configured sources
+pkm repo add https://usuario.github.io/repo/index.json "Mi repo"
+pkm repo remove mi-repo
+pkm repo refresh
+pkm repo info pulsar-official
+```
+
+In the app: **Fuentes → Añadir fuente**, or launch the store window with
+`appinstall --store`.
+
+Every repo package is downloaded to a temporary file, checked against its
+`sha256`, and only then installed. A repo never supplies shell commands: each
+package type maps to a fixed native action.
+
 ## Installation  
 Download the latest version of Appinstall and double-click on the .deb or .rpm file to install it.  (Only if you're using GNOME or KDE, in other cases you'll need to use the terminal).
 

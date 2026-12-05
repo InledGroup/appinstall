@@ -1041,6 +1041,151 @@ def _info_single(package: str, source: str = None) -> bool:
     return False
 
 
+# ── Repos & Store ────────────────────────────────────────────────────────────
+
+def cmd_repo(args=None):
+    """Manage Pulsar repo sources (like F-Droid repositories).
+
+    English: list, add, remove, enable, disable, refresh and inspect the
+    static repos AppInstall/`pkm` read their catalog from.
+    Español: lista, añade, elimina, activa, desactiva, refresca e inspecciona
+    los repos estáticos desde los que AppInstall/`pkm` leen su catálogo.
+    """
+    from src.infrastructure.repos import RepoError, get_repo_manager
+
+    if isinstance(args, str):
+        args = [args]
+    args = args or []
+    action = (args[0] if args else "list").lower()
+    manager = get_repo_manager()
+
+    def _repo_info(source):
+        info = manager.repo_info(source.id) or {}
+        return info
+
+    if action in ("list", "ls", "sources"):
+        sources = manager.list_sources()
+        if PARSEABLE:
+            for source in sources:
+                print(f"{source.id}\t{source.url}\t{int(source.enabled)}\t{int(source.official)}")
+            return True
+        print(_c('bold', '  Repos'))
+        print(_c('dim', '  ' + '─' * 58))
+        for source in sources:
+            info = _repo_info(source)
+            state = _c('green', 'enabled') if source.enabled else _c('gray', 'disabled')
+            tag = _c('cyan', ' official') if source.official else ''
+            count = info.get('packages')
+            count_txt = _c('dim', f"  {count} packages") if count else ''
+            print(f"  {_c('white', source.id)}{tag}")
+            print(f"    {source.name}  ·  {state}{count_txt}")
+            print(f"    {_c('dim', source.url)}")
+            if info.get('error'):
+                print(f"    {_c('red', info['error'])}")
+        print()
+        print(_c('dim', f"  {len(sources)} sources. Try: {CLI_NAME} repo add <url>"))
+        return True
+
+    if action in ("add", "a"):
+        if len(args) < 2:
+            print(f"  Usage: {_c('bold', f'{CLI_NAME} repo add <url> [name]')}", file=sys.stderr)
+            return False
+        url = args[1]
+        name = ' '.join(args[2:]) if len(args) > 2 else ''
+        try:
+            source = manager.add_source(url, name=name)
+        except RepoError as error:
+            print(_c('red', f"  {error}"), file=sys.stderr)
+            return False
+        repo = manager.repo_info(source.id) or {}
+        print(f"  {_c('green', 'Added')} {_c('bold', source.id)}  {_c('dim', source.url)}")
+        if repo.get('packages') is not None:
+            count_label = f"{repo.get('packages', 0)} packages"
+            print(f"  {_c('dim', count_label)}")
+        return True
+
+    if action in ("remove", "rm", "delete"):
+        if len(args) < 2:
+            print(f"  Usage: {_c('bold', f'{CLI_NAME} repo remove <id>')}", file=sys.stderr)
+            return False
+        try:
+            removed = manager.remove_source(args[1])
+        except RepoError as error:
+            print(_c('red', f"  {error}"), file=sys.stderr)
+            return False
+        if not removed:
+            print(_c('red', f"  Unknown source: {args[1]}"), file=sys.stderr)
+            return False
+        print(f"  {_c('green', 'Removed')} {args[1]}")
+        return True
+
+    if action in ("enable", "disable"):
+        if len(args) < 2:
+            print(f"  Usage: {_c('bold', f'{CLI_NAME} repo {action} <id>')}", file=sys.stderr)
+            return False
+        enabled = action == "enable"
+        if not manager.set_enabled(args[1], enabled):
+            print(_c('red', f"  Unknown source: {args[1]}"), file=sys.stderr)
+            return False
+        print(f"  {args[1]}: {'enabled' if enabled else 'disabled'}")
+        return True
+
+    if action in ("refresh", "update", "sync"):
+        with Spinner("Refreshing repos"):
+            summary = manager.refresh(force=True)
+        if PARSEABLE:
+            for item in summary.get('sources', []):
+                print(f"{item['id']}\t{item['packages']}\t{int(item['ok'])}\t{item.get('error', '')}")
+            return all(item['ok'] for item in summary.get('sources', []))
+        for item in summary.get('sources', []):
+            if item['ok']:
+                count_label = f"{item['packages']} packages"
+                print(f"  {_c('green', '✓')} {_c('bold', item['id'])}  {_c('dim', count_label)}")
+            else:
+                print(f"  {_c('red', '✗')} {_c('bold', item['id'])}  {_c('dim', item.get('error', ''))}")
+        print(_c('dim', f"  {summary.get('packages', 0)} packages total"))
+        return all(item['ok'] for item in summary.get('sources', []))
+
+    if action in ("info", "show"):
+        if len(args) < 2:
+            print(f"  Usage: {_c('bold', f'{CLI_NAME} repo info <id>')}", file=sys.stderr)
+            return False
+        info = manager.repo_info(args[1])
+        if not info:
+            print(_c('red', f"  Unknown source: {args[1]}"), file=sys.stderr)
+            return False
+        if PARSEABLE:
+            for key, value in info.items():
+                print(f"{key}={value}")
+            return True
+        print()
+        print(f"  {_c('bold', _c('white', info['name']))}")
+        print(f"  {_c('dim', 'id:')}       {info['id']}")
+        print(f"  {_c('dim', 'url:')}      {info['url']}")
+        print(f"  {_c('dim', 'packages:')} {info['packages']}")
+        print(f"  {_c('dim', 'format:')}   {'legacy flat catalog' if info['legacy'] else 'pulsar-repo v1'}")
+        print(f"  {_c('dim', 'enabled:')}  {'yes' if info['enabled'] else 'no'}")
+        print(f"  {_c('dim', 'official:')} {'yes' if info['official'] else 'no'}")
+        if info.get('error'):
+            print(f"  {_c('red', info['error'])}")
+        print()
+        return True
+
+    print(_c('red', f"  Unknown repo action: {action}"), file=sys.stderr)
+    print(_c('dim', f"  Try: {CLI_NAME} repo list | add | remove | enable | disable | refresh | info"), file=sys.stderr)
+    return False
+
+
+def cmd_store(args=None):
+    """Open the PulsarUI App Store frontend."""
+    try:
+        from src.ui.pulsar.app_store import main as store_main
+    except Exception as error:
+        print(_c('red', f"  PulsarUI store unavailable: {error}"), file=sys.stderr)
+        return False
+    return store_main() == 0
+
+
 # ── Command registry ────────────────────────────────────────────────────────
 
 # Maps CLI command names (and aliases) to their handler functions.
@@ -1070,4 +1215,9 @@ COMMANDS = {
     'info':      cmd_info,
     'details':   cmd_info,
     'show':      cmd_info,
+    'repo':      cmd_repo,
+    'repos':     cmd_repo,
+    'sources':   cmd_repo,
+    'store':     cmd_store,
+    'app-store': cmd_store,
 }

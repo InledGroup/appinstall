@@ -57,6 +57,8 @@ def _show_help():
     {_c('cyan', 'update')}                 Update system packages
     {_c('cyan', 'fix')}                    Fix broken dependencies
     {_c('cyan', 'info')}    {_c('dim', '<package>')}    Show package details
+    {_c('cyan', 'repo')}    {_c('dim', '[list|add|remove|refresh|info]')}  Manage Pulsar repos
+    {_c('cyan', 'store')}                  Open the PulsarUI App Store
 
 {_c('bold', ' ALIASES')}
     {_c('dim', 'search')}    find, look
@@ -529,6 +531,8 @@ def handle_cli_args(argv: list) -> bool:
             return True
         return not func(packages)
     elif command in ('daemon', 'autoupdate'):
+        return not func(args)
+    elif command in ('repo', 'repos', 'sources', 'store', 'app-store'):
         return not func(args)
     else:
         return not func()

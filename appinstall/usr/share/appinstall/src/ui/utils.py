@@ -13,14 +13,17 @@ def load_css():
     css_data = """
     /* Fondo esmerilado que permite el desenfoque de blur-my-shell / liquid-glass
        pero con suficiente densidad para garantizar contraste óptimo en modos claro y oscuro */
+    /* La ventana principal es siempre opaca: nunca deja ver el escritorio a
+       través de la app. El efecto de cristal se consigue con profundidad y
+       bordes, no con transparencia real. */
     .main-window {
-        background-color: alpha(@window_bg_color, 0.90);
+        background-color: @window_bg_color;
         color: @window_fg_color;
     }
 
     .main-window .background,
     .main-window > .background {
-        background-color: alpha(@window_bg_color, 0.90);
+        background-color: @window_bg_color;
     }
     
     .header-bar {
@@ -30,7 +33,7 @@ def load_css():
     
     /* Tarjetas con contraste nítido y transparencia sutil estilo macOS Liquid Glass */
     .card {
-        background-color: alpha(@card_bg_color, 0.65);
+        background-color: @card_bg_color;
         color: @card_fg_color;
         border-radius: 14px;
         padding: 18px;
@@ -205,6 +208,21 @@ def load_css():
 
     .app-card-button-secondary:hover {
         background-color: alpha(currentColor, 0.15);
+    }
+
+    /* App Store-style list rows */
+    .store-app-row {
+        padding: 8px 10px;
+        border-radius: 12px;
+    }
+
+    .store-app-row:hover {
+        background-color: alpha(currentColor, 0.05);
+    }
+
+    .store-divider {
+        margin: 0 14px;
+        opacity: 0.45;
     }
     
     .top-free-card {
