@@ -1574,3 +1574,60 @@ msgstr "Analyze the following PKGBUILD from Arch Linux (AUR). Explain what the p
 #, python-brace-format
 msgid "Paquete AUR: {}"
 msgstr "AUR package: {}"
+
+msgid "Repos"
+msgstr "Repos"
+
+msgid "Repos 3pp"
+msgstr "3pp Repos"
+
+msgid "Repo 3pp"
+msgstr "3pp Repo"
+
+msgid "Aplicaciones, extensiones y plugins de repositorios 3pp"
+msgstr "Apps, extensions and plugins from 3pp repositories"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Fuentes"
+msgstr "Sources"
+
+msgid "Añadir o quitar repositorios"
+msgstr "Add or remove repositories"
+
+msgid "Buscar en repos…"
+msgstr "Search repos…"
+
+msgid "Cargando catálogo de repos…"
+msgstr "Loading repos catalog…"
+
+msgid "Fuentes de Repos"
+msgstr "Repo Sources"
+
+msgid "Oficial"
+msgstr "Official"
+
+msgid "{} paquetes"
+msgstr "{} packages"
+
+msgid "Activar o desactivar este repo"
+msgstr "Enable or disable this repo"
+
+msgid "Quitar este repo"
+msgstr "Remove this repo"
+
+msgid "Añadir"
+msgstr "Add"
+
+msgid "Repo «{}» añadido."
+msgstr "Repo “{}” added."
+
+msgid "No se han encontrado aplicaciones."
+msgstr "No applications found."
+
+msgid "No se puede activar una extensión con error"
+msgstr "Cannot enable an extension with an error"
+
+msgid "0 detecciones VT"
+msgstr "0 VT detections"

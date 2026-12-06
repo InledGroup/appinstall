@@ -404,6 +404,17 @@ class PackageInstaller(Adw.ApplicationWindow):
         row.set_child(box)
         listbox.append(row)
 
+    def show_section(self, target_page: str) -> bool:
+        """Select a sidebar section by its page name ("pulsar_store", "store"…)."""
+        row = self.sidebar_list.get_first_child()
+        while row:
+            if getattr(row, "target_page", None) == target_page:
+                self.sidebar_list.select_row(row)
+                self.on_sidebar_row_activated(self.sidebar_list, row)
+                return True
+            row = row.get_next_sibling()
+        return False
+
     def on_sidebar_row_activated(self, listbox, row):
         if not row:
             return

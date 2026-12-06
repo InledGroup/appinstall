@@ -28,11 +28,12 @@ You can type `pkm help` in your terminal to see how to use it. Even if you get t
 
 ## Pulsar Store & repos
 
-AppInstall ships the official Pulsar Store as one more source, and can read any
-static repo that follows the [Pulsar Repo Format v1](docs/PULSAR_REPO_SPEC.md):
+AppInstall ships the official [3pp store](https://3pp.inled.es) as one more
+source, and can read any static repo that follows the
+[Pulsar Repo Format v1](docs/PULSAR_REPO_SPEC.md):
 
 ```bash
-pkm store                                  # App Store-style PulsarUI frontend
+pkm store                                  # opens the Pulsar Store tab
 pkm repo list                              # configured sources
 pkm repo add https://usuario.github.io/repo/index.json "Mi repo"
 pkm repo remove mi-repo
@@ -40,8 +41,13 @@ pkm repo refresh
 pkm repo info pulsar-official
 ```
 
-In the app: **Fuentes → Añadir fuente**, or launch the store window with
-`appinstall --store`.
+In the app: open the **Pulsar Store** section and press **Fuentes** to add,
+disable or remove repos without the terminal. `appinstall --store` opens that
+same section directly.
+
+The web store hands installs over with an `appinstall://install?package=<id>&repo=<index.json>`
+link: the browser asks to open AppInstall, which adds the repo if needed and
+shows the package page.
 
 Every repo package is downloaded to a temporary file, checked against its
 `sha256`, and only then installed. A repo never supplies shell commands: each

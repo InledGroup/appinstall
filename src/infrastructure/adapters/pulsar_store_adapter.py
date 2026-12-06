@@ -1,7 +1,7 @@
 """
 Pulsar Store adapter for appinstall/pkm.
 
-Fetches the package catalog from store-os.inled.es (schema/index.json)
+Fetches the package catalog from 3pp.inled.es (Pulsar Repo v1 index.json)
 and allows searching, installing, and managing Pulsar OS packages as
 a first-class source alongside Flatpak, Snap, AUR, etc.
 
@@ -29,9 +29,9 @@ from src.infrastructure.repos.installer import installer_command
 
 # ── Catalog URLs & local cache ───────────────────────────────────────────────
 CATALOG_URLS = [
+    "https://3pp.inled.es/schema/index.json",
+    "https://raw.githubusercontent.com/InledGroup/store/main/schema/index.json",
     "https://store-os.inled.es/schema/index.json",
-    "https://raw.githubusercontent.com/Inled-Pulsar-OS/store/main/schema/index.json",
-    "https://pulsar-store.pages.dev/schema/index.json",
 ]
 CACHE_DIR = os.path.expanduser("~/.cache/appinstall/pulsar-store")
 CATALOG_CACHE = os.path.join(CACHE_DIR, "index.json")
@@ -92,10 +92,10 @@ class PulsarStoreAdapter(PackageManager):
             icon_url = item.get("icon_url", "")
             pkg_id = item.get("id", "")
             if not icon_url and pkg_id:
-                item["icon_url"] = f"https://raw.githubusercontent.com/Inled-Pulsar-OS/store/main/assets/icons/{pkg_id}.png"
+                item["icon_url"] = f"https://raw.githubusercontent.com/InledGroup/store/main/assets/icons/{pkg_id}.png"
             elif icon_url and not (icon_url.startswith("http://") or icon_url.startswith("https://")):
                 clean_path = icon_url.lstrip("/")
-                item["icon_url"] = f"https://raw.githubusercontent.com/Inled-Pulsar-OS/store/main/{clean_path}"
+                item["icon_url"] = f"https://raw.githubusercontent.com/InledGroup/store/main/{clean_path}"
 
             normalized.append(item)
         return normalized
@@ -208,8 +208,16 @@ class PulsarStoreAdapter(PackageManager):
                 type_label = {
                     "flatpak": "Flatpak App",
                     "gnome_extension": "GNOME Extension",
+                    "gnome-extension": "GNOME Extension",
                     "sayri_skill": "Sayri Skill",
+                    "sayri-skill": "Sayri Skill",
                     "sayri_plugin": "Sayri Plugin",
+                    "sayri-plugin": "Sayri Plugin",
+                    "deb": "DEB Package",
+                    "rpm": "RPM Package",
+                    "arch": "Arch Package",
+                    "appimage": "AppImage",
+                    "archive": "Archive",
                 }.get(pkg_type, pkg_type)
 
                 version = pkg.get("version", "1.0")
@@ -242,6 +250,7 @@ class PulsarStoreAdapter(PackageManager):
                     "display_name": name,
                     "desc": f"[{type_label}] {desc}" if desc else type_label,
                     "source": "pulsar",
+                    "pulsar_type": type_label,
                     "icon": icon_path if icon_path else "system-software-install-symbolic",
                     "version": version,
                     "author": author,
@@ -603,8 +612,16 @@ class PulsarStoreAdapter(PackageManager):
         type_label = {
             "flatpak": "Flatpak App",
             "gnome_extension": "GNOME Extension",
+            "gnome-extension": "GNOME Extension",
             "sayri_skill": "Sayri Skill",
+            "sayri-skill": "Sayri Skill",
             "sayri_plugin": "Sayri Plugin",
+            "sayri-plugin": "Sayri Plugin",
+            "deb": "DEB Package",
+            "rpm": "RPM Package",
+            "arch": "Arch Package",
+            "appimage": "AppImage",
+            "archive": "Archive",
         }.get(pkg_type, pkg_type)
 
         security = pkg.get("security_report", {})

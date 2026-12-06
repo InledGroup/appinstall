@@ -136,7 +136,14 @@ def pill_button(text: str, id: str, role: str = "default", disabled: bool = Fals
 
 
 class PulsarStoreUI:
-    def __init__(self) -> None:
+    def __init__(self, package_id: str = "", repo_url: str = "", install: bool = False) -> None:
+        """``package_id``/``repo_url``/``install`` come from an ``appinstall://``
+        link: the browser hands the link to AppInstall, which opens the store
+        page for that package (and starts the install when asked to)."""
+        self.deep_package = package_id.strip()
+        self.deep_repo = repo_url.strip()
+        self.deep_install = bool(install)
+        self.deep_done = False
         self.adapter = PulsarStoreAdapter()
         self.app = App(WORDMARK, width=1180, height=780)
         self.lock = threading.RLock()
@@ -238,7 +245,36 @@ class PulsarStoreUI:
             self.loading = False
             self.loaded = True
         self.bind_actions()
+        self.apply_deep_link()
         self.app.render(self.view)
+
+    def apply_deep_link(self) -> None:
+        """Open the package requested by an ``appinstall://`` link."""
+        if self.deep_done:
+            return
+        self.deep_done = True
+        if self.deep_repo:
+            try:
+                known = {str(source.get("url", "")) for source in self.sources}
+                if self.deep_repo not in known:
+                    self.adapter.add_source(self.deep_repo)
+                    self.reload_sources()
+                    items = self.adapter._fetch_catalog(force=True)
+                    with self.lock:
+                        self.catalog = items
+                        self.by_id = {str(item.get("id", "")): item for item in items}
+                    self.bind_actions()
+            except Exception as error:  # noqa: BLE001 - se informa en la UI
+                self.notice = f"No se pudo añadir la fuente: {error}"
+        if not self.deep_package:
+            return
+        if self.deep_package in self.by_id:
+            self.open_package(self.deep_package)
+            if self.deep_install and not self.is_installed(self.deep_package):
+                # Se lanza cuando la ventana ya está en marcha.
+                threading.Timer(1.5, self.install_package, args=(self.deep_package,)).start()
+        else:
+            self.notice = f"El paquete {self.deep_package} no está en las fuentes configuradas."
 
     def reload_sources(self) -> None:
         with self.lock:
@@ -814,9 +850,22 @@ class PulsarStoreUI:
                 self.install_package(package_id)
 
 
-def main() -> int:
+def _flag(argv: list, name: str, default: str = "") -> str:
+    """Read ``--name value`` from an argument list."""
+    if name in argv:
+        index = argv.index(name)
+        if index + 1 < len(argv):
+            return str(argv[index + 1])
+    return default
+
+
+def main(argv: Optional[list] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    package_id = _flag(argv, "--package") or _flag(argv, "--id")
+    repo_url = _flag(argv, "--repo") or _flag(argv, "--source")
+    install = "--install" in argv
     try:
-        return PulsarStoreUI().run()
+        return PulsarStoreUI(package_id=package_id, repo_url=repo_url, install=install).run()
     except Exception as error:  # noqa: BLE001 - CLI reports it
         print(f"Pulsar Store failed to start: {error}", file=sys.stderr)
         return 1

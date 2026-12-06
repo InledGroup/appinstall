@@ -61,9 +61,13 @@ def _download(item: dict, asset: dict = None) -> str:
     manager = RepoManager()
     payload = dict(item)
     payload["download_url"] = url
-    payload["sha256"] = str(asset.get("sha256") or item.get("sha256") or "")
-    path = manager.download_asset(payload, verify=True)
-    _log(f"  ✓ sha256 verified: {path}")
+    asset_sha = str(asset.get("sha256") or "")
+    if not asset_sha and url == str(item.get("download_url") or ""):
+        asset_sha = str(item.get("sha256") or "")
+    payload["sha256"] = asset_sha
+    path = manager.download_asset(payload, verify=bool(asset_sha))
+    if asset_sha:
+        _log(f"  ✓ sha256 verified: {path}")
     return path
 
 
@@ -73,7 +77,11 @@ def _pick_asset(item: dict, fmt: str) -> dict:
             return asset
     formats = item.get("formats") or {}
     if formats.get(fmt):
-        return {"url": formats[fmt], "format": fmt}
+        fmt_url = formats[fmt]
+        for asset in item.get("assets") or []:
+            if str(asset.get("url") or "") == fmt_url:
+                return asset
+        return {"url": fmt_url, "format": fmt}
     return {}
 
 
@@ -185,13 +193,35 @@ def _install_gnome_extension(item: dict, path: str) -> int:
         _log("  ! no extension zip and no uuid")
         return 1
     if uuid:
+        schemas_dir = os.path.expanduser(f"~/.local/share/gnome-shell/extensions/{uuid}/schemas")
+        if os.path.isdir(schemas_dir) and shutil.which("glib-compile-schemas"):
+            _run(["glib-compile-schemas", schemas_dir])
+        _run([
+            "gdbus", "call", "--session", "--dest", "org.gnome.Shell.Extensions",
+            "--object-path", "/org/gnome/Shell/Extensions",
+            "--method", "org.gnome.Shell.Extensions.ReloadExtension", uuid,
+        ])
         _run(["gnome-extensions", "enable", uuid])
         _run([
             "gdbus", "call", "--session", "--dest", "org.gnome.Shell.Extensions",
             "--object-path", "/org/gnome/Shell/Extensions",
             "--method", "org.gnome.Shell.Extensions.EnableExtension", uuid,
         ])
-    _log("  ✓ extension installed")
+        if shutil.which("gsettings"):
+            try:
+                cur = subprocess.check_output(
+                    ["gsettings", "get", "org.gnome.shell", "enabled-extensions"],
+                    text=True,
+                ).strip()
+                if uuid not in cur:
+                    import ast
+                    lst = [] if cur in ("@as []", "[]", "") else ast.literal_eval(cur)
+                    if uuid not in lst:
+                        lst.append(uuid)
+                        _run(["gsettings", "set", "org.gnome.shell", "enabled-extensions", str(lst)])
+            except Exception:
+                pass
+    _log("  ✓ extension installed and enabled")
     return 0
 
 

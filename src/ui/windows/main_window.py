@@ -198,15 +198,7 @@ class PackageInstaller(Adw.ApplicationWindow):
         # Add Navigation Rows
         self.add_sidebar_row(self.sidebar_list, "store", _("Buscar / Tienda"), "system-search-symbolic")
         
-        pulsar_store_icon = "emblem-favorite-symbolic"
-        for icon_cand in [
-            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "pulsar-store.svg"),
-            "/usr/share/icons/hicolor/scalable/apps/pulsar-store.svg"
-        ]:
-            if os.path.exists(icon_cand):
-                pulsar_store_icon = icon_cand
-                break
-        self.add_sidebar_row(self.sidebar_list, "pulsar_store", _("Pulsar Store"), pulsar_store_icon)
+        self.add_sidebar_row(self.sidebar_list, "pulsar_store", _("Repos"), "package-x-generic-symbolic")
         
         if is_gnome_desktop():
             self.add_sidebar_row(self.sidebar_list, "gnome_extensions", _("Extensiones GNOME"), "application-x-addon-symbolic")
@@ -404,6 +396,17 @@ class PackageInstaller(Adw.ApplicationWindow):
         row.set_child(box)
         listbox.append(row)
 
+    def show_section(self, target_page: str) -> bool:
+        """Select a sidebar section by its page name ("pulsar_store", "store"…)."""
+        row = self.sidebar_list.get_first_child()
+        while row:
+            if getattr(row, "target_page", None) == target_page:
+                self.sidebar_list.select_row(row)
+                self.on_sidebar_row_activated(self.sidebar_list, row)
+                return True
+            row = row.get_next_sibling()
+        return False
+
     def on_sidebar_row_activated(self, listbox, row):
         if not row:
             return
@@ -427,7 +430,7 @@ class PackageInstaller(Adw.ApplicationWindow):
         elif target == "updates":
             self.trigger_updates_check()
         elif target == "pulsar_store":
-            self.pulsar_store_widget.load_catalog_async()
+            self.pulsar_store_widget.load_catalog_async(force=True)
         elif target == "gnome_extensions" and hasattr(self, 'gnome_extensions_widget'):
             self.gnome_extensions_widget.refresh_active_tab()
 
@@ -623,6 +626,15 @@ class PackageInstaller(Adw.ApplicationWindow):
         results_box.set_margin_start(24); results_box.set_margin_end(24)
         results_scrolled.set_child(results_box)
         
+        self.search_filter_bar = Gtk.FlowBox()
+        self.search_filter_bar.set_selection_mode(Gtk.SelectionMode.NONE)
+        self.search_filter_bar.set_row_spacing(6)
+        self.search_filter_bar.set_column_spacing(6)
+        self.search_filter_bar.set_min_children_per_line(1)
+        self.search_filter_bar.set_max_children_per_line(7)
+        self.search_filter_bar.set_visible(False)
+        results_box.append(self.search_filter_bar)
+
         self.search_results_list = Gtk.ListBox()
         self.search_results_list.add_css_class("navigation-sidebar")
         self.search_results_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
@@ -771,10 +783,38 @@ class PackageInstaller(Adw.ApplicationWindow):
         """English: Load the curated sections off the main thread.
         Español: Carga las secciones curadas fuera del hilo principal."""
         try:
-            sections = self.recommendations_service.load_sections()
+            sections = [
+                s for s in self.recommendations_service.load_sections()
+                if "pulsar" not in str(s.get("title", "")).lower()
+                and "extra" not in str(s.get("title", "")).lower()
+            ]
         except Exception as e:
             print(f"Error loading recommendations.json: {e}")
             sections = []
+
+        try:
+            repo_pkgs = self.info_service.pulsar_adapter._get_catalog()
+            if repo_pkgs:
+                repo_apps = []
+                for p in repo_pkgs[:16]:
+                    p_id = p.get("id", "")
+                    p_type = str(p.get("type", "") or "")
+                    repo_apps.append({
+                        "name": p_id,
+                        "display_name": p.get("name", p_id),
+                        "desc": p.get("summary") or p.get("description") or "",
+                        "source": "pulsar",
+                        "type": p_type,
+                        "icon": p.get("icon_url", ""),
+                    })
+                sections.insert(0, {
+                    "title": _("Repos 3pp"),
+                    "desc": _("Aplicaciones, extensiones y plugins de repositorios 3pp"),
+                    "apps": repo_apps,
+                })
+        except Exception as e:
+            print(f"Error loading 3pp repos for home: {e}")
+
         GLib.idle_add(self._render_recommended_sections, sections)
 
     def _render_recommended_sections(self, sections):
@@ -818,6 +858,7 @@ class PackageInstaller(Adw.ApplicationWindow):
             cards.set_margin_top(4)
             cards.set_margin_bottom(8)
             scrolled = Gtk.ScrolledWindow()
+            scrolled.set_propagate_natural_width(False)
             scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
             scrolled.set_child(cards)
             section_box.append(scrolled)
@@ -869,7 +910,21 @@ class PackageInstaller(Adw.ApplicationWindow):
 
         source = app_data.get('source', '')
         if source == 'pulsar':
-            sub_text = app_data.get('type', 'Pulsar').replace('_', ' ').capitalize()
+            raw_type = str(app_data.get('type', '') or '')
+            sub_text = {
+                "flatpak": "Flatpak App",
+                "gnome_extension": "GNOME Extension",
+                "gnome-extension": "GNOME Extension",
+                "sayri_skill": "Sayri Skill",
+                "sayri-skill": "Sayri Skill",
+                "sayri_plugin": "Sayri Plugin",
+                "sayri-plugin": "Sayri Plugin",
+                "deb": "DEB Package",
+                "rpm": "RPM Package",
+                "arch": "Arch Package",
+                "appimage": "AppImage",
+                "archive": "Archive",
+            }.get(raw_type, raw_type.replace('_', ' ').replace('-', ' ').title() or "Repo")
         elif source == 'gnome-extension':
             sub_text = _("Extensión")
         else:
@@ -2303,19 +2358,38 @@ class PackageInstaller(Adw.ApplicationWindow):
         return False
         return False
 
-    def show_search_results(self, results):
-        self.search_spinner.stop()
-        self.search_spinner.set_visible(False)
-        
+    def _source_pill_label(self, source):
+        if source in ['apt', 'dnf', 'pacman', 'system']:
+            return _("Sistema")
+        if source == 'flatpak':
+            return "Flatpak"
+        if source == 'pulsar':
+            return _("Repos 3pp")
+        if source == 'gnome-extension':
+            return "EGO"
+        if source == 'snap':
+            return "Snap"
+        if source == 'aur':
+            return "AUR"
+        if source == 'brew':
+            return "Brew"
+        return str(source).capitalize()
+
+    def _canonical_source(self, source):
+        return "system" if source in ['apt', 'dnf', 'pacman', 'system'] else str(source or 'system')
+
+    def _render_search_results_filtered(self):
         child = self.search_results_list.get_first_child()
         while child:
             self.search_results_list.remove(child)
             child = self.search_results_list.get_first_child()
 
+        results = [
+            r for r in getattr(self, "_all_search_results", [])
+            if self._canonical_source(r.get("source", "system")) in self._active_search_sources
+        ]
         if not results:
             return
-
-        theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
 
         for res in results:
             row = Gtk.ListBoxRow()
@@ -2325,32 +2399,30 @@ class PackageInstaller(Adw.ApplicationWindow):
             box.set_margin_bottom(12)
             box.set_margin_start(12)
             box.set_margin_end(12)
-            
+
             icon_val = res.get('icon', '')
             source = res.get('source', 'system')
             fallback_icon = "package-x-generic-symbolic" if source in ['apt', 'dnf', 'pacman'] else "system-software-install-symbolic"
             from src.utils.system import create_app_icon_widget
             icon_widget = create_app_icon_widget(icon_val, size=36, fallback=fallback_icon, package_id=res.get('name', 'app'))
             box.append(icon_widget)
-            
+
             vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
             vbox.set_hexpand(True)
             name_label = Gtk.Label(label=res.get('display_name', res['name']), xalign=0)
             name_label.set_ellipsize(Pango.EllipsizeMode.END)
             name_label.set_hexpand(True)
-            name_label.add_css_class("title-label") 
+            name_label.add_css_class("title-label")
             vbox.append(name_label)
-            
+
             desc_label = Gtk.Label(label=res['desc'], xalign=0)
             desc_label.set_ellipsize(Pango.EllipsizeMode.END)
             desc_label.set_hexpand(True)
             desc_label.add_css_class("subtitle-label")
             vbox.append(desc_label)
-            
+
             box.append(vbox)
-            
-            # Tag/badge representing package source
-            source = res.get('source', 'system')
+
             if source in ['apt', 'dnf', 'pacman', 'system']:
                 source_label = _("Nativo")
                 badge_class = "badge-system"
@@ -2358,7 +2430,7 @@ class PackageInstaller(Adw.ApplicationWindow):
                 source_label = "Flatpak"
                 badge_class = "badge-flatpak"
             elif source == 'pulsar':
-                source_label = "Pulsar Store"
+                source_label = res.get('pulsar_type') or _("Repo 3pp")
                 badge_class = "badge-pulsar"
             elif source == 'gnome-extension':
                 source_label = _("Extensión GNOME")
@@ -2381,19 +2453,79 @@ class PackageInstaller(Adw.ApplicationWindow):
             badge.add_css_class(badge_class)
             badge.set_valign(Gtk.Align.CENTER)
             box.append(badge)
-            
-            # App Store style "Ver" button on the right
+
             ver_btn = Gtk.Button(label=_("Ver"))
             ver_btn.add_css_class("app-card-button")
             ver_btn.set_valign(Gtk.Align.CENTER)
             ver_btn.set_margin_start(8)
             ver_btn.connect("clicked", lambda b, r=row: self.on_search_result_activated(self.search_results_list, r))
             box.append(ver_btn)
-            
+
             row.set_child(box)
             row.pkg_name = res['name']
             row.source = res['source']
             self.search_results_list.append(row)
+
+    def _rebuild_search_filter_pills(self):
+        child = self.search_filter_bar.get_first_child()
+        while child:
+            nxt = child.get_next_sibling()
+            self.search_filter_bar.remove(child)
+            child = nxt
+
+        all_sources = ["system", "flatpak", "snap", "aur", "brew", "gnome-extension", "pulsar"]
+        present = list(all_sources)
+        seen = set(all_sources)
+        for res in getattr(self, "_all_search_results", []):
+            cs = self._canonical_source(res.get("source", "system"))
+            if cs not in seen:
+                seen.add(cs)
+                present.append(cs)
+
+        self.search_filter_bar.set_visible(True)
+
+        for src in present:
+            btn = Gtk.Button(label=self._source_pill_label(src))
+            btn.add_css_class("compact-tab-btn")
+            btn.set_can_focus(False)
+            if src in self._active_search_sources:
+                btn.add_css_class("suggested-action")
+
+            def on_released(gesture, n_press, _x, _y, s=src):
+                if n_press >= 2:
+                    if self._active_search_sources == {s}:
+                        self._active_search_sources = set(present)
+                    else:
+                        self._active_search_sources = {s}
+                else:
+                    if s in self._active_search_sources:
+                        self._active_search_sources.discard(s)
+                    else:
+                        self._active_search_sources.add(s)
+                self._rebuild_search_filter_pills()
+                self._render_search_results_filtered()
+
+            click = Gtk.GestureClick()
+            click.set_button(1)
+            click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+            click.connect("released", on_released)
+            btn.add_controller(click)
+            self.search_filter_bar.append(btn)
+
+    def show_search_results(self, results):
+        self.search_spinner.stop()
+        self.search_spinner.set_visible(False)
+
+        self._all_search_results = list(results or [])
+        all_sources = {"system", "flatpak", "snap", "aur", "brew", "gnome-extension", "pulsar"}
+        all_sources.update(
+            self._canonical_source(r.get("source", "system"))
+            for r in self._all_search_results
+        )
+        if not getattr(self, "_active_search_sources", None):
+            self._active_search_sources = all_sources
+        self._rebuild_search_filter_pills()
+        self._render_search_results_filtered()
 
     def on_search_result_activated(self, listbox, row):
         pkg_name = row.pkg_name

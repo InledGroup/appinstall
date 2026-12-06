@@ -1177,13 +1177,14 @@ def cmd_repo(args=None):
 
 
 def cmd_store(args=None):
-    """Open the PulsarUI App Store frontend."""
+    """Open AppInstall on its Pulsar Store section (GTK interface)."""
+    import sys as _sys
     try:
-        from src.ui.pulsar.app_store import main as store_main
+        from src.main import AppInstallApp
     except Exception as error:
-        print(_c('red', f"  PulsarUI store unavailable: {error}"), file=sys.stderr)
+        print(_c('red', f"  Store unavailable: {error}"), file=sys.stderr)
         return False
-    return store_main() == 0
+    return AppInstallApp(start_section='pulsar_store').run([_sys.argv[0]]) == 0
 
 
 # ── Command registry ────────────────────────────────────────────────────────

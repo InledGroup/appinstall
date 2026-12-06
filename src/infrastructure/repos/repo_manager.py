@@ -31,10 +31,11 @@ from src.infrastructure.repos.repo_format import (
 )
 
 OFFICIAL_SOURCE_ID = "pulsar-official"
-OFFICIAL_URL = "https://store-os.inled.es/index.json"
+OFFICIAL_URL = "https://3pp.inled.es/index.json"
 OFFICIAL_MIRRORS = [
-    "https://raw.githubusercontent.com/Inled-Pulsar-OS/store/main/index.json",
-    "https://raw.githubusercontent.com/Inled-Pulsar-OS/store/main/schema/index.json",
+    "https://raw.githubusercontent.com/InledGroup/store/main/index.json",
+    "https://raw.githubusercontent.com/InledGroup/store/main/schema/index.json",
+    "https://store-os.inled.es/index.json",
 ]
 CACHE_TTL_SECONDS = 60 * 60
 USER_AGENT = "AppInstall-PulsarRepo/1.0"

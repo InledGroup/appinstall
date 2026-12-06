@@ -44,7 +44,7 @@ def parse_scheme_url(url: str) -> str:
         pkg = rest.split('?')[0].split('#')[0].rstrip('/')
         return f"pulsar:{pkg}"
         
-    elif 'store-os.inled.es' in url_lower:
+    elif '3pp.inled.es' in url_lower or 'store-os.inled.es' in url_lower:
         parsed = urllib.parse.urlparse(url)
         path = parsed.path.strip('/')
         parts = [p for p in path.split('/') if p]
@@ -147,6 +147,66 @@ def parse_scheme_url(url: str) -> str:
     return url
 
 
+def register_repo(url: str) -> bool:
+    """Add the repo from a deep link unless it is already configured."""
+    try:
+        from src.infrastructure.repos import get_repo_manager
+        manager = get_repo_manager()
+        wanted = str(url or '').strip().rstrip('/')
+        if not wanted:
+            return False
+        for source in manager.list_sources():
+            known = [source.url] + list(source.mirrors or [])
+            if any(str(item).rstrip('/') == wanted for item in known):
+                return True
+        manager.add_source(wanted)
+        return True
+    except Exception as error:
+        print(f"Could not add repo {url}: {error}", file=sys.stderr)
+        return False
+
+
+def parse_appinstall_url(url: str):
+    """Parse an appinstall:// link handed over by the web store.
+
+    Accepted shapes::
+
+        appinstall://install?package=<id>&repo=<index.json>
+        appinstall://package/<id>?repo=<index.json>&install=1
+
+    Returns a dict with ``package``, ``repo`` and ``install`` or ``None``.
+    """
+    import urllib.parse
+
+    try:
+        parsed = urllib.parse.urlparse(url.strip())
+    except Exception:
+        return None
+    if parsed.scheme.lower() != "appinstall":
+        return None
+
+    query = urllib.parse.parse_qs(parsed.query)
+    host = (parsed.netloc or "").lower()
+    parts = [part for part in parsed.path.strip("/").split("/") if part]
+
+    package = (query.get("package") or query.get("id") or [""])[0]
+    if not package:
+        if host and host not in ("install", "package", "pkg", "store"):
+            package = host
+        elif parts:
+            package = parts[-1]
+
+    repo = (query.get("repo") or query.get("source") or [""])[0]
+    default_install = "1" if host == "install" or (parts and parts[0] == "install") else "0"
+    install = (query.get("install") or [default_install])[0].lower() in ("1", "true", "yes")
+
+    return {
+        "package": urllib.parse.unquote(package).strip(),
+        "repo": urllib.parse.unquote(repo).strip(),
+        "install": install,
+    }
+
+
 def _resolve_file_arg(raw_arg: str) -> str:
     """Resolve a raw CLI argument into a usable file path or scheme string.
     
@@ -185,7 +245,7 @@ def _resolve_file_arg(raw_arg: str) -> str:
 from src.ui.windows.main_window import PackageInstaller
 
 class AppInstallApp(Adw.Application):
-    def __init__(self, file_to_open=None):
+    def __init__(self, file_to_open=None, start_section=''):
         super().__init__(
             application_id=APPLICATION_ID,
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE | Gio.ApplicationFlags.HANDLES_OPEN
@@ -194,6 +254,7 @@ class AppInstallApp(Adw.Application):
         self.connect("command-line", self.on_command_line)
         self.connect("open", self.on_open)
         self.file_to_open = file_to_open
+        self.start_section = start_section
 
         GLib.set_prgname("es.inled.AppInstall")
         GLib.set_application_name("App Install")
@@ -255,6 +316,9 @@ class AppInstallApp(Adw.Application):
         if self.file_to_open:
             self.file_to_open = None
         win.present()
+        if self.start_section:
+            win.show_section(self.start_section)
+            self.start_section = ''
 
 
 def get_running_instance_pid():
@@ -305,9 +369,19 @@ def main():
     arg = sys.argv[1]
     arg_lower = arg.lower()
 
-    # App Store frontend shortcuts
+    # Pulsar Store deep link from the browser (appinstall://…)
+    if arg_lower.startswith('appinstall:'):
+        link = parse_appinstall_url(arg)
+        if link:
+            if link['repo']:
+                register_repo(link['repo'])
+            file_to_open = f"pulsar:{link['package']}" if link['package'] else None
+            app = AppInstallApp(file_to_open=file_to_open)
+            return app.run([sys.argv[0]])
+
+    # App Store shortcut: open the GTK Pulsar Store section
     if arg_lower in ('--store', '-s', 'appstore', 'app-store'):
-        return handle_cli_args([sys.argv[0], 'store'])
+        return AppInstallApp(start_section='pulsar_store').run([sys.argv[0]])
 
     # CLI commands and flags
     if arg_lower in COMMANDS or arg in ('-h', '--help', 'help', '--version', '-V') or arg_lower in ('-h', '--help', 'help', '--version', '-v', 'version', '--uninstall'):

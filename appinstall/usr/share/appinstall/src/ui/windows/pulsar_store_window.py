@@ -44,6 +44,12 @@ class PulsarStoreWidget(Gtk.Box):
         title_box.set_hexpand(True)
         header_box.append(title_box)
 
+        sources_btn = Gtk.Button(label=_("Fuentes"))
+        sources_btn.set_tooltip_text(_("Añadir o quitar repositorios"))
+        sources_btn.add_css_class("flat")
+        sources_btn.connect("clicked", lambda b: self.show_sources_dialog())
+        header_box.append(sources_btn)
+
         refresh_btn = Gtk.Button(icon_name="view-refresh-symbolic")
         refresh_btn.set_tooltip_text(_("Actualizar catálogo"))
         refresh_btn.add_css_class("flat")
@@ -79,6 +85,143 @@ class PulsarStoreWidget(Gtk.Box):
         self.spinner_box.append(status_lbl)
         self.spinner_box.set_visible(False)
         self.append(self.spinner_box)
+
+    # ── Fuentes (repos manuales) ────────────────────────────────────────────
+
+    def show_sources_dialog(self):
+        """List the configured repos and let the user add or remove them."""
+        window = Gtk.Window()
+        window.set_title(_("Fuentes de Pulsar Store"))
+        window.set_modal(True)
+        window.set_transient_for(self.get_root())
+        window.set_default_size(600, 460)
+
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        for edge in ("top", "bottom", "start", "end"):
+            getattr(outer, f"set_margin_{edge}")(16)
+
+        intro = Gtk.Label(
+            label=_(
+                "Cualquier repo estático que siga el formato Pulsar Repo v1 sirve: "
+                "pega la URL de su index.json y pulsa Añadir."
+            ),
+            xalign=0,
+            wrap=True,
+        )
+        intro.add_css_class("subtitle-label")
+        outer.append(intro)
+
+        scrolled = Gtk.ScrolledWindow()
+        scrolled.set_vexpand(True)
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        sources_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        scrolled.set_child(sources_box)
+        outer.append(scrolled)
+
+        status = Gtk.Label(label="", xalign=0, wrap=True)
+        status.add_css_class("subtitle-label")
+
+        def refresh():
+            child = sources_box.get_first_child()
+            while child:
+                nxt = child.get_next_sibling()
+                sources_box.remove(child)
+                child = nxt
+
+            for source in self.adapter.list_sources():
+                source_id = str(source.get("id", ""))
+                row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+                copy = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+                copy.set_hexpand(True)
+                name = Gtk.Label(label=str(source.get("name") or source_id), xalign=0)
+                name.add_css_class("app-card-title")
+                url = Gtk.Label(label=str(source.get("url", "")), xalign=0)
+                url.add_css_class("subtitle-label")
+                url.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
+                copy.append(name)
+                copy.append(url)
+
+                detail = []
+                if source.get("official"):
+                    detail.append(_("Oficial"))
+                detail.append(_("{} paquetes").format(source.get("packages", 0)))
+                if source.get("error"):
+                    detail.append(str(source["error"]))
+                meta = Gtk.Label(label=" · ".join(detail), xalign=0)
+                meta.add_css_class("subtitle-label")
+                meta.set_ellipsize(Pango.EllipsizeMode.END)
+                copy.append(meta)
+                row.append(copy)
+
+                toggle = Gtk.Switch(active=bool(source.get("enabled", True)))
+                toggle.set_valign(Gtk.Align.CENTER)
+                toggle.set_tooltip_text(_("Activar o desactivar este repo"))
+                toggle.connect("state-set", self._on_source_toggle, source_id, status, refresh)
+                row.append(toggle)
+
+                if not source.get("official"):
+                    remove = Gtk.Button(icon_name="user-trash-symbolic")
+                    remove.add_css_class("flat")
+                    remove.set_tooltip_text(_("Quitar este repo"))
+                    remove.connect("clicked", self._on_source_remove, source_id, status, refresh)
+                    row.append(remove)
+
+                sources_box.append(row)
+
+        add_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        entry = Gtk.Entry()
+        entry.set_hexpand(True)
+        entry.set_placeholder_text("https://ejemplo.github.io/mi-repo/index.json")
+        add_btn = Gtk.Button(label=_("Añadir"))
+        add_btn.add_css_class("suggested-action")
+
+        def add_source(_button=None):
+            url = entry.get_text().strip()
+            if not url:
+                return
+            try:
+                source = self.adapter.add_source(url)
+            except Exception as error:  # noqa: BLE001 - se muestra al usuario
+                status.set_text(str(error))
+                return
+            entry.set_text("")
+            status.set_text(_("Repo «{}» añadido.").format(source.get("name", url)))
+            refresh()
+            self.load_catalog_async(force=True)
+
+        add_btn.connect("clicked", add_source)
+        entry.connect("activate", add_source)
+        add_box.append(entry)
+        add_box.append(add_btn)
+
+        outer.append(add_box)
+        outer.append(status)
+
+        close_btn = Gtk.Button(label=_("Cerrar"))
+        close_btn.set_halign(Gtk.Align.END)
+        close_btn.connect("clicked", lambda b: window.destroy())
+        outer.append(close_btn)
+
+        refresh()
+        window.set_child(outer)
+        window.present()
+
+    def _on_source_toggle(self, switch, state, source_id, status, refresh):
+        try:
+            self.adapter.set_source_enabled(source_id, bool(state))
+            refresh()
+            self.load_catalog_async(force=True)
+        except Exception as error:  # noqa: BLE001
+            status.set_text(str(error))
+        return False
+
+    def _on_source_remove(self, button, source_id, status, refresh):
+        try:
+            self.adapter.remove_source(source_id)
+            refresh()
+            self.load_catalog_async(force=True)
+        except Exception as error:  # noqa: BLE001
+            status.set_text(str(error))
 
     def _on_search_changed(self, entry):
         self.search_query = entry.get_text().strip().lower()
