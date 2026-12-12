@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 import tempfile
 import threading
 import time
@@ -38,7 +39,34 @@ OFFICIAL_MIRRORS = [
     "https://store-os.inled.es/index.json",
 ]
 CACHE_TTL_SECONDS = 60 * 60
-USER_AGENT = "AppInstall-PulsarRepo/1.0"
+
+
+def _os_label() -> str:
+    """Name of the running system, so repos can count downloads per OS."""
+    pretty = ""
+    try:
+        with open("/etc/os-release", encoding="utf-8", errors="ignore") as handle:
+            for line in handle:
+                if line.startswith("PRETTY_NAME="):
+                    pretty = line.split("=", 1)[1].strip().strip('"')
+                    break
+    except OSError:
+        pretty = ""
+    if pretty.lower().startswith("pulsar") or os.path.exists("/etc/pulsar-release"):
+        return "Pulsar OS"
+    if os.name == "nt":
+        return "Windows"
+    if sys.platform == "darwin":
+        return "macOS"
+    return pretty or "Linux"
+
+
+def _user_agent() -> str:
+    label = _os_label().encode("ascii", "ignore").decode("ascii")
+    return f"AppInstall-PulsarRepo/1.0 ({label})"
+
+
+USER_AGENT = _user_agent()
 
 
 def _xdg(env: str, fallback: str) -> str:
