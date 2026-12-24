@@ -57,67 +57,19 @@ class GnomeExtensionsWidget(Gtk.Box):
         title_box.set_hexpand(True)
         header_box.append(title_box)
 
-        # Tab Switcher Buttons (Installed vs EGO Store)
-        tab_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        tab_box.add_css_class("linked")
-        tab_box.set_valign(Gtk.Align.CENTER)
-
-        self.tab_installed_btn = Gtk.Button(label=_("Instaladas"))
-        self.tab_installed_btn.add_css_class("suggested-action")
-        self.tab_installed_btn.add_css_class("compact-tab-btn")
-        self.tab_installed_btn.set_valign(Gtk.Align.CENTER)
-        self.tab_installed_btn.connect("clicked", lambda b: self.switch_tab("installed"))
-        tab_box.append(self.tab_installed_btn)
-
-        self.tab_ego_btn = Gtk.Button(label=_("Explorar EGO"))
-        self.tab_ego_btn.add_css_class("compact-tab-btn")
-        self.tab_ego_btn.set_valign(Gtk.Align.CENTER)
-        self.tab_ego_btn.connect("clicked", lambda b: self.switch_tab("ego"))
-        tab_box.append(self.tab_ego_btn)
-
-        header_box.append(tab_box)
-
         refresh_btn = Gtk.Button(icon_name="view-refresh-symbolic")
         refresh_btn.set_tooltip_text(_("Recargar"))
         refresh_btn.add_css_class("flat")
-        refresh_btn.connect("clicked", lambda b: self.refresh_active_tab())
+        refresh_btn.connect("clicked", lambda b: self.load_installed_extensions())
         header_box.append(refresh_btn)
 
         self.append(header_box)
 
-        # Stack for tabs
-        self.tab_stack = Gtk.Stack()
-        self.tab_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.tab_stack.set_vexpand(True)
-        self.tab_stack.set_hexpand(True)
-
-        # Tab 1: Installed Extensions
         self.installed_page = self.setup_installed_tab()
-        self.tab_stack.add_named(self.installed_page, "installed")
-
-        # Tab 2: EGO Browser
-        self.ego_page = self.setup_ego_tab()
-        self.tab_stack.add_named(self.ego_page, "ego")
-
-        self.append(self.tab_stack)
-
-    def switch_tab(self, tab_name):
-        self.tab_stack.set_visible_child_name(tab_name)
-        if tab_name == "installed":
-            self.tab_installed_btn.add_css_class("suggested-action")
-            self.tab_ego_btn.remove_css_class("suggested-action")
-            self.load_installed_extensions()
-        else:
-            self.tab_ego_btn.add_css_class("suggested-action")
-            self.tab_installed_btn.remove_css_class("suggested-action")
-            if not self.ego_search_results:
-                self.search_ego("")
+        self.append(self.installed_page)
 
     def refresh_active_tab(self):
-        if self.tab_stack.get_visible_child_name() == "installed":
-            self.load_installed_extensions()
-        else:
-            self.search_ego(self.ego_search_entry.get_text().strip())
+        self.load_installed_extensions()
 
     # ── TAB 1: INSTALLED EXTENSIONS ──────────────────────────────────────────
 
@@ -437,6 +389,7 @@ class GnomeExtensionsWidget(Gtk.Box):
         # Header Badges (Version, Compatibility & Type)
         badge_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         badge_box.set_valign(Gtk.Align.CENTER)
+        badge_box.set_halign(Gtk.Align.END)
 
         if ext["version"]:
             v_badge = Gtk.Label(label=f"v{ext['version']}")
@@ -458,7 +411,8 @@ class GnomeExtensionsWidget(Gtk.Box):
         t_badge.add_css_class("badge-system" if ext["type"] == "system" else "badge-flatpak")
         badge_box.append(t_badge)
 
-        if ext.get("error") or ext.get("state") == "ERROR":
+        has_error = bool(ext.get("error") or ext.get("state") == "ERROR")
+        if has_error:
             err_badge = Gtk.Label(label=_("ERROR"))
             err_badge.add_css_class("badge")
             err_badge.add_css_class("badge-warning")
@@ -466,18 +420,21 @@ class GnomeExtensionsWidget(Gtk.Box):
                 err_badge.set_tooltip_text(ext["error"])
             badge_box.append(err_badge)
 
-        row.add_suffix(badge_box)
-
-        # Enable/Disable Switch on the header row
+        # Enable/Disable Switch added first so it stays in the rightmost column
         switch = Gtk.Switch()
         switch.set_valign(Gtk.Align.CENTER)
-        is_enabled = (ext["state"] == "ENABLED")
+        switch.set_margin_start(8)
+        is_enabled = (ext["state"] == "ENABLED") and not has_error
         switch.set_active(is_enabled)
+        if has_error:
+            switch.set_sensitive(False)
+            switch.set_tooltip_text(_("No se puede activar una extensión con error"))
         
         # State label in info grid (to update on toggle without rebuild)
         state_val = Gtk.Label(label=ext.get("state", "DESCONOCIDO"), xalign=0)
         switch.connect("state-set", self._on_extension_toggle, ext["uuid"], state_val)
         row.add_suffix(switch)
+        row.add_suffix(badge_box)
 
         # --- EXPANDED DETAILS ---
         details_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)

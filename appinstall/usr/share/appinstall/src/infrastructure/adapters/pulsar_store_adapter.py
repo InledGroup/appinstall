@@ -208,8 +208,16 @@ class PulsarStoreAdapter(PackageManager):
                 type_label = {
                     "flatpak": "Flatpak App",
                     "gnome_extension": "GNOME Extension",
+                    "gnome-extension": "GNOME Extension",
                     "sayri_skill": "Sayri Skill",
+                    "sayri-skill": "Sayri Skill",
                     "sayri_plugin": "Sayri Plugin",
+                    "sayri-plugin": "Sayri Plugin",
+                    "deb": "DEB Package",
+                    "rpm": "RPM Package",
+                    "arch": "Arch Package",
+                    "appimage": "AppImage",
+                    "archive": "Archive",
                 }.get(pkg_type, pkg_type)
 
                 version = pkg.get("version", "1.0")
@@ -242,6 +250,7 @@ class PulsarStoreAdapter(PackageManager):
                     "display_name": name,
                     "desc": f"[{type_label}] {desc}" if desc else type_label,
                     "source": "pulsar",
+                    "pulsar_type": type_label,
                     "icon": icon_path if icon_path else "system-software-install-symbolic",
                     "version": version,
                     "author": author,
@@ -603,8 +612,16 @@ class PulsarStoreAdapter(PackageManager):
         type_label = {
             "flatpak": "Flatpak App",
             "gnome_extension": "GNOME Extension",
+            "gnome-extension": "GNOME Extension",
             "sayri_skill": "Sayri Skill",
+            "sayri-skill": "Sayri Skill",
             "sayri_plugin": "Sayri Plugin",
+            "sayri-plugin": "Sayri Plugin",
+            "deb": "DEB Package",
+            "rpm": "RPM Package",
+            "arch": "Arch Package",
+            "appimage": "AppImage",
+            "archive": "Archive",
         }.get(pkg_type, pkg_type)
 
         security = pkg.get("security_report", {})

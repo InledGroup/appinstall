@@ -56,6 +56,7 @@ printf "%s\n" \
   "depend = python-requests" \
   "depend = python-packaging" \
   "depend = polkit" \
+  "optdepend = appinstall-gui: native Pulsar OS interface (the GTK one is used without it)" \
   "install = .INSTALL" > archpkg/.PKGINFO
 
 # Construir el archivo .pkg.tar.zst con tar y zstd

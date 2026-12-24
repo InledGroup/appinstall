@@ -278,7 +278,10 @@ class PackageDetailsWidget(Gtk.Box):
         size_val = info.get('size', '')
         
         # 1. Formato
-        source_format = source.upper() if source else _("NATIVO")
+        if source == 'pulsar' and info.get('pulsar_type'):
+            source_format = str(info['pulsar_type']).upper()
+        else:
+            source_format = source.upper() if source else _("NATIVO")
         format_lbl = Gtk.Label(label=source_format)
         format_lbl.add_css_class("meta-value-text")
         add_meta_col(format_lbl, _("Formato"))
@@ -457,19 +460,19 @@ class PackageDetailsWidget(Gtk.Box):
             title_vbox.append(auditor_lbl)
             audit_header.append(title_vbox)
             
-            # Badges
+            # Clean metadata summary (no loud colored badges)
             score_val = info.get('security_score') or sec_report.get('score', '')
-            if score_val and score_val != 'N/A':
-                score_badge = Gtk.Label(label=f"{score_val}/100")
-                score_badge.add_css_class("badge")
-                score_badge.add_css_class("badge-pulsar")
-                audit_header.append(score_badge)
-                
             vt_det = info.get('virustotal_detections') if 'virustotal_detections' in info else sec_report.get('virustotal_detections', 0)
-            vt_badge = Gtk.Label(label=_("0 detecciones VirusTotal") if vt_det == 0 else _("{} detecciones VT").format(vt_det))
-            vt_badge.add_css_class("badge")
-            vt_badge.add_css_class("badge-flatpak" if vt_det == 0 else "badge-snap")
-            audit_header.append(vt_badge)
+            summary_parts = []
+            if score_val and score_val != 'N/A':
+                summary_parts.append(f"{score_val}/100")
+            if vt_det is not None:
+                summary_parts.append(_("0 detecciones VT") if vt_det == 0 else _("{} detecciones VT").format(vt_det))
+            if summary_parts:
+                meta_lbl = Gtk.Label(label=" · ".join(summary_parts))
+                meta_lbl.add_css_class("badge")
+                meta_lbl.add_css_class("badge-generic")
+                audit_header.append(meta_lbl)
             
             audit_card.append(audit_header)
             
@@ -477,8 +480,9 @@ class PackageDetailsWidget(Gtk.Box):
             if sec_summary:
                 report_scroll = Gtk.ScrolledWindow()
                 report_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-                report_scroll.set_min_content_height(100)
-                report_scroll.set_max_content_height(350)
+                report_scroll.set_propagate_natural_height(True)
+                report_scroll.set_min_content_height(220)
+                report_scroll.set_max_content_height(600)
                 
                 report_view = Gtk.TextView()
                 report_view.set_editable(False)

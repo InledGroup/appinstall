@@ -92,8 +92,8 @@ class RecommendationsService:
         return self._tools.get(tool, False)
 
     def _is_gnome(self):
-        desktop = (os.environ.get("XDG_CURRENT_DESKTOP") or ""
-                   + os.environ.get("DESKTOP_SESSION") or "").lower()
+        desktop = ((os.environ.get("XDG_CURRENT_DESKTOP") or "")
+                   + " " + (os.environ.get("DESKTOP_SESSION") or "")).lower()
         return "gnome" in desktop or self._has("gnome-shell")
 
     def _distros_of_host(self):
