@@ -369,6 +369,11 @@ def main():
     arg = sys.argv[1]
     arg_lower = arg.lower()
 
+    # JSON-lines bridge used by the native front-end (appinstall-gui)
+    if arg_lower == '--bridge':
+        from src.bridge.server import run as run_bridge
+        return run_bridge()
+
     # Pulsar Store deep link from the browser (appinstall://…)
     if arg_lower.startswith('appinstall:'):
         link = parse_appinstall_url(arg)
