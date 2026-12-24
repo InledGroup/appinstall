@@ -140,6 +140,10 @@ class AntivirusService:
                                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
                 
                 while True:
+                    if cancel_token is not None and cancel_token.is_cancelled():
+                        process.terminate()
+                        GLib.idle_add(on_complete, False, len(infected_files), scanned_files, "cancelled")
+                        return
                     output = process.stdout.readline()
                     if output == '' and process.poll() is not None:
                         break
@@ -159,7 +163,7 @@ class AntivirusService:
         thread.daemon = True
         thread.start()
 
-    def run_scan(self, scan_paths, deep_scan, on_progress, on_result, on_complete):
+    def run_scan(self, scan_paths, deep_scan, on_progress, on_result, on_complete, cancel_token=None):
         def _run():
             try:
                 cmd = ['clamscan', '-r', '--no-summary']

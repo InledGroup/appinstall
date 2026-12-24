@@ -270,3 +270,12 @@ def op_version_check(ctx, args):
         return {"error": True, "current": CURRENT_VERSION}
     newer, latest, url = res
     return {"newer": bool(newer), "latest": latest, "url": url, "current": CURRENT_VERSION}
+
+
+@op("readme")
+def op_readme(ctx, args):
+    import requests
+    r = requests.get(args.get("url") or "", timeout=10)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    return {"text": r.text}

@@ -353,12 +353,37 @@ def get_running_instance_pid():
         return None
 
 
+NATIVE_GUI = "/usr/bin/appinstall-gui"
+
+
+def _native_gui_available():
+    """The uikit front-end is used when installed, unless --gtk / APPINSTALL_UI=gtk asks for the GTK one."""
+    if os.environ.get("APPINSTALL_UI", "").lower() == "gtk":
+        return False
+    path = os.environ.get("APPINSTALL_GUI", NATIVE_GUI)
+    return os.access(path, os.X_OK)
+
+
+def _exec_native_gui(gui_args):
+    """Replaces this process with the native front-end."""
+    path = os.environ.get("APPINSTALL_GUI", NATIVE_GUI)
+    os.execv(path, [path] + gui_args)
+
+
 def main():
     from src.cli import handle_cli_args, _show_help
     from src.cli_core import COMMANDS
 
+    # --gtk: the previous GTK front-end (kept as a fallback)
+    force_gtk = "--gtk" in sys.argv[1:]
+    if force_gtk:
+        sys.argv.remove("--gtk")
+        os.environ["APPINSTALL_UI"] = "gtk"
+
     # No arguments → launch GUI
     if len(sys.argv) < 2:
+        if _native_gui_available():
+            _exec_native_gui([])
         app = AppInstallApp()
         running_pid = get_running_instance_pid()
         if running_pid:
@@ -381,11 +406,15 @@ def main():
             if link['repo']:
                 register_repo(link['repo'])
             file_to_open = f"pulsar:{link['package']}" if link['package'] else None
+            if _native_gui_available():
+                _exec_native_gui(["--open", file_to_open] if file_to_open else ["--page", "repos"])
             app = AppInstallApp(file_to_open=file_to_open)
             return app.run([sys.argv[0]])
 
     # App Store shortcut: open the GTK Pulsar Store section
     if arg_lower in ('--store', '-s', 'appstore', 'app-store'):
+        if _native_gui_available():
+            _exec_native_gui(["--page", "repos"])
         return AppInstallApp(start_section='pulsar_store').run([sys.argv[0]])
 
     # CLI commands and flags
@@ -396,6 +425,8 @@ def main():
     resolved = _resolve_file_arg(arg)
 
     if resolved:
+        if _native_gui_available():
+            _exec_native_gui(["--file", resolved] if os.path.isfile(resolved) else ["--open", resolved])
         app = AppInstallApp(file_to_open=resolved)
         running_pid = get_running_instance_pid()
         if running_pid:

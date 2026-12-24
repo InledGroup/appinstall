@@ -126,6 +126,21 @@ def op_uninstall(ctx, args):
     sv = services()
     kind = args.get("kind") or "system"
     name = args.get("name") or ""
+    if kind in ("gnome-ext", "gnome-extension", "pulsar"):
+        # Same commands as the GTK details page: these go through the install service.
+        if kind == "pulsar":
+            cmd = sv["info"].pulsar_adapter.uninstall(name)
+            tag = f"uninstall:pulsar:{name}"
+        else:
+            user_dir = os.path.expanduser(f"~/.local/share/gnome-shell/extensions/{name}")
+            cmd = ["sh", "-c",
+                   f"(gdbus call --session --dest org.gnome.Shell.Extensions --object-path /org/gnome/Shell/Extensions "
+                   f"--method org.gnome.Shell.Extensions.UninstallExtension '{name}' || true) && "
+                   f"(gnome-extensions uninstall '{name}' || true) && rm -rf '{user_dir}'"]
+            tag = f"uninstall:gnome-ext:{name}"
+        ctx.wants_questions = True
+        sv["install"].run_installation(cmd, tag, lambda *a: None, _finish_cb(ctx), on_log=ctx.log, cancel_token=ctx.token)
+        return ASYNC
     cmd = sv["uninstall"].get_uninstall_command(
         name, kind == "appimage", kind == "brew", kind == "pwa", BREW_PATH,
         is_flatpak=kind == "flatpak", is_snap=kind == "snap", is_aur=kind == "aur")
@@ -434,7 +449,8 @@ def op_av_scan(ctx, args):
         else:
             ctx.done(False, error=stderr or "scan failed")
 
-    AntivirusService(services()["pm"]).run_scan(paths, bool(args.get("deep")), on_progress, on_result, on_complete)
+    AntivirusService(services()["pm"]).run_scan(paths, bool(args.get("deep")), on_progress, on_result, on_complete,
+                                                  cancel_token=ctx.token)
     return ASYNC
 
 
