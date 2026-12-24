@@ -1,0 +1,1063 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: appinstall-gui\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: antivirus_page.cpp:15
+msgid "Checking ClamAV…"
+msgstr "A verificar o ClamAV…"
+
+#: antivirus_page.cpp:16
+msgid "Install ClamAV"
+msgstr "Instalar o ClamAV"
+
+#: antivirus_page.cpp:18
+msgid "Antivirus status"
+msgstr "Estado do antivírus"
+
+#: antivirus_page.cpp:20
+msgid "Custom"
+msgstr "Personalizada"
+
+#: antivirus_page.cpp:20
+msgid "Full"
+msgstr "Completa"
+
+#: antivirus_page.cpp:20
+msgid "Quick"
+msgstr "Rápida"
+
+#: antivirus_page.cpp:23
+msgid "Choose folder…"
+msgstr "Escolher pasta…"
+
+#: antivirus_page.cpp:29
+msgid "Scan settings"
+msgstr "Definições da análise"
+
+#: antivirus_page.cpp:31
+msgid "Download the latest virus definitions"
+msgstr "Transferir as definições de vírus mais recentes"
+
+#: antivirus_page.cpp:31
+msgid "Update definitions before scanning"
+msgstr "Atualizar definições antes de analisar"
+
+#: antivirus_page.cpp:32
+msgid "Deep scan"
+msgstr "Análise profunda"
+
+#: antivirus_page.cpp:32
+msgid "Include archives and heuristic analysis"
+msgstr "Incluir arquivos comprimidos e análise heurística"
+
+#: antivirus_page.cpp:34 updates_page.cpp:84 updates_page.cpp:91
+msgid "Update"
+msgstr "Atualizar"
+
+#: antivirus_page.cpp:35
+msgid "Start scan"
+msgstr "Iniciar análise"
+
+#: antivirus_page.cpp:36
+msgid "Cancel scan"
+msgstr "Cancelar análise"
+
+#: antivirus_page.cpp:40
+msgid "Ready to scan"
+msgstr "Pronto para analisar"
+
+#: antivirus_page.cpp:43
+msgid "Protect your system with antivirus scans."
+msgstr "Proteja o seu sistema com análises antivírus."
+
+#: antivirus_page.cpp:43
+msgid "Scan your system for viruses"
+msgstr "Analise o sistema à procura de vírus"
+
+#: antivirus_page.cpp:54
+msgid "Important user folders (~, /tmp, /var/tmp)"
+msgstr "Pastas importantes do utilizador (~, /tmp, /var/tmp)"
+
+#: antivirus_page.cpp:54
+msgid "The whole system (it can take a long time)"
+msgstr "Todo o sistema (pode demorar bastante)"
+
+#: antivirus_page.cpp:55
+msgid "Pick the folder you want to scan"
+msgstr "Escolha a pasta que quer analisar"
+
+#: antivirus_page.cpp:64
+msgid "installed"
+msgstr "instaladas"
+
+#: antivirus_page.cpp:65
+msgid "ClamAV installed · {version}"
+msgstr "ClamAV instalado · {version}"
+
+#: antivirus_page.cpp:66
+msgid "ClamAV is not installed"
+msgstr "O ClamAV não está instalado"
+
+#: antivirus_page.cpp:75
+msgid "Installing ClamAV…"
+msgstr "A instalar o ClamAV…"
+
+#: antivirus_page.cpp:83 antivirus_page.cpp:85
+msgid "Updating virus definitions…"
+msgstr "A atualizar definições de vírus…"
+
+#: antivirus_page.cpp:90
+msgid "The virus definitions were not updated."
+msgstr "As definições de vírus não foram atualizadas."
+
+#: antivirus_page.cpp:90
+msgid "Virus definitions are up to date."
+msgstr "As definições de vírus estão atualizadas."
+
+#: antivirus_page.cpp:98
+msgid "Choose a folder"
+msgstr "Escolha uma pasta"
+
+#: antivirus_page.cpp:98
+msgid "Pick the folder you want me to scan first."
+msgstr "Escolha primeiro a pasta que quer que analise."
+
+#: antivirus_page.cpp:126
+msgid "Scanning for viruses…"
+msgstr "A procurar vírus…"
+
+#: antivirus_page.cpp:143
+msgid "Scan cancelled"
+msgstr "Análise cancelada"
+
+#: antivirus_page.cpp:143
+msgid "The scan failed: {error}"
+msgstr "A análise falhou: {error}"
+
+#: antivirus_page.cpp:147
+msgid "Scan finished. Files scanned: {files} · threats: {threats}"
+msgstr "Análise concluída. Ficheiros analisados: {files} · ameaças: {threats}"
+
+#: antivirus_page.cpp:158
+msgid "Threats found"
+msgstr "Ameaças encontradas"
+
+#: antivirus_page.cpp:159
+msgid "Quarantine"
+msgstr "Quarentena"
+
+#: antivirus_page.cpp:160
+msgid "Delete"
+msgstr "Eliminar"
+
+#: antivirus_page.cpp:171
+msgid "{n} files deleted"
+msgstr "{n} ficheiros eliminados"
+
+#: antivirus_page.cpp:171
+msgid "{n} files moved to quarantine"
+msgstr "{n} ficheiros movidos para a quarentena"
+
+#: antivirus_page.cpp:172
+msgid "{n} failed"
+msgstr "{n} falharam"
+
+#: cleanup_page.cpp:20
+msgid "User application cache"
+msgstr "Cache de aplicações do utilizador"
+
+#: cleanup_page.cpp:21
+msgid "User trash"
+msgstr "Reciclagem do utilizador"
+
+#: cleanup_page.cpp:22
+msgid "System temporary files"
+msgstr "Ficheiros temporários do sistema"
+
+#: cleanup_page.cpp:23
+msgid "Image thumbnails"
+msgstr "Miniaturas de imagens"
+
+#: cleanup_page.cpp:24
+msgid "Variable temporary files"
+msgstr "Ficheiros temporários variáveis"
+
+#: cleanup_page.cpp:25
+msgid "Application logs"
+msgstr "Registos de aplicações"
+
+#: cleanup_page.cpp:26
+msgid "System logs (needs privileges)"
+msgstr "Registos do sistema (requer privilégios)"
+
+#: cleanup_page.cpp:27
+msgid "Recent files list"
+msgstr "Lista de ficheiros recentes"
+
+#: cleanup_page.cpp:41
+msgid "Packages nobody needs any more"
+msgstr "Pacotes de que já ninguém precisa"
+
+#: cleanup_page.cpp:41
+msgid "Remove orphan packages"
+msgstr "Remover pacotes órfãos"
+
+#: cleanup_page.cpp:42
+msgid "Clean the package cache"
+msgstr "Limpar a cache de pacotes"
+
+#: cleanup_page.cpp:42
+msgid "Downloaded installation files"
+msgstr "Ficheiros de instalação transferidos"
+
+#: cleanup_page.cpp:44
+msgid "Analyse"
+msgstr "Analisar"
+
+#: cleanup_page.cpp:45
+msgid "Clean now"
+msgstr "Limpar agora"
+
+#: cleanup_page.cpp:46
+msgid "Clean the system?"
+msgstr "Limpar o sistema?"
+
+#: cleanup_page.cpp:47
+msgid "About {size} will be freed. This cannot be undone."
+msgstr "Serão libertados cerca de {size}. Não é possível anular."
+
+#: cleanup_page.cpp:48
+msgid "Clean"
+msgstr "Limpar"
+
+#: cleanup_page.cpp:53 cleanup_page.cpp:64
+msgid "Choose what to clean and press Analyse"
+msgstr "Escolha o que limpar e prima Analisar"
+
+#: cleanup_page.cpp:54
+msgid "System cleanup"
+msgstr "Limpeza do sistema"
+
+#: cleanup_page.cpp:54
+msgid "Tell me what to clean and I will leave your system tidy."
+msgstr "Diga-me o que limpar e deixo o sistema impecável."
+
+#: cleanup_page.cpp:55
+msgid "Advanced options"
+msgstr "Opções avançadas"
+
+#: cleanup_page.cpp:55
+msgid "Folders to clean"
+msgstr "Pastas a limpar"
+
+#: cleanup_page.cpp:79
+msgid "Analysing files…"
+msgstr "A analisar ficheiros…"
+
+#: cleanup_page.cpp:79
+msgid "Cleaning files…"
+msgstr "A limpar ficheiros…"
+
+#: cleanup_page.cpp:86
+msgid "Cleanup failed: {error}"
+msgstr "A limpeza falhou: {error}"
+
+#: cleanup_page.cpp:92
+msgid "Analysis finished. You can free: {size}"
+msgstr "Análise concluída. Pode libertar: {size}"
+
+#: cleanup_page.cpp:95
+msgid "Cleanup finished. Space freed: {size}"
+msgstr "Limpeza concluída. Espaço libertado: {size}"
+
+#: common.cpp:20
+msgid "System"
+msgstr "Sistema"
+
+#: common.cpp:26
+msgid "Extension"
+msgstr "Extensão"
+
+#: context.hpp:45
+msgid "store"
+msgstr "loja"
+
+#: details_page.cpp:66
+msgid "Loading package information…"
+msgstr "A carregar informações do pacote…"
+
+#: details_page.cpp:74
+msgid "Package information is not available"
+msgstr "As informações do pacote não estão disponíveis"
+
+#: details_page.cpp:75 installed_page.cpp:73 repos_page.cpp:55
+#: store_page.cpp:137
+msgid "The AppInstall service is not running."
+msgstr "O serviço do AppInstall não está em execução."
+
+#: details_page.cpp:76
+msgid "I could not read this package."
+msgstr "Não consegui ler este pacote."
+
+#: details_page.cpp:105
+msgid "Verified author"
+msgstr "Autor verificado"
+
+#: details_page.cpp:108
+msgid "Compatible with your GNOME version"
+msgstr "Compatível com a sua versão do GNOME"
+
+#: details_page.cpp:108
+msgid "Version not verified for your GNOME"
+msgstr "Versão não verificada para o seu GNOME"
+
+#: details_page.cpp:114 details_page.cpp:437 extensions_page.cpp:123
+#: repos_page.cpp:78
+msgid "Get"
+msgstr "Obter"
+
+#: details_page.cpp:114 details_page.cpp:210 details_page.cpp:437
+#: dialogs.cpp:106
+msgid "Install"
+msgstr "Instalar"
+
+#: details_page.cpp:114 details_page.cpp:375 details_page.cpp:437
+#: extensions_page.cpp:78
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#: details_page.cpp:135 details_page.cpp:222
+msgid "Format"
+msgstr "Formato"
+
+#: details_page.cpp:136 details_page.cpp:137
+msgid "Downloads"
+msgstr "Transferências"
+
+#: details_page.cpp:140
+msgid "Security"
+msgstr "Segurança"
+
+#: details_page.cpp:142
+msgid "Developer"
+msgstr "Programador"
+
+#: details_page.cpp:166
+msgid "Screenshots and demo"
+msgstr "Capturas de ecrã e demonstração"
+
+#: details_page.cpp:180
+msgid "Information"
+msgstr "Informações"
+
+#: details_page.cpp:186
+msgid "Security audit"
+msgstr "Auditoria de segurança"
+
+#: details_page.cpp:191
+msgid "Loading README…"
+msgstr "A carregar o README…"
+
+#: details_page.cpp:192
+msgid "README"
+msgstr "README"
+
+#: details_page.cpp:196
+msgid "Could not load README: {error}"
+msgstr "Não foi possível carregar o README: {error}"
+
+#: details_page.cpp:210
+msgid "Reinstall"
+msgstr "Reinstalar"
+
+#: details_page.cpp:214
+msgid "Plugins and extensions"
+msgstr "Plugins e extensões"
+
+#: details_page.cpp:221
+msgid "Installed size"
+msgstr "Tamanho instalado"
+
+#: details_page.cpp:223
+msgid "Dependencies"
+msgstr "Dependências"
+
+#: details_page.cpp:223
+msgid "None"
+msgstr "Nenhuma"
+
+#: details_page.cpp:224
+msgid "Technical details"
+msgstr "Detalhes técnicos"
+
+#: details_page.cpp:228
+msgid "Review PKGBUILD…"
+msgstr "Rever o PKGBUILD…"
+
+#: details_page.cpp:229
+msgid "PKGBUILD"
+msgstr "PKGBUILD"
+
+#: details_page.cpp:230
+msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
+msgstr "Este pacote é compilado a partir do AUR. Reveja o PKGBUILD antes de o instalar: tudo o que contém é executado com as suas permissões."
+
+#: details_page.cpp:250
+msgid "Loading ratings and reviews…"
+msgstr "A carregar avaliações e críticas…"
+
+#: details_page.cpp:257
+msgid "Could not load ratings and reviews."
+msgstr "Não foi possível carregar as avaliações e críticas."
+
+#: details_page.cpp:266
+msgid "Ratings and reviews"
+msgstr "Avaliações e críticas"
+
+#: details_page.cpp:271
+msgid "Rating"
+msgstr "Avaliação"
+
+#: details_page.cpp:283
+msgid "{count} ratings"
+msgstr "{count} avaliações"
+
+#: details_page.cpp:308
+msgid "Anonymous"
+msgstr "Anónimo"
+
+#: details_page.cpp:318
+msgid "There are no ratings or reviews for this app yet."
+msgstr "Este app ainda não tem avaliações nem críticas."
+
+#: details_page.cpp:320
+msgid "There are no written reviews yet."
+msgstr "Ainda não há críticas escritas."
+
+#: details_page.cpp:323
+msgid "Source: {source}"
+msgstr "Fonte: {source}"
+
+#: details_page.cpp:374 extensions_page.cpp:80 installed_page.cpp:98
+msgid "Uninstall {name}?"
+msgstr "Desinstalar {name}?"
+
+#: details_page.cpp:375 installed_page.cpp:99
+msgid "The app and its package will be removed from your system."
+msgstr "A aplicação e o seu pacote serão removidos do sistema."
+
+#: details_page.cpp:392 dialogs.cpp:111 extensions_page.cpp:137 main.cpp:221
+msgid "Installing {name}…"
+msgstr "A instalar {name}…"
+
+#: details_page.cpp:405 installed_page.cpp:130
+msgid "Uninstalling {name}…"
+msgstr "A desinstalar {name}…"
+
+#: details_page.cpp:418
+msgid "Installing plugin {name}…"
+msgstr "A instalar o plugin {name}…"
+
+#: details_page.cpp:427
+msgid "Could not read the PKGBUILD"
+msgstr "Não foi possível ler o PKGBUILD"
+
+#: details_page.cpp:427
+msgid "The AUR did not return it."
+msgstr "O AUR não o devolveu."
+
+#: dialogs.cpp:30 dialogs.cpp:38
+msgid "Create PWA"
+msgstr "Criar PWA"
+
+#: dialogs.cpp:33 dialogs.cpp:95
+msgid "App name"
+msgstr "Nome da aplicação"
+
+#: dialogs.cpp:34
+msgid "Enter a web address and I will fetch its name and icon."
+msgstr "Escreva um endereço web e obterei o nome e o ícone."
+
+#: dialogs.cpp:39
+msgid "Fetch name and icon"
+msgstr "Obter nome e ícone"
+
+#: dialogs.cpp:49
+msgid "Fetching…"
+msgstr "A obter…"
+
+#: dialogs.cpp:56
+msgid "Ready. You can adjust the name before creating it."
+msgstr "Pronto. Pode ajustar o nome antes de a criar."
+
+#: dialogs.cpp:66 dialogs.cpp:103
+msgid "Choose icon…"
+msgstr "Escolher ícone…"
+
+#: dialogs.cpp:67 dialogs.cpp:104
+msgid "Images"
+msgstr "Imagens"
+
+#: dialogs.cpp:72
+msgid "Creating PWA {name}…"
+msgstr "A criar a PWA {name}…"
+
+#: dialogs.cpp:81 dialogs.cpp:118 dialogs.cpp:151 dialogs.cpp:243
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: dialogs.cpp:82
+msgid "Create a PWA"
+msgstr "Criar uma PWA"
+
+#: dialogs.cpp:83 local_page.cpp:69
+msgid "Turn a website into an app with its own window and icon."
+msgstr "Transforme um site numa aplicação com janela e ícone próprios."
+
+#: dialogs.cpp:84
+msgid "Address"
+msgstr "Endereço"
+
+#: dialogs.cpp:84 dialogs.cpp:121
+msgid "Name"
+msgstr "Nome"
+
+#: dialogs.cpp:93
+msgid "Install AppImage"
+msgstr "Instalar AppImage"
+
+#: dialogs.cpp:119
+msgid "Install an AppImage"
+msgstr "Instalar um AppImage"
+
+#: dialogs.cpp:130 dialogs.cpp:152
+msgid "Search priority"
+msgstr "Prioridade de pesquisa"
+
+#: dialogs.cpp:146
+msgid "Save"
+msgstr "Guardar"
+
+#: dialogs.cpp:153
+msgid "Choose which source appears first in search results."
+msgstr "Escolha qual a fonte que aparece primeiro nos resultados da pesquisa."
+
+#: dialogs.cpp:161 main.cpp:188
+msgid "About AppInstall"
+msgstr "Acerca do AppInstall"
+
+#: dialogs.cpp:163 dialogs.cpp:226 dialogs.cpp:262 operations.cpp:121
+msgid "Close"
+msgstr "Fechar"
+
+#: dialogs.cpp:164
+msgid "GitHub"
+msgstr "GitHub"
+
+#: dialogs.cpp:165 main.cpp:187
+msgid "Report an issue"
+msgstr "Comunicar um problema"
+
+#: dialogs.cpp:166
+msgid "AppInstall"
+msgstr "AppInstall"
+
+#: dialogs.cpp:168
+msgid "Install apps from system repositories, Flatpak, Snap, AUR, Homebrew, GNOME extensions and Pulsar repos."
+msgstr "Instale aplicações a partir dos repositórios do sistema, Flatpak, Snap, AUR, Homebrew, extensões do GNOME e repositórios Pulsar."
+
+#: dialogs.cpp:178 dialogs.cpp:227
+msgid "Repo sources"
+msgstr "Fontes de repositórios"
+
+#: dialogs.cpp:191
+msgid "{n} packages"
+msgstr "{n} pacotes"
+
+#: dialogs.cpp:196
+msgid "Remove"
+msgstr "Remover"
+
+#: dialogs.cpp:210
+msgid "Add"
+msgstr "Adicionar"
+
+#: dialogs.cpp:213
+msgid "Adding repo…"
+msgstr "A adicionar o repositório…"
+
+#: dialogs.cpp:215
+msgid "Repo added."
+msgstr "Repositório adicionado."
+
+#: dialogs.cpp:219
+msgid "Refresh all"
+msgstr "Atualizar tudo"
+
+#: dialogs.cpp:220
+msgid "Refreshing…"
+msgstr "A atualizar…"
+
+#: dialogs.cpp:222
+msgid "Catalogues refreshed."
+msgstr "Catálogos atualizados."
+
+#: dialogs.cpp:228
+msgid "Add or remove repositories of apps, extensions and plugins."
+msgstr "Adicione ou remova repositórios de aplicações, extensões e plugins."
+
+#: dialogs.cpp:237
+msgid "Review PKGBUILD"
+msgstr "Rever o PKGBUILD"
+
+#: dialogs.cpp:240
+msgid "Analyse with AI"
+msgstr "Analisar com IA"
+
+#: dialogs.cpp:245
+msgid "Install anyway"
+msgstr "Instalar mesmo assim"
+
+#: dialogs.cpp:246
+msgid "Review the PKGBUILD"
+msgstr "Reveja o PKGBUILD"
+
+#: dialogs.cpp:247
+msgid "Anything in a PKGBUILD runs with your permissions. Read it before you continue."
+msgstr "Tudo o que está num PKGBUILD é executado com as suas permissões. Leia-o antes de continuar."
+
+#: dialogs.cpp:256
+msgid "AppInstall updates"
+msgstr "Atualizações do AppInstall"
+
+#: dialogs.cpp:258
+msgid "A new version is available"
+msgstr "Está disponível uma nova versão"
+
+#: dialogs.cpp:258 updates_page.cpp:52
+msgid "Could not check for updates"
+msgstr "Não foi possível procurar atualizações"
+
+#: dialogs.cpp:258
+msgid "You are up to date"
+msgstr "Está atualizado"
+
+#: dialogs.cpp:259
+msgid "Check your internet connection and try again."
+msgstr "Verifique a ligação à internet e tente novamente."
+
+#: dialogs.cpp:260
+msgid "Version {latest} is available. You have {current}."
+msgstr "Está disponível a versão {latest}. Tem a {current}."
+
+#: dialogs.cpp:261
+msgid "You have the latest version: {current}"
+msgstr "Tem a versão mais recente: {current}"
+
+#: dialogs.cpp:263 updates_page.cpp:73
+msgid "View release"
+msgstr "Ver versão"
+
+#: extensions_page.cpp:21
+msgid "Browse"
+msgstr "Explorar"
+
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
+msgid "Installed"
+msgstr "Instalado"
+
+#: extensions_page.cpp:22
+msgid "Search extensions.gnome.org…"
+msgstr "Pesquisar em extensions.gnome.org…"
+
+#: extensions_page.cpp:25
+msgid "Toggle all"
+msgstr "Alternar todas"
+
+#: extensions_page.cpp:38
+msgid "Loading extensions…"
+msgstr "A carregar extensões…"
+
+#: extensions_page.cpp:48
+msgid "Could not list extensions"
+msgstr "Não foi possível listar as extensões"
+
+#: extensions_page.cpp:52
+msgid "No extensions installed"
+msgstr "Nenhuma extensão instalada"
+
+#: extensions_page.cpp:52
+msgid "Use Browse to find extensions for GNOME Shell."
+msgstr "Use Explorar para encontrar extensões do GNOME Shell."
+
+#: extensions_page.cpp:67
+msgid "Preferences"
+msgstr "Preferências"
+
+#: extensions_page.cpp:70
+msgid "Diagnosis"
+msgstr "Diagnóstico"
+
+#: extensions_page.cpp:80
+msgid "The extension will be removed."
+msgstr "A extensão será removida."
+
+#: extensions_page.cpp:110
+msgid "Searching extensions.gnome.org…"
+msgstr "A pesquisar em extensions.gnome.org…"
+
+#: extensions_page.cpp:116
+msgid "Could not reach extensions.gnome.org"
+msgstr "Não foi possível contactar extensions.gnome.org"
+
+#: extensions_page.cpp:130
+msgid "No extensions found"
+msgstr "Nenhuma extensão encontrada"
+
+#: extensions_page.cpp:130
+msgid "Try another search."
+msgstr "Tente outra pesquisa."
+
+#: installed_page.cpp:24
+msgid "Filter installed apps…"
+msgstr "Filtrar aplicações instaladas…"
+
+#: installed_page.cpp:48
+msgid "Loading installed apps…"
+msgstr "A carregar aplicações instaladas…"
+
+#: installed_page.cpp:73
+msgid "Could not list installed apps"
+msgstr "Não foi possível listar as aplicações instaladas"
+
+#: installed_page.cpp:80
+msgid "{n} installed"
+msgstr "{n} instaladas"
+
+#: installed_page.cpp:82 repos_page.cpp:66
+msgid "No apps found"
+msgstr "Nenhuma aplicação encontrada"
+
+#: installed_page.cpp:82
+msgid "Nothing installed matches that name."
+msgstr "Nada do que está instalado corresponde a esse nome."
+
+#: installed_page.cpp:89
+msgid "Show more"
+msgstr "Mostrar mais"
+
+#: local_page.cpp:53 store_page.cpp:161
+msgid "Select file…"
+msgstr "Selecionar ficheiro…"
+
+#: local_page.cpp:54 store_page.cpp:162
+msgid "Packages"
+msgstr "Pacotes"
+
+#: local_page.cpp:59
+msgid "Refresh"
+msgstr "Atualizar"
+
+#: local_page.cpp:60
+msgid "Install a package file"
+msgstr "Instalar um arquivo de pacote"
+
+#: local_page.cpp:61
+msgid "Install .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak or Snap files. You can also drop a file on this window."
+msgstr "Instale arquivos .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak ou Snap. Você também pode soltar um arquivo nesta janela."
+
+#: local_page.cpp:67 main.cpp:186 store_page.cpp:166
+msgid "Create PWA…"
+msgstr "Criar PWA…"
+
+#: local_page.cpp:68
+msgid "Web apps (PWA)"
+msgstr "Aplicativos web (PWA)"
+
+#: local_page.cpp:73
+msgid "Downloaded packages"
+msgstr "Pacotes baixados"
+
+#: local_page.cpp:88
+msgid "Looking for downloaded packages…"
+msgstr "Procurando pacotes baixados…"
+
+#: local_page.cpp:94
+msgid "No downloaded packages"
+msgstr "Nenhum pacote baixado"
+
+#: local_page.cpp:95
+msgid "Package files in your Downloads folder will show up here."
+msgstr "Os arquivos de pacote da sua pasta Downloads aparecerão aqui."
+
+#: main.cpp:82
+msgid "GNOME Extensions"
+msgstr "Extensões do GNOME"
+
+#: main.cpp:82 repos_page.cpp:28
+msgid "Repos"
+msgstr "Repos"
+
+#: main.cpp:82
+msgid "Search"
+msgstr "Pesquisar"
+
+#: main.cpp:82
+msgid "extensions"
+msgstr "extensões"
+
+#: main.cpp:82
+msgid "repos"
+msgstr "repos"
+
+#: main.cpp:83
+msgid "Cleanup"
+msgstr "Limpeza"
+
+#: main.cpp:83
+msgid "Installed apps"
+msgstr "Aplicações instaladas"
+
+#: main.cpp:83
+msgid "Local packages"
+msgstr "Pacotes locais"
+
+#: main.cpp:83
+msgid "Updates"
+msgstr "Atualizações"
+
+#: main.cpp:83
+msgid "cleanup"
+msgstr "limpeza"
+
+#: main.cpp:83
+msgid "updates"
+msgstr "atualizações"
+
+#: main.cpp:84
+msgid "Antivirus"
+msgstr "Antivírus"
+
+#: main.cpp:84
+msgid "antivirus"
+msgstr "antivírus"
+
+#: main.cpp:133
+msgid "AppInstall could not start"
+msgstr "Não foi possível iniciar o AppInstall"
+
+#: main.cpp:134
+msgid "The AppInstall service is not available. Reinstall the appinstall package."
+msgstr "O serviço do AppInstall não está disponível. Reinstale o pacote appinstall."
+
+#: main.cpp:170
+msgid "Menu"
+msgstr "Menu"
+
+#: main.cpp:180
+msgid "Search priority…"
+msgstr "Prioridade de pesquisa…"
+
+#: main.cpp:181
+msgid "Check for AppInstall updates"
+msgstr "Procurar atualizações do AppInstall"
+
+#: operations.cpp:31
+msgid "Working…"
+msgstr "A trabalhar…"
+
+#: operations.cpp:35
+msgid "Yes"
+msgstr "Sim"
+
+#: operations.cpp:36
+msgid "No"
+msgstr "Não"
+
+#: operations.cpp:50
+msgid "Cancelling…"
+msgstr "A cancelar…"
+
+#: operations.cpp:88
+msgid "The AppInstall service stopped unexpectedly."
+msgstr "O serviço do AppInstall parou inesperadamente."
+
+#: operations.cpp:89
+msgid "The operation could not be completed. The log below has the details."
+msgstr "Não foi possível concluir a operação. O registo abaixo tem os detalhes."
+
+#: operations.cpp:113
+msgid "Something went wrong"
+msgstr "Algo correu mal"
+
+#: operations.cpp:118
+msgid "Copy log"
+msgstr "Copiar registo"
+
+#: operations.cpp:119
+msgid "Open in terminal"
+msgstr "Abrir no terminal"
+
+#: repos_page.cpp:21
+msgid "Search repos…"
+msgstr "Pesquisar nos repos…"
+
+#: repos_page.cpp:23
+msgid "Add or remove repositories"
+msgstr "Adicionar ou remover repositórios"
+
+#: repos_page.cpp:23
+msgid "Sources"
+msgstr "Fontes"
+
+#: repos_page.cpp:26
+msgid "Refresh catalogue"
+msgstr "Atualizar catálogo"
+
+#: repos_page.cpp:29
+msgid "Apps, extensions and plugins from 3pp repositories"
+msgstr "Aplicações, extensões e plugins de repositórios 3pp"
+
+#: repos_page.cpp:40
+msgid "Loading repo catalogue…"
+msgstr "A carregar o catálogo de repos…"
+
+#: repos_page.cpp:55
+msgid "Could not load the catalogue"
+msgstr "Não foi possível carregar o catálogo"
+
+#: repos_page.cpp:66
+msgid "No package in your repos matches that search."
+msgstr "Nenhum pacote dos seus repos corresponde a essa pesquisa."
+
+#: store_page.cpp:36
+msgid "Search apps, extensions and packages…"
+msgstr "Pesquisar aplicações, extensões e pacotes…"
+
+#: store_page.cpp:74 store_page.cpp:135 store_page.cpp:142
+msgid "Searching…"
+msgstr "A pesquisar…"
+
+#: store_page.cpp:99
+msgid "Search with Google AI Mode"
+msgstr "Pesquisar com o Modo IA do Google"
+
+#: store_page.cpp:100
+msgid "Describe what you need and let the AI suggest packages."
+msgstr "Descreva o que precisa e deixe a IA sugerir pacotes."
+
+#: store_page.cpp:123
+msgid "All"
+msgstr "Tudo"
+
+#: store_page.cpp:137
+msgid "Search failed"
+msgstr "A pesquisa falhou"
+
+#: store_page.cpp:139
+msgid "No results"
+msgstr "Sem resultados"
+
+#: store_page.cpp:139
+msgid "Try another name, or ask Google AI Mode above."
+msgstr "Tente outro nome ou pergunte acima ao Modo IA do Google."
+
+#: store_page.cpp:141
+msgid "Results"
+msgstr "Resultados"
+
+#: store_page.cpp:167
+msgid "Do you have a local package file?"
+msgstr "Tem um ficheiro de pacote local?"
+
+#: store_page.cpp:168
+msgid "Install .deb, .rpm, .pkg.tar.zst or AppImage files, or turn a website into an app."
+msgstr "Instale ficheiros .deb, .rpm, .pkg.tar.zst ou AppImage, ou transforme um site numa aplicação."
+
+#: store_page.cpp:173
+msgid "Suggested apps could not be loaded"
+msgstr "Não foi possível carregar as aplicações sugeridas"
+
+#: store_page.cpp:174
+msgid "Without an internet connection you can only install local packages."
+msgstr "Sem ligação à internet só pode instalar pacotes locais."
+
+#: store_page.cpp:178
+msgid "Loading suggestions…"
+msgstr "A carregar sugestões…"
+
+#: ui.cpp:479
+msgid "No Results"
+msgstr "Sem resultados"
+
+#: ui.cpp:489
+msgid "OK"
+msgstr "OK"
+
+#: updates_page.cpp:16 updates_page.cpp:43
+msgid "Checking for updates…"
+msgstr "A procurar atualizações…"
+
+#: updates_page.cpp:17
+msgid "Check again"
+msgstr "Verificar novamente"
+
+#: updates_page.cpp:18
+msgid "Update all"
+msgstr "Atualizar tudo"
+
+#: updates_page.cpp:26
+msgid "Check for updates in the background and install them."
+msgstr "Procura atualizações em segundo plano e instala-as."
+
+#: updates_page.cpp:26
+msgid "Update automatically"
+msgstr "Atualizar automaticamente"
+
+#: updates_page.cpp:53
+msgid "Update check failed"
+msgstr "A verificação de atualizações falhou"
+
+#: updates_page.cpp:79
+msgid "New version available: {latest} (current: {current})"
+msgstr "Nova versão disponível: {latest} (atual: {current})"
+
+#: updates_page.cpp:93
+msgid "GNOME extension: {from} → {to}"
+msgstr "Extensão do GNOME: {from} → {to}"
+
+#: updates_page.cpp:101
+msgid "System repositories"
+msgstr "Repositórios do sistema"
+
+#: updates_page.cpp:106
+msgid "Your system is up to date"
+msgstr "O seu sistema está atualizado"
+
+#: updates_page.cpp:107
+msgid "Everything is up to date"
+msgstr "Tudo está atualizado"
+
+#: updates_page.cpp:107
+msgid "No updates are available right now."
+msgstr "Neste momento não há atualizações disponíveis."
+
+#: updates_page.cpp:110
+msgid "{n} updates available"
+msgstr "{n} atualizações disponíveis"
+
+#: updates_page.cpp:117
+msgid "Updating {name}…"
+msgstr "A atualizar {name}…"
+
+#: updates_page.cpp:126
+msgid "Updating the system…"
+msgstr "A atualizar o sistema…"
+
+#~ msgid "Size"
+#~ msgstr "Tamanho"

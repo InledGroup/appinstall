@@ -1,0 +1,1063 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: appinstall-gui\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: antivirus_page.cpp:15
+msgid "Checking ClamAV…"
+msgstr "Проверка ClamAV…"
+
+#: antivirus_page.cpp:16
+msgid "Install ClamAV"
+msgstr "Установить ClamAV"
+
+#: antivirus_page.cpp:18
+msgid "Antivirus status"
+msgstr "Состояние антивируса"
+
+#: antivirus_page.cpp:20
+msgid "Custom"
+msgstr "Выборочная"
+
+#: antivirus_page.cpp:20
+msgid "Full"
+msgstr "Полная"
+
+#: antivirus_page.cpp:20
+msgid "Quick"
+msgstr "Быстрая"
+
+#: antivirus_page.cpp:23
+msgid "Choose folder…"
+msgstr "Выбрать папку…"
+
+#: antivirus_page.cpp:29
+msgid "Scan settings"
+msgstr "Параметры проверки"
+
+#: antivirus_page.cpp:31
+msgid "Download the latest virus definitions"
+msgstr "Загрузить последние вирусные базы"
+
+#: antivirus_page.cpp:31
+msgid "Update definitions before scanning"
+msgstr "Обновить базы перед проверкой"
+
+#: antivirus_page.cpp:32
+msgid "Deep scan"
+msgstr "Глубокая проверка"
+
+#: antivirus_page.cpp:32
+msgid "Include archives and heuristic analysis"
+msgstr "Включая архивы и эвристический анализ"
+
+#: antivirus_page.cpp:34 updates_page.cpp:84 updates_page.cpp:91
+msgid "Update"
+msgstr "Обновить"
+
+#: antivirus_page.cpp:35
+msgid "Start scan"
+msgstr "Начать проверку"
+
+#: antivirus_page.cpp:36
+msgid "Cancel scan"
+msgstr "Отменить проверку"
+
+#: antivirus_page.cpp:40
+msgid "Ready to scan"
+msgstr "Готово к проверке"
+
+#: antivirus_page.cpp:43
+msgid "Protect your system with antivirus scans."
+msgstr "Защитите систему с помощью антивирусных проверок."
+
+#: antivirus_page.cpp:43
+msgid "Scan your system for viruses"
+msgstr "Проверьте систему на вирусы"
+
+#: antivirus_page.cpp:54
+msgid "Important user folders (~, /tmp, /var/tmp)"
+msgstr "Важные папки пользователя (~, /tmp, /var/tmp)"
+
+#: antivirus_page.cpp:54
+msgid "The whole system (it can take a long time)"
+msgstr "Вся система (может занять много времени)"
+
+#: antivirus_page.cpp:55
+msgid "Pick the folder you want to scan"
+msgstr "Выберите папку для проверки"
+
+#: antivirus_page.cpp:64
+msgid "installed"
+msgstr "установлено"
+
+#: antivirus_page.cpp:65
+msgid "ClamAV installed · {version}"
+msgstr "ClamAV установлен · {version}"
+
+#: antivirus_page.cpp:66
+msgid "ClamAV is not installed"
+msgstr "ClamAV не установлен"
+
+#: antivirus_page.cpp:75
+msgid "Installing ClamAV…"
+msgstr "Установка ClamAV…"
+
+#: antivirus_page.cpp:83 antivirus_page.cpp:85
+msgid "Updating virus definitions…"
+msgstr "Обновление вирусных баз…"
+
+#: antivirus_page.cpp:90
+msgid "The virus definitions were not updated."
+msgstr "Определения вирусов не были обновлены."
+
+#: antivirus_page.cpp:90
+msgid "Virus definitions are up to date."
+msgstr "Определения вирусов актуальны."
+
+#: antivirus_page.cpp:98
+msgid "Choose a folder"
+msgstr "Выберите папку"
+
+#: antivirus_page.cpp:98
+msgid "Pick the folder you want me to scan first."
+msgstr "Сначала выберите папку для проверки."
+
+#: antivirus_page.cpp:126
+msgid "Scanning for viruses…"
+msgstr "Поиск вирусов…"
+
+#: antivirus_page.cpp:143
+msgid "Scan cancelled"
+msgstr "Проверка отменена"
+
+#: antivirus_page.cpp:143
+msgid "The scan failed: {error}"
+msgstr "Проверка не удалась: {error}"
+
+#: antivirus_page.cpp:147
+msgid "Scan finished. Files scanned: {files} · threats: {threats}"
+msgstr "Проверка завершена. Проверено файлов: {files} · угроз: {threats}"
+
+#: antivirus_page.cpp:158
+msgid "Threats found"
+msgstr "Найденные угрозы"
+
+#: antivirus_page.cpp:159
+msgid "Quarantine"
+msgstr "Карантин"
+
+#: antivirus_page.cpp:160
+msgid "Delete"
+msgstr "Удалить"
+
+#: antivirus_page.cpp:171
+msgid "{n} files deleted"
+msgstr "Удалено файлов: {n}"
+
+#: antivirus_page.cpp:171
+msgid "{n} files moved to quarantine"
+msgstr "Файлов перемещено в карантин: {n}"
+
+#: antivirus_page.cpp:172
+msgid "{n} failed"
+msgstr "Не удалось: {n}"
+
+#: cleanup_page.cpp:20
+msgid "User application cache"
+msgstr "Кэш приложений пользователя"
+
+#: cleanup_page.cpp:21
+msgid "User trash"
+msgstr "Корзина пользователя"
+
+#: cleanup_page.cpp:22
+msgid "System temporary files"
+msgstr "Временные файлы системы"
+
+#: cleanup_page.cpp:23
+msgid "Image thumbnails"
+msgstr "Миниатюры изображений"
+
+#: cleanup_page.cpp:24
+msgid "Variable temporary files"
+msgstr "Изменяемые временные файлы"
+
+#: cleanup_page.cpp:25
+msgid "Application logs"
+msgstr "Журналы приложений"
+
+#: cleanup_page.cpp:26
+msgid "System logs (needs privileges)"
+msgstr "Системные журналы (нужны права)"
+
+#: cleanup_page.cpp:27
+msgid "Recent files list"
+msgstr "Список недавних файлов"
+
+#: cleanup_page.cpp:41
+msgid "Packages nobody needs any more"
+msgstr "Пакеты, которые больше никому не нужны"
+
+#: cleanup_page.cpp:41
+msgid "Remove orphan packages"
+msgstr "Удалить пакеты-сироты"
+
+#: cleanup_page.cpp:42
+msgid "Clean the package cache"
+msgstr "Очистить кэш пакетов"
+
+#: cleanup_page.cpp:42
+msgid "Downloaded installation files"
+msgstr "Загруженные установочные файлы"
+
+#: cleanup_page.cpp:44
+msgid "Analyse"
+msgstr "Анализ"
+
+#: cleanup_page.cpp:45
+msgid "Clean now"
+msgstr "Очистить сейчас"
+
+#: cleanup_page.cpp:46
+msgid "Clean the system?"
+msgstr "Очистить систему?"
+
+#: cleanup_page.cpp:47
+msgid "About {size} will be freed. This cannot be undone."
+msgstr "Будет освобождено около {size}. Это нельзя отменить."
+
+#: cleanup_page.cpp:48
+msgid "Clean"
+msgstr "Очистить"
+
+#: cleanup_page.cpp:53 cleanup_page.cpp:64
+msgid "Choose what to clean and press Analyse"
+msgstr "Выберите, что очистить, и нажмите «Анализ»"
+
+#: cleanup_page.cpp:54
+msgid "System cleanup"
+msgstr "Очистка системы"
+
+#: cleanup_page.cpp:54
+msgid "Tell me what to clean and I will leave your system tidy."
+msgstr "Скажите, что очистить, и система будет в порядке."
+
+#: cleanup_page.cpp:55
+msgid "Advanced options"
+msgstr "Дополнительные параметры"
+
+#: cleanup_page.cpp:55
+msgid "Folders to clean"
+msgstr "Папки для очистки"
+
+#: cleanup_page.cpp:79
+msgid "Analysing files…"
+msgstr "Анализ файлов…"
+
+#: cleanup_page.cpp:79
+msgid "Cleaning files…"
+msgstr "Очистка файлов…"
+
+#: cleanup_page.cpp:86
+msgid "Cleanup failed: {error}"
+msgstr "Не удалось очистить: {error}"
+
+#: cleanup_page.cpp:92
+msgid "Analysis finished. You can free: {size}"
+msgstr "Анализ завершён. Можно освободить: {size}"
+
+#: cleanup_page.cpp:95
+msgid "Cleanup finished. Space freed: {size}"
+msgstr "Очистка завершена. Освобождено: {size}"
+
+#: common.cpp:20
+msgid "System"
+msgstr "Система"
+
+#: common.cpp:26
+msgid "Extension"
+msgstr "Расширение"
+
+#: context.hpp:45
+msgid "store"
+msgstr "магазин"
+
+#: details_page.cpp:66
+msgid "Loading package information…"
+msgstr "Загрузка сведений о пакете…"
+
+#: details_page.cpp:74
+msgid "Package information is not available"
+msgstr "Информация о пакете недоступна"
+
+#: details_page.cpp:75 installed_page.cpp:73 repos_page.cpp:55
+#: store_page.cpp:137
+msgid "The AppInstall service is not running."
+msgstr "Служба AppInstall не запущена."
+
+#: details_page.cpp:76
+msgid "I could not read this package."
+msgstr "Не удалось прочитать этот пакет."
+
+#: details_page.cpp:105
+msgid "Verified author"
+msgstr "Проверенный автор"
+
+#: details_page.cpp:108
+msgid "Compatible with your GNOME version"
+msgstr "Совместимо с вашей версией GNOME"
+
+#: details_page.cpp:108
+msgid "Version not verified for your GNOME"
+msgstr "Версия не проверена для вашего GNOME"
+
+#: details_page.cpp:114 details_page.cpp:437 extensions_page.cpp:123
+#: repos_page.cpp:78
+msgid "Get"
+msgstr "Получить"
+
+#: details_page.cpp:114 details_page.cpp:210 details_page.cpp:437
+#: dialogs.cpp:106
+msgid "Install"
+msgstr "Установить"
+
+#: details_page.cpp:114 details_page.cpp:375 details_page.cpp:437
+#: extensions_page.cpp:78
+msgid "Uninstall"
+msgstr "Удалить"
+
+#: details_page.cpp:135 details_page.cpp:222
+msgid "Format"
+msgstr "Формат"
+
+#: details_page.cpp:136 details_page.cpp:137
+msgid "Downloads"
+msgstr "Загрузки"
+
+#: details_page.cpp:140
+msgid "Security"
+msgstr "Безопасность"
+
+#: details_page.cpp:142
+msgid "Developer"
+msgstr "Разработчик"
+
+#: details_page.cpp:166
+msgid "Screenshots and demo"
+msgstr "Снимки экрана и демо"
+
+#: details_page.cpp:180
+msgid "Information"
+msgstr "Информация"
+
+#: details_page.cpp:186
+msgid "Security audit"
+msgstr "Аудит безопасности"
+
+#: details_page.cpp:191
+msgid "Loading README…"
+msgstr "Загрузка README…"
+
+#: details_page.cpp:192
+msgid "README"
+msgstr "README"
+
+#: details_page.cpp:196
+msgid "Could not load README: {error}"
+msgstr "Не удалось загрузить README: {error}"
+
+#: details_page.cpp:210
+msgid "Reinstall"
+msgstr "Переустановить"
+
+#: details_page.cpp:214
+msgid "Plugins and extensions"
+msgstr "Плагины и расширения"
+
+#: details_page.cpp:221
+msgid "Installed size"
+msgstr "Установленный размер"
+
+#: details_page.cpp:223
+msgid "Dependencies"
+msgstr "Зависимости"
+
+#: details_page.cpp:223
+msgid "None"
+msgstr "Нет"
+
+#: details_page.cpp:224
+msgid "Technical details"
+msgstr "Технические сведения"
+
+#: details_page.cpp:228
+msgid "Review PKGBUILD…"
+msgstr "Проверить PKGBUILD…"
+
+#: details_page.cpp:229
+msgid "PKGBUILD"
+msgstr "PKGBUILD"
+
+#: details_page.cpp:230
+msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
+msgstr "Этот пакет собирается из AUR. Проверьте PKGBUILD перед установкой: всё, что в нём есть, выполняется с вашими правами."
+
+#: details_page.cpp:250
+msgid "Loading ratings and reviews…"
+msgstr "Загрузка оценок и отзывов…"
+
+#: details_page.cpp:257
+msgid "Could not load ratings and reviews."
+msgstr "Не удалось загрузить оценки и отзывы."
+
+#: details_page.cpp:266
+msgid "Ratings and reviews"
+msgstr "Оценки и отзывы"
+
+#: details_page.cpp:271
+msgid "Rating"
+msgstr "Оценка"
+
+#: details_page.cpp:283
+msgid "{count} ratings"
+msgstr "Оценок: {count}"
+
+#: details_page.cpp:308
+msgid "Anonymous"
+msgstr "Аноним"
+
+#: details_page.cpp:318
+msgid "There are no ratings or reviews for this app yet."
+msgstr "У этого приложения пока нет оценок и отзывов."
+
+#: details_page.cpp:320
+msgid "There are no written reviews yet."
+msgstr "Письменных отзывов пока нет."
+
+#: details_page.cpp:323
+msgid "Source: {source}"
+msgstr "Источник: {source}"
+
+#: details_page.cpp:374 extensions_page.cpp:80 installed_page.cpp:98
+msgid "Uninstall {name}?"
+msgstr "Удалить {name}?"
+
+#: details_page.cpp:375 installed_page.cpp:99
+msgid "The app and its package will be removed from your system."
+msgstr "Приложение и его пакет будут удалены из системы."
+
+#: details_page.cpp:392 dialogs.cpp:111 extensions_page.cpp:137 main.cpp:221
+msgid "Installing {name}…"
+msgstr "Установка {name}…"
+
+#: details_page.cpp:405 installed_page.cpp:130
+msgid "Uninstalling {name}…"
+msgstr "Удаление {name}…"
+
+#: details_page.cpp:418
+msgid "Installing plugin {name}…"
+msgstr "Установка плагина {name}…"
+
+#: details_page.cpp:427
+msgid "Could not read the PKGBUILD"
+msgstr "Не удалось прочитать PKGBUILD"
+
+#: details_page.cpp:427
+msgid "The AUR did not return it."
+msgstr "AUR его не вернул."
+
+#: dialogs.cpp:30 dialogs.cpp:38
+msgid "Create PWA"
+msgstr "Создать PWA"
+
+#: dialogs.cpp:33 dialogs.cpp:95
+msgid "App name"
+msgstr "Название приложения"
+
+#: dialogs.cpp:34
+msgid "Enter a web address and I will fetch its name and icon."
+msgstr "Введите веб-адрес, и я получу название и значок."
+
+#: dialogs.cpp:39
+msgid "Fetch name and icon"
+msgstr "Получить название и значок"
+
+#: dialogs.cpp:49
+msgid "Fetching…"
+msgstr "Получение…"
+
+#: dialogs.cpp:56
+msgid "Ready. You can adjust the name before creating it."
+msgstr "Готово. Перед созданием можно изменить название."
+
+#: dialogs.cpp:66 dialogs.cpp:103
+msgid "Choose icon…"
+msgstr "Выбрать значок…"
+
+#: dialogs.cpp:67 dialogs.cpp:104
+msgid "Images"
+msgstr "Изображения"
+
+#: dialogs.cpp:72
+msgid "Creating PWA {name}…"
+msgstr "Создание PWA {name}…"
+
+#: dialogs.cpp:81 dialogs.cpp:118 dialogs.cpp:151 dialogs.cpp:243
+msgid "Cancel"
+msgstr "Отмена"
+
+#: dialogs.cpp:82
+msgid "Create a PWA"
+msgstr "Создать PWA"
+
+#: dialogs.cpp:83 local_page.cpp:69
+msgid "Turn a website into an app with its own window and icon."
+msgstr "Превратите сайт в приложение с собственным окном и значком."
+
+#: dialogs.cpp:84
+msgid "Address"
+msgstr "Адрес"
+
+#: dialogs.cpp:84 dialogs.cpp:121
+msgid "Name"
+msgstr "Имя"
+
+#: dialogs.cpp:93
+msgid "Install AppImage"
+msgstr "Установить AppImage"
+
+#: dialogs.cpp:119
+msgid "Install an AppImage"
+msgstr "Установить AppImage"
+
+#: dialogs.cpp:130 dialogs.cpp:152
+msgid "Search priority"
+msgstr "Приоритет поиска"
+
+#: dialogs.cpp:146
+msgid "Save"
+msgstr "Сохранить"
+
+#: dialogs.cpp:153
+msgid "Choose which source appears first in search results."
+msgstr "Выберите, какой источник показывать первым в результатах поиска."
+
+#: dialogs.cpp:161 main.cpp:188
+msgid "About AppInstall"
+msgstr "Об AppInstall"
+
+#: dialogs.cpp:163 dialogs.cpp:226 dialogs.cpp:262 operations.cpp:121
+msgid "Close"
+msgstr "Закрыть"
+
+#: dialogs.cpp:164
+msgid "GitHub"
+msgstr "GitHub"
+
+#: dialogs.cpp:165 main.cpp:187
+msgid "Report an issue"
+msgstr "Сообщить о проблеме"
+
+#: dialogs.cpp:166
+msgid "AppInstall"
+msgstr "AppInstall"
+
+#: dialogs.cpp:168
+msgid "Install apps from system repositories, Flatpak, Snap, AUR, Homebrew, GNOME extensions and Pulsar repos."
+msgstr "Устанавливайте приложения из системных репозиториев, Flatpak, Snap, AUR, Homebrew, расширений GNOME и репозиториев Pulsar."
+
+#: dialogs.cpp:178 dialogs.cpp:227
+msgid "Repo sources"
+msgstr "Источники репозиториев"
+
+#: dialogs.cpp:191
+msgid "{n} packages"
+msgstr "Пакетов: {n}"
+
+#: dialogs.cpp:196
+msgid "Remove"
+msgstr "Удалить"
+
+#: dialogs.cpp:210
+msgid "Add"
+msgstr "Добавить"
+
+#: dialogs.cpp:213
+msgid "Adding repo…"
+msgstr "Добавление репозитория…"
+
+#: dialogs.cpp:215
+msgid "Repo added."
+msgstr "Репозиторий добавлен."
+
+#: dialogs.cpp:219
+msgid "Refresh all"
+msgstr "Обновить всё"
+
+#: dialogs.cpp:220
+msgid "Refreshing…"
+msgstr "Обновление…"
+
+#: dialogs.cpp:222
+msgid "Catalogues refreshed."
+msgstr "Каталоги обновлены."
+
+#: dialogs.cpp:228
+msgid "Add or remove repositories of apps, extensions and plugins."
+msgstr "Добавляйте и удаляйте репозитории приложений, расширений и плагинов."
+
+#: dialogs.cpp:237
+msgid "Review PKGBUILD"
+msgstr "Проверка PKGBUILD"
+
+#: dialogs.cpp:240
+msgid "Analyse with AI"
+msgstr "Проверить с помощью ИИ"
+
+#: dialogs.cpp:245
+msgid "Install anyway"
+msgstr "Всё равно установить"
+
+#: dialogs.cpp:246
+msgid "Review the PKGBUILD"
+msgstr "Проверьте PKGBUILD"
+
+#: dialogs.cpp:247
+msgid "Anything in a PKGBUILD runs with your permissions. Read it before you continue."
+msgstr "Всё, что есть в PKGBUILD, выполняется с вашими правами. Прочитайте его, прежде чем продолжить."
+
+#: dialogs.cpp:256
+msgid "AppInstall updates"
+msgstr "Обновления AppInstall"
+
+#: dialogs.cpp:258
+msgid "A new version is available"
+msgstr "Доступна новая версия"
+
+#: dialogs.cpp:258 updates_page.cpp:52
+msgid "Could not check for updates"
+msgstr "Не удалось проверить обновления"
+
+#: dialogs.cpp:258
+msgid "You are up to date"
+msgstr "У вас последняя версия"
+
+#: dialogs.cpp:259
+msgid "Check your internet connection and try again."
+msgstr "Проверьте подключение к интернету и повторите попытку."
+
+#: dialogs.cpp:260
+msgid "Version {latest} is available. You have {current}."
+msgstr "Доступна версия {latest}. У вас {current}."
+
+#: dialogs.cpp:261
+msgid "You have the latest version: {current}"
+msgstr "У вас последняя версия: {current}"
+
+#: dialogs.cpp:263 updates_page.cpp:73
+msgid "View release"
+msgstr "Открыть релиз"
+
+#: extensions_page.cpp:21
+msgid "Browse"
+msgstr "Обзор"
+
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
+msgid "Installed"
+msgstr "Установлено"
+
+#: extensions_page.cpp:22
+msgid "Search extensions.gnome.org…"
+msgstr "Поиск на extensions.gnome.org…"
+
+#: extensions_page.cpp:25
+msgid "Toggle all"
+msgstr "Переключить все"
+
+#: extensions_page.cpp:38
+msgid "Loading extensions…"
+msgstr "Загрузка расширений…"
+
+#: extensions_page.cpp:48
+msgid "Could not list extensions"
+msgstr "Не удалось получить список расширений"
+
+#: extensions_page.cpp:52
+msgid "No extensions installed"
+msgstr "Расширения не установлены"
+
+#: extensions_page.cpp:52
+msgid "Use Browse to find extensions for GNOME Shell."
+msgstr "Используйте «Обзор», чтобы найти расширения для GNOME Shell."
+
+#: extensions_page.cpp:67
+msgid "Preferences"
+msgstr "Настройки"
+
+#: extensions_page.cpp:70
+msgid "Diagnosis"
+msgstr "Диагностика"
+
+#: extensions_page.cpp:80
+msgid "The extension will be removed."
+msgstr "Расширение будет удалено."
+
+#: extensions_page.cpp:110
+msgid "Searching extensions.gnome.org…"
+msgstr "Поиск на extensions.gnome.org…"
+
+#: extensions_page.cpp:116
+msgid "Could not reach extensions.gnome.org"
+msgstr "Не удалось связаться с extensions.gnome.org"
+
+#: extensions_page.cpp:130
+msgid "No extensions found"
+msgstr "Расширения не найдены"
+
+#: extensions_page.cpp:130
+msgid "Try another search."
+msgstr "Попробуйте другой запрос."
+
+#: installed_page.cpp:24
+msgid "Filter installed apps…"
+msgstr "Фильтр установленных приложений…"
+
+#: installed_page.cpp:48
+msgid "Loading installed apps…"
+msgstr "Загрузка установленных приложений…"
+
+#: installed_page.cpp:73
+msgid "Could not list installed apps"
+msgstr "Не удалось получить список установленных приложений"
+
+#: installed_page.cpp:80
+msgid "{n} installed"
+msgstr "Установлено: {n}"
+
+#: installed_page.cpp:82 repos_page.cpp:66
+msgid "No apps found"
+msgstr "Приложения не найдены"
+
+#: installed_page.cpp:82
+msgid "Nothing installed matches that name."
+msgstr "Среди установленных нет совпадений с этим именем."
+
+#: installed_page.cpp:89
+msgid "Show more"
+msgstr "Показать ещё"
+
+#: local_page.cpp:53 store_page.cpp:161
+msgid "Select file…"
+msgstr "Выбрать файл…"
+
+#: local_page.cpp:54 store_page.cpp:162
+msgid "Packages"
+msgstr "Пакеты"
+
+#: local_page.cpp:59
+msgid "Refresh"
+msgstr "Обновить"
+
+#: local_page.cpp:60
+msgid "Install a package file"
+msgstr "Установить файл пакета"
+
+#: local_page.cpp:61
+msgid "Install .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak or Snap files. You can also drop a file on this window."
+msgstr "Устанавливайте файлы .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak или Snap. Файл также можно перетащить в это окно."
+
+#: local_page.cpp:67 main.cpp:186 store_page.cpp:166
+msgid "Create PWA…"
+msgstr "Создать PWA…"
+
+#: local_page.cpp:68
+msgid "Web apps (PWA)"
+msgstr "Веб-приложения (PWA)"
+
+#: local_page.cpp:73
+msgid "Downloaded packages"
+msgstr "Загруженные пакеты"
+
+#: local_page.cpp:88
+msgid "Looking for downloaded packages…"
+msgstr "Поиск загруженных пакетов…"
+
+#: local_page.cpp:94
+msgid "No downloaded packages"
+msgstr "Нет загруженных пакетов"
+
+#: local_page.cpp:95
+msgid "Package files in your Downloads folder will show up here."
+msgstr "Файлы пакетов из папки «Загрузки» появятся здесь."
+
+#: main.cpp:82
+msgid "GNOME Extensions"
+msgstr "Расширения GNOME"
+
+#: main.cpp:82 repos_page.cpp:28
+msgid "Repos"
+msgstr "Репозитории"
+
+#: main.cpp:82
+msgid "Search"
+msgstr "Поиск"
+
+#: main.cpp:82
+msgid "extensions"
+msgstr "расширения"
+
+#: main.cpp:82
+msgid "repos"
+msgstr "репозитории"
+
+#: main.cpp:83
+msgid "Cleanup"
+msgstr "Очистка"
+
+#: main.cpp:83
+msgid "Installed apps"
+msgstr "Установленные приложения"
+
+#: main.cpp:83
+msgid "Local packages"
+msgstr "Локальные пакеты"
+
+#: main.cpp:83
+msgid "Updates"
+msgstr "Обновления"
+
+#: main.cpp:83
+msgid "cleanup"
+msgstr "очистка"
+
+#: main.cpp:83
+msgid "updates"
+msgstr "обновления"
+
+#: main.cpp:84
+msgid "Antivirus"
+msgstr "Антивирус"
+
+#: main.cpp:84
+msgid "antivirus"
+msgstr "антивирус"
+
+#: main.cpp:133
+msgid "AppInstall could not start"
+msgstr "Не удалось запустить AppInstall"
+
+#: main.cpp:134
+msgid "The AppInstall service is not available. Reinstall the appinstall package."
+msgstr "Служба AppInstall недоступна. Переустановите пакет appinstall."
+
+#: main.cpp:170
+msgid "Menu"
+msgstr "Меню"
+
+#: main.cpp:180
+msgid "Search priority…"
+msgstr "Приоритет поиска…"
+
+#: main.cpp:181
+msgid "Check for AppInstall updates"
+msgstr "Проверить обновления AppInstall"
+
+#: operations.cpp:31
+msgid "Working…"
+msgstr "Выполняется…"
+
+#: operations.cpp:35
+msgid "Yes"
+msgstr "Да"
+
+#: operations.cpp:36
+msgid "No"
+msgstr "Нет"
+
+#: operations.cpp:50
+msgid "Cancelling…"
+msgstr "Отмена…"
+
+#: operations.cpp:88
+msgid "The AppInstall service stopped unexpectedly."
+msgstr "Служба AppInstall неожиданно остановилась."
+
+#: operations.cpp:89
+msgid "The operation could not be completed. The log below has the details."
+msgstr "Не удалось завершить операцию. Подробности смотрите в журнале ниже."
+
+#: operations.cpp:113
+msgid "Something went wrong"
+msgstr "Что-то пошло не так"
+
+#: operations.cpp:118
+msgid "Copy log"
+msgstr "Копировать журнал"
+
+#: operations.cpp:119
+msgid "Open in terminal"
+msgstr "Открыть в терминале"
+
+#: repos_page.cpp:21
+msgid "Search repos…"
+msgstr "Поиск в репозиториях…"
+
+#: repos_page.cpp:23
+msgid "Add or remove repositories"
+msgstr "Добавить или удалить репозитории"
+
+#: repos_page.cpp:23
+msgid "Sources"
+msgstr "Источники"
+
+#: repos_page.cpp:26
+msgid "Refresh catalogue"
+msgstr "Обновить каталог"
+
+#: repos_page.cpp:29
+msgid "Apps, extensions and plugins from 3pp repositories"
+msgstr "Приложения, расширения и плагины из репозиториев 3pp"
+
+#: repos_page.cpp:40
+msgid "Loading repo catalogue…"
+msgstr "Загрузка каталога репозиториев…"
+
+#: repos_page.cpp:55
+msgid "Could not load the catalogue"
+msgstr "Не удалось загрузить каталог"
+
+#: repos_page.cpp:66
+msgid "No package in your repos matches that search."
+msgstr "В ваших репозиториях нет пакетов, подходящих под этот запрос."
+
+#: store_page.cpp:36
+msgid "Search apps, extensions and packages…"
+msgstr "Поиск приложений, расширений и пакетов…"
+
+#: store_page.cpp:74 store_page.cpp:135 store_page.cpp:142
+msgid "Searching…"
+msgstr "Поиск…"
+
+#: store_page.cpp:99
+msgid "Search with Google AI Mode"
+msgstr "Искать в режиме ИИ Google"
+
+#: store_page.cpp:100
+msgid "Describe what you need and let the AI suggest packages."
+msgstr "Опишите, что вам нужно, и ИИ предложит пакеты."
+
+#: store_page.cpp:123
+msgid "All"
+msgstr "Все"
+
+#: store_page.cpp:137
+msgid "Search failed"
+msgstr "Поиск не удался"
+
+#: store_page.cpp:139
+msgid "No results"
+msgstr "Ничего не найдено"
+
+#: store_page.cpp:139
+msgid "Try another name, or ask Google AI Mode above."
+msgstr "Попробуйте другое название или спросите режим ИИ Google выше."
+
+#: store_page.cpp:141
+msgid "Results"
+msgstr "Результаты"
+
+#: store_page.cpp:167
+msgid "Do you have a local package file?"
+msgstr "Есть локальный файл пакета?"
+
+#: store_page.cpp:168
+msgid "Install .deb, .rpm, .pkg.tar.zst or AppImage files, or turn a website into an app."
+msgstr "Устанавливайте файлы .deb, .rpm, .pkg.tar.zst или AppImage либо превращайте сайты в приложения."
+
+#: store_page.cpp:173
+msgid "Suggested apps could not be loaded"
+msgstr "Не удалось загрузить рекомендуемые приложения"
+
+#: store_page.cpp:174
+msgid "Without an internet connection you can only install local packages."
+msgstr "Без подключения к интернету можно устанавливать только локальные пакеты."
+
+#: store_page.cpp:178
+msgid "Loading suggestions…"
+msgstr "Загрузка рекомендаций…"
+
+#: ui.cpp:479
+msgid "No Results"
+msgstr "Нет результатов"
+
+#: ui.cpp:489
+msgid "OK"
+msgstr "ОК"
+
+#: updates_page.cpp:16 updates_page.cpp:43
+msgid "Checking for updates…"
+msgstr "Проверка обновлений…"
+
+#: updates_page.cpp:17
+msgid "Check again"
+msgstr "Проверить снова"
+
+#: updates_page.cpp:18
+msgid "Update all"
+msgstr "Обновить всё"
+
+#: updates_page.cpp:26
+msgid "Check for updates in the background and install them."
+msgstr "Проверять обновления в фоне и устанавливать их."
+
+#: updates_page.cpp:26
+msgid "Update automatically"
+msgstr "Обновлять автоматически"
+
+#: updates_page.cpp:53
+msgid "Update check failed"
+msgstr "Не удалось проверить обновления"
+
+#: updates_page.cpp:79
+msgid "New version available: {latest} (current: {current})"
+msgstr "Доступна новая версия: {latest} (текущая: {current})"
+
+#: updates_page.cpp:93
+msgid "GNOME extension: {from} → {to}"
+msgstr "Расширение GNOME: {from} → {to}"
+
+#: updates_page.cpp:101
+msgid "System repositories"
+msgstr "Системные репозитории"
+
+#: updates_page.cpp:106
+msgid "Your system is up to date"
+msgstr "Система обновлена"
+
+#: updates_page.cpp:107
+msgid "Everything is up to date"
+msgstr "Всё актуально"
+
+#: updates_page.cpp:107
+msgid "No updates are available right now."
+msgstr "Сейчас обновлений нет."
+
+#: updates_page.cpp:110
+msgid "{n} updates available"
+msgstr "Доступно обновлений: {n}"
+
+#: updates_page.cpp:117
+msgid "Updating {name}…"
+msgstr "Обновление {name}…"
+
+#: updates_page.cpp:126
+msgid "Updating the system…"
+msgstr "Обновление системы…"
+
+#~ msgid "Size"
+#~ msgstr "Размер"

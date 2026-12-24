@@ -1,0 +1,6 @@
+{
+  "domain": "appinstall-gui",
+  "sources": [
+    {"kind": "uikit", "files": ["*.cpp", "*.hpp"]}
+  ]
+}

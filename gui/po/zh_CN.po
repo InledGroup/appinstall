@@ -1,0 +1,1063 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: appinstall-gui\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: antivirus_page.cpp:15
+msgid "Checking ClamAV…"
+msgstr "正在检查 ClamAV…"
+
+#: antivirus_page.cpp:16
+msgid "Install ClamAV"
+msgstr "安装 ClamAV"
+
+#: antivirus_page.cpp:18
+msgid "Antivirus status"
+msgstr "杀毒软件状态"
+
+#: antivirus_page.cpp:20
+msgid "Custom"
+msgstr "自定义"
+
+#: antivirus_page.cpp:20
+msgid "Full"
+msgstr "完整"
+
+#: antivirus_page.cpp:20
+msgid "Quick"
+msgstr "快速"
+
+#: antivirus_page.cpp:23
+msgid "Choose folder…"
+msgstr "选择文件夹…"
+
+#: antivirus_page.cpp:29
+msgid "Scan settings"
+msgstr "扫描设置"
+
+#: antivirus_page.cpp:31
+msgid "Download the latest virus definitions"
+msgstr "下载最新的病毒库"
+
+#: antivirus_page.cpp:31
+msgid "Update definitions before scanning"
+msgstr "扫描前更新病毒库"
+
+#: antivirus_page.cpp:32
+msgid "Deep scan"
+msgstr "深度扫描"
+
+#: antivirus_page.cpp:32
+msgid "Include archives and heuristic analysis"
+msgstr "包含压缩文件和启发式分析"
+
+#: antivirus_page.cpp:34 updates_page.cpp:84 updates_page.cpp:91
+msgid "Update"
+msgstr "更新"
+
+#: antivirus_page.cpp:35
+msgid "Start scan"
+msgstr "开始扫描"
+
+#: antivirus_page.cpp:36
+msgid "Cancel scan"
+msgstr "取消扫描"
+
+#: antivirus_page.cpp:40
+msgid "Ready to scan"
+msgstr "准备扫描"
+
+#: antivirus_page.cpp:43
+msgid "Protect your system with antivirus scans."
+msgstr "使用杀毒扫描保护你的系统。"
+
+#: antivirus_page.cpp:43
+msgid "Scan your system for viruses"
+msgstr "扫描系统中的病毒"
+
+#: antivirus_page.cpp:54
+msgid "Important user folders (~, /tmp, /var/tmp)"
+msgstr "用户重要文件夹 (~, /tmp, /var/tmp)"
+
+#: antivirus_page.cpp:54
+msgid "The whole system (it can take a long time)"
+msgstr "整个系统（可能需要很长时间）"
+
+#: antivirus_page.cpp:55
+msgid "Pick the folder you want to scan"
+msgstr "选择要扫描的文件夹"
+
+#: antivirus_page.cpp:64
+msgid "installed"
+msgstr "已安装"
+
+#: antivirus_page.cpp:65
+msgid "ClamAV installed · {version}"
+msgstr "已安装 ClamAV · {version}"
+
+#: antivirus_page.cpp:66
+msgid "ClamAV is not installed"
+msgstr "未安装 ClamAV"
+
+#: antivirus_page.cpp:75
+msgid "Installing ClamAV…"
+msgstr "正在安装 ClamAV…"
+
+#: antivirus_page.cpp:83 antivirus_page.cpp:85
+msgid "Updating virus definitions…"
+msgstr "正在更新病毒库…"
+
+#: antivirus_page.cpp:90
+msgid "The virus definitions were not updated."
+msgstr "病毒库未能更新。"
+
+#: antivirus_page.cpp:90
+msgid "Virus definitions are up to date."
+msgstr "病毒库已是最新。"
+
+#: antivirus_page.cpp:98
+msgid "Choose a folder"
+msgstr "选择文件夹"
+
+#: antivirus_page.cpp:98
+msgid "Pick the folder you want me to scan first."
+msgstr "请先选择要扫描的文件夹。"
+
+#: antivirus_page.cpp:126
+msgid "Scanning for viruses…"
+msgstr "正在扫描病毒…"
+
+#: antivirus_page.cpp:143
+msgid "Scan cancelled"
+msgstr "扫描已取消"
+
+#: antivirus_page.cpp:143
+msgid "The scan failed: {error}"
+msgstr "扫描失败：{error}"
+
+#: antivirus_page.cpp:147
+msgid "Scan finished. Files scanned: {files} · threats: {threats}"
+msgstr "扫描完成。已扫描文件：{files} · 威胁：{threats}"
+
+#: antivirus_page.cpp:158
+msgid "Threats found"
+msgstr "发现的威胁"
+
+#: antivirus_page.cpp:159
+msgid "Quarantine"
+msgstr "隔离"
+
+#: antivirus_page.cpp:160
+msgid "Delete"
+msgstr "删除"
+
+#: antivirus_page.cpp:171
+msgid "{n} files deleted"
+msgstr "已删除 {n} 个文件"
+
+#: antivirus_page.cpp:171
+msgid "{n} files moved to quarantine"
+msgstr "已将 {n} 个文件移入隔离区"
+
+#: antivirus_page.cpp:172
+msgid "{n} failed"
+msgstr "{n} 个失败"
+
+#: cleanup_page.cpp:20
+msgid "User application cache"
+msgstr "用户应用缓存"
+
+#: cleanup_page.cpp:21
+msgid "User trash"
+msgstr "用户回收站"
+
+#: cleanup_page.cpp:22
+msgid "System temporary files"
+msgstr "系统临时文件"
+
+#: cleanup_page.cpp:23
+msgid "Image thumbnails"
+msgstr "图片缩略图"
+
+#: cleanup_page.cpp:24
+msgid "Variable temporary files"
+msgstr "可变临时文件"
+
+#: cleanup_page.cpp:25
+msgid "Application logs"
+msgstr "应用日志"
+
+#: cleanup_page.cpp:26
+msgid "System logs (needs privileges)"
+msgstr "系统日志（需要权限）"
+
+#: cleanup_page.cpp:27
+msgid "Recent files list"
+msgstr "最近文件列表"
+
+#: cleanup_page.cpp:41
+msgid "Packages nobody needs any more"
+msgstr "不再被需要的软件包"
+
+#: cleanup_page.cpp:41
+msgid "Remove orphan packages"
+msgstr "删除孤立软件包"
+
+#: cleanup_page.cpp:42
+msgid "Clean the package cache"
+msgstr "清理软件包缓存"
+
+#: cleanup_page.cpp:42
+msgid "Downloaded installation files"
+msgstr "已下载的安装文件"
+
+#: cleanup_page.cpp:44
+msgid "Analyse"
+msgstr "分析"
+
+#: cleanup_page.cpp:45
+msgid "Clean now"
+msgstr "立即清理"
+
+#: cleanup_page.cpp:46
+msgid "Clean the system?"
+msgstr "清理系统？"
+
+#: cleanup_page.cpp:47
+msgid "About {size} will be freed. This cannot be undone."
+msgstr "将释放约 {size}。此操作无法撤销。"
+
+#: cleanup_page.cpp:48
+msgid "Clean"
+msgstr "清理"
+
+#: cleanup_page.cpp:53 cleanup_page.cpp:64
+msgid "Choose what to clean and press Analyse"
+msgstr "选择要清理的内容，然后点击“分析”"
+
+#: cleanup_page.cpp:54
+msgid "System cleanup"
+msgstr "系统清理"
+
+#: cleanup_page.cpp:54
+msgid "Tell me what to clean and I will leave your system tidy."
+msgstr "告诉我要清理什么，我会让你的系统焕然一新。"
+
+#: cleanup_page.cpp:55
+msgid "Advanced options"
+msgstr "高级选项"
+
+#: cleanup_page.cpp:55
+msgid "Folders to clean"
+msgstr "要清理的文件夹"
+
+#: cleanup_page.cpp:79
+msgid "Analysing files…"
+msgstr "正在分析文件…"
+
+#: cleanup_page.cpp:79
+msgid "Cleaning files…"
+msgstr "正在清理文件…"
+
+#: cleanup_page.cpp:86
+msgid "Cleanup failed: {error}"
+msgstr "清理失败：{error}"
+
+#: cleanup_page.cpp:92
+msgid "Analysis finished. You can free: {size}"
+msgstr "分析完成。可释放：{size}"
+
+#: cleanup_page.cpp:95
+msgid "Cleanup finished. Space freed: {size}"
+msgstr "清理完成。已释放空间：{size}"
+
+#: common.cpp:20
+msgid "System"
+msgstr "系统"
+
+#: common.cpp:26
+msgid "Extension"
+msgstr "扩展"
+
+#: context.hpp:45
+msgid "store"
+msgstr "商店"
+
+#: details_page.cpp:66
+msgid "Loading package information…"
+msgstr "正在加载软件包信息…"
+
+#: details_page.cpp:74
+msgid "Package information is not available"
+msgstr "无法获取软件包信息"
+
+#: details_page.cpp:75 installed_page.cpp:73 repos_page.cpp:55
+#: store_page.cpp:137
+msgid "The AppInstall service is not running."
+msgstr "AppInstall 服务未运行。"
+
+#: details_page.cpp:76
+msgid "I could not read this package."
+msgstr "无法读取此软件包。"
+
+#: details_page.cpp:105
+msgid "Verified author"
+msgstr "已验证的作者"
+
+#: details_page.cpp:108
+msgid "Compatible with your GNOME version"
+msgstr "与你的 GNOME 版本兼容"
+
+#: details_page.cpp:108
+msgid "Version not verified for your GNOME"
+msgstr "此版本未针对你的 GNOME 验证"
+
+#: details_page.cpp:114 details_page.cpp:437 extensions_page.cpp:123
+#: repos_page.cpp:78
+msgid "Get"
+msgstr "获取"
+
+#: details_page.cpp:114 details_page.cpp:210 details_page.cpp:437
+#: dialogs.cpp:106
+msgid "Install"
+msgstr "安装"
+
+#: details_page.cpp:114 details_page.cpp:375 details_page.cpp:437
+#: extensions_page.cpp:78
+msgid "Uninstall"
+msgstr "卸载"
+
+#: details_page.cpp:135 details_page.cpp:222
+msgid "Format"
+msgstr "格式"
+
+#: details_page.cpp:136 details_page.cpp:137
+msgid "Downloads"
+msgstr "下载量"
+
+#: details_page.cpp:140
+msgid "Security"
+msgstr "安全"
+
+#: details_page.cpp:142
+msgid "Developer"
+msgstr "开发者"
+
+#: details_page.cpp:166
+msgid "Screenshots and demo"
+msgstr "截图和演示"
+
+#: details_page.cpp:180
+msgid "Information"
+msgstr "信息"
+
+#: details_page.cpp:186
+msgid "Security audit"
+msgstr "安全审计"
+
+#: details_page.cpp:191
+msgid "Loading README…"
+msgstr "正在加载 README…"
+
+#: details_page.cpp:192
+msgid "README"
+msgstr "README"
+
+#: details_page.cpp:196
+msgid "Could not load README: {error}"
+msgstr "无法加载 README：{error}"
+
+#: details_page.cpp:210
+msgid "Reinstall"
+msgstr "重新安装"
+
+#: details_page.cpp:214
+msgid "Plugins and extensions"
+msgstr "插件和扩展"
+
+#: details_page.cpp:221
+msgid "Installed size"
+msgstr "安装后大小"
+
+#: details_page.cpp:223
+msgid "Dependencies"
+msgstr "依赖项"
+
+#: details_page.cpp:223
+msgid "None"
+msgstr "无"
+
+#: details_page.cpp:224
+msgid "Technical details"
+msgstr "技术详情"
+
+#: details_page.cpp:228
+msgid "Review PKGBUILD…"
+msgstr "查看 PKGBUILD…"
+
+#: details_page.cpp:229
+msgid "PKGBUILD"
+msgstr "PKGBUILD"
+
+#: details_page.cpp:230
+msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
+msgstr "此软件包从 AUR 构建。安装前请检查 PKGBUILD：其中的任何内容都将以你的权限运行。"
+
+#: details_page.cpp:250
+msgid "Loading ratings and reviews…"
+msgstr "正在加载评分和评论…"
+
+#: details_page.cpp:257
+msgid "Could not load ratings and reviews."
+msgstr "无法加载评分和评论。"
+
+#: details_page.cpp:266
+msgid "Ratings and reviews"
+msgstr "评分和评论"
+
+#: details_page.cpp:271
+msgid "Rating"
+msgstr "评分"
+
+#: details_page.cpp:283
+msgid "{count} ratings"
+msgstr "{count} 个评分"
+
+#: details_page.cpp:308
+msgid "Anonymous"
+msgstr "匿名"
+
+#: details_page.cpp:318
+msgid "There are no ratings or reviews for this app yet."
+msgstr "此应用还没有评分或评论。"
+
+#: details_page.cpp:320
+msgid "There are no written reviews yet."
+msgstr "还没有文字评论。"
+
+#: details_page.cpp:323
+msgid "Source: {source}"
+msgstr "来源：{source}"
+
+#: details_page.cpp:374 extensions_page.cpp:80 installed_page.cpp:98
+msgid "Uninstall {name}?"
+msgstr "卸载 {name}？"
+
+#: details_page.cpp:375 installed_page.cpp:99
+msgid "The app and its package will be removed from your system."
+msgstr "应用及其软件包将从系统中移除。"
+
+#: details_page.cpp:392 dialogs.cpp:111 extensions_page.cpp:137 main.cpp:221
+msgid "Installing {name}…"
+msgstr "正在安装 {name}…"
+
+#: details_page.cpp:405 installed_page.cpp:130
+msgid "Uninstalling {name}…"
+msgstr "正在卸载 {name}…"
+
+#: details_page.cpp:418
+msgid "Installing plugin {name}…"
+msgstr "正在安装插件 {name}…"
+
+#: details_page.cpp:427
+msgid "Could not read the PKGBUILD"
+msgstr "无法读取 PKGBUILD"
+
+#: details_page.cpp:427
+msgid "The AUR did not return it."
+msgstr "AUR 未返回该文件。"
+
+#: dialogs.cpp:30 dialogs.cpp:38
+msgid "Create PWA"
+msgstr "创建 PWA"
+
+#: dialogs.cpp:33 dialogs.cpp:95
+msgid "App name"
+msgstr "应用名称"
+
+#: dialogs.cpp:34
+msgid "Enter a web address and I will fetch its name and icon."
+msgstr "输入网址，我会获取其名称和图标。"
+
+#: dialogs.cpp:39
+msgid "Fetch name and icon"
+msgstr "获取名称和图标"
+
+#: dialogs.cpp:49
+msgid "Fetching…"
+msgstr "正在获取…"
+
+#: dialogs.cpp:56
+msgid "Ready. You can adjust the name before creating it."
+msgstr "已就绪。创建前可以调整名称。"
+
+#: dialogs.cpp:66 dialogs.cpp:103
+msgid "Choose icon…"
+msgstr "选择图标…"
+
+#: dialogs.cpp:67 dialogs.cpp:104
+msgid "Images"
+msgstr "图片"
+
+#: dialogs.cpp:72
+msgid "Creating PWA {name}…"
+msgstr "正在创建 PWA {name}…"
+
+#: dialogs.cpp:81 dialogs.cpp:118 dialogs.cpp:151 dialogs.cpp:243
+msgid "Cancel"
+msgstr "取消"
+
+#: dialogs.cpp:82
+msgid "Create a PWA"
+msgstr "创建 PWA"
+
+#: dialogs.cpp:83 local_page.cpp:69
+msgid "Turn a website into an app with its own window and icon."
+msgstr "把网站变成拥有独立窗口和图标的应用。"
+
+#: dialogs.cpp:84
+msgid "Address"
+msgstr "地址"
+
+#: dialogs.cpp:84 dialogs.cpp:121
+msgid "Name"
+msgstr "名称"
+
+#: dialogs.cpp:93
+msgid "Install AppImage"
+msgstr "安装 AppImage"
+
+#: dialogs.cpp:119
+msgid "Install an AppImage"
+msgstr "安装 AppImage"
+
+#: dialogs.cpp:130 dialogs.cpp:152
+msgid "Search priority"
+msgstr "搜索优先级"
+
+#: dialogs.cpp:146
+msgid "Save"
+msgstr "保存"
+
+#: dialogs.cpp:153
+msgid "Choose which source appears first in search results."
+msgstr "选择哪个来源优先显示在搜索结果中。"
+
+#: dialogs.cpp:161 main.cpp:188
+msgid "About AppInstall"
+msgstr "关于 AppInstall"
+
+#: dialogs.cpp:163 dialogs.cpp:226 dialogs.cpp:262 operations.cpp:121
+msgid "Close"
+msgstr "关闭"
+
+#: dialogs.cpp:164
+msgid "GitHub"
+msgstr "GitHub"
+
+#: dialogs.cpp:165 main.cpp:187
+msgid "Report an issue"
+msgstr "报告问题"
+
+#: dialogs.cpp:166
+msgid "AppInstall"
+msgstr "AppInstall"
+
+#: dialogs.cpp:168
+msgid "Install apps from system repositories, Flatpak, Snap, AUR, Homebrew, GNOME extensions and Pulsar repos."
+msgstr "从系统仓库、Flatpak、Snap、AUR、Homebrew、GNOME 扩展和 Pulsar 仓库安装应用。"
+
+#: dialogs.cpp:178 dialogs.cpp:227
+msgid "Repo sources"
+msgstr "仓库来源"
+
+#: dialogs.cpp:191
+msgid "{n} packages"
+msgstr "{n} 个软件包"
+
+#: dialogs.cpp:196
+msgid "Remove"
+msgstr "移除"
+
+#: dialogs.cpp:210
+msgid "Add"
+msgstr "添加"
+
+#: dialogs.cpp:213
+msgid "Adding repo…"
+msgstr "正在添加仓库…"
+
+#: dialogs.cpp:215
+msgid "Repo added."
+msgstr "仓库已添加。"
+
+#: dialogs.cpp:219
+msgid "Refresh all"
+msgstr "全部刷新"
+
+#: dialogs.cpp:220
+msgid "Refreshing…"
+msgstr "正在刷新…"
+
+#: dialogs.cpp:222
+msgid "Catalogues refreshed."
+msgstr "目录已刷新。"
+
+#: dialogs.cpp:228
+msgid "Add or remove repositories of apps, extensions and plugins."
+msgstr "添加或移除应用、扩展和插件的仓库。"
+
+#: dialogs.cpp:237
+msgid "Review PKGBUILD"
+msgstr "查看 PKGBUILD"
+
+#: dialogs.cpp:240
+msgid "Analyse with AI"
+msgstr "用 AI 分析"
+
+#: dialogs.cpp:245
+msgid "Install anyway"
+msgstr "仍然安装"
+
+#: dialogs.cpp:246
+msgid "Review the PKGBUILD"
+msgstr "查看 PKGBUILD"
+
+#: dialogs.cpp:247
+msgid "Anything in a PKGBUILD runs with your permissions. Read it before you continue."
+msgstr "PKGBUILD 中的所有内容都会以你的权限运行。继续之前请先阅读。"
+
+#: dialogs.cpp:256
+msgid "AppInstall updates"
+msgstr "AppInstall 更新"
+
+#: dialogs.cpp:258
+msgid "A new version is available"
+msgstr "有新版本可用"
+
+#: dialogs.cpp:258 updates_page.cpp:52
+msgid "Could not check for updates"
+msgstr "无法检查更新"
+
+#: dialogs.cpp:258
+msgid "You are up to date"
+msgstr "已是最新"
+
+#: dialogs.cpp:259
+msgid "Check your internet connection and try again."
+msgstr "请检查网络连接后重试。"
+
+#: dialogs.cpp:260
+msgid "Version {latest} is available. You have {current}."
+msgstr "有新版本 {latest}。你当前使用的是 {current}。"
+
+#: dialogs.cpp:261
+msgid "You have the latest version: {current}"
+msgstr "你使用的是最新版本：{current}"
+
+#: dialogs.cpp:263 updates_page.cpp:73
+msgid "View release"
+msgstr "查看发布"
+
+#: extensions_page.cpp:21
+msgid "Browse"
+msgstr "浏览"
+
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
+msgid "Installed"
+msgstr "已安装"
+
+#: extensions_page.cpp:22
+msgid "Search extensions.gnome.org…"
+msgstr "搜索 extensions.gnome.org…"
+
+#: extensions_page.cpp:25
+msgid "Toggle all"
+msgstr "全部切换"
+
+#: extensions_page.cpp:38
+msgid "Loading extensions…"
+msgstr "正在加载扩展…"
+
+#: extensions_page.cpp:48
+msgid "Could not list extensions"
+msgstr "无法列出扩展"
+
+#: extensions_page.cpp:52
+msgid "No extensions installed"
+msgstr "未安装任何扩展"
+
+#: extensions_page.cpp:52
+msgid "Use Browse to find extensions for GNOME Shell."
+msgstr "使用“浏览”查找 GNOME Shell 扩展。"
+
+#: extensions_page.cpp:67
+msgid "Preferences"
+msgstr "偏好设置"
+
+#: extensions_page.cpp:70
+msgid "Diagnosis"
+msgstr "诊断"
+
+#: extensions_page.cpp:80
+msgid "The extension will be removed."
+msgstr "该扩展将被移除。"
+
+#: extensions_page.cpp:110
+msgid "Searching extensions.gnome.org…"
+msgstr "正在搜索 extensions.gnome.org…"
+
+#: extensions_page.cpp:116
+msgid "Could not reach extensions.gnome.org"
+msgstr "无法连接 extensions.gnome.org"
+
+#: extensions_page.cpp:130
+msgid "No extensions found"
+msgstr "未找到扩展"
+
+#: extensions_page.cpp:130
+msgid "Try another search."
+msgstr "请尝试其他搜索。"
+
+#: installed_page.cpp:24
+msgid "Filter installed apps…"
+msgstr "筛选已安装应用…"
+
+#: installed_page.cpp:48
+msgid "Loading installed apps…"
+msgstr "正在加载已安装应用…"
+
+#: installed_page.cpp:73
+msgid "Could not list installed apps"
+msgstr "无法列出已安装应用"
+
+#: installed_page.cpp:80
+msgid "{n} installed"
+msgstr "已安装 {n} 个"
+
+#: installed_page.cpp:82 repos_page.cpp:66
+msgid "No apps found"
+msgstr "未找到应用"
+
+#: installed_page.cpp:82
+msgid "Nothing installed matches that name."
+msgstr "没有与该名称匹配的已安装应用。"
+
+#: installed_page.cpp:89
+msgid "Show more"
+msgstr "显示更多"
+
+#: local_page.cpp:53 store_page.cpp:161
+msgid "Select file…"
+msgstr "选择文件…"
+
+#: local_page.cpp:54 store_page.cpp:162
+msgid "Packages"
+msgstr "软件包"
+
+#: local_page.cpp:59
+msgid "Refresh"
+msgstr "刷新"
+
+#: local_page.cpp:60
+msgid "Install a package file"
+msgstr "安装软件包文件"
+
+#: local_page.cpp:61
+msgid "Install .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak or Snap files. You can also drop a file on this window."
+msgstr "安装 .deb、.rpm、.pkg.tar.zst、AppImage、Flatpak 或 Snap 文件。也可以将文件拖到此窗口。"
+
+#: local_page.cpp:67 main.cpp:186 store_page.cpp:166
+msgid "Create PWA…"
+msgstr "创建 PWA…"
+
+#: local_page.cpp:68
+msgid "Web apps (PWA)"
+msgstr "网页应用 (PWA)"
+
+#: local_page.cpp:73
+msgid "Downloaded packages"
+msgstr "已下载的软件包"
+
+#: local_page.cpp:88
+msgid "Looking for downloaded packages…"
+msgstr "正在查找已下载的软件包…"
+
+#: local_page.cpp:94
+msgid "No downloaded packages"
+msgstr "没有已下载的软件包"
+
+#: local_page.cpp:95
+msgid "Package files in your Downloads folder will show up here."
+msgstr "“下载”文件夹中的软件包文件将显示在这里。"
+
+#: main.cpp:82
+msgid "GNOME Extensions"
+msgstr "GNOME 扩展"
+
+#: main.cpp:82 repos_page.cpp:28
+msgid "Repos"
+msgstr "仓库"
+
+#: main.cpp:82
+msgid "Search"
+msgstr "搜索"
+
+#: main.cpp:82
+msgid "extensions"
+msgstr "扩展"
+
+#: main.cpp:82
+msgid "repos"
+msgstr "仓库"
+
+#: main.cpp:83
+msgid "Cleanup"
+msgstr "清理"
+
+#: main.cpp:83
+msgid "Installed apps"
+msgstr "已安装应用"
+
+#: main.cpp:83
+msgid "Local packages"
+msgstr "本地软件包"
+
+#: main.cpp:83
+msgid "Updates"
+msgstr "更新"
+
+#: main.cpp:83
+msgid "cleanup"
+msgstr "清理"
+
+#: main.cpp:83
+msgid "updates"
+msgstr "更新"
+
+#: main.cpp:84
+msgid "Antivirus"
+msgstr "杀毒"
+
+#: main.cpp:84
+msgid "antivirus"
+msgstr "杀毒"
+
+#: main.cpp:133
+msgid "AppInstall could not start"
+msgstr "无法启动 AppInstall"
+
+#: main.cpp:134
+msgid "The AppInstall service is not available. Reinstall the appinstall package."
+msgstr "AppInstall 服务不可用。请重新安装 appinstall 软件包。"
+
+#: main.cpp:170
+msgid "Menu"
+msgstr "菜单"
+
+#: main.cpp:180
+msgid "Search priority…"
+msgstr "搜索优先级…"
+
+#: main.cpp:181
+msgid "Check for AppInstall updates"
+msgstr "检查 AppInstall 更新"
+
+#: operations.cpp:31
+msgid "Working…"
+msgstr "处理中…"
+
+#: operations.cpp:35
+msgid "Yes"
+msgstr "是"
+
+#: operations.cpp:36
+msgid "No"
+msgstr "否"
+
+#: operations.cpp:50
+msgid "Cancelling…"
+msgstr "正在取消…"
+
+#: operations.cpp:88
+msgid "The AppInstall service stopped unexpectedly."
+msgstr "AppInstall 服务意外停止。"
+
+#: operations.cpp:89
+msgid "The operation could not be completed. The log below has the details."
+msgstr "无法完成操作。详情见下方日志。"
+
+#: operations.cpp:113
+msgid "Something went wrong"
+msgstr "出了点问题"
+
+#: operations.cpp:118
+msgid "Copy log"
+msgstr "复制日志"
+
+#: operations.cpp:119
+msgid "Open in terminal"
+msgstr "在终端中打开"
+
+#: repos_page.cpp:21
+msgid "Search repos…"
+msgstr "搜索仓库…"
+
+#: repos_page.cpp:23
+msgid "Add or remove repositories"
+msgstr "添加或移除仓库"
+
+#: repos_page.cpp:23
+msgid "Sources"
+msgstr "来源"
+
+#: repos_page.cpp:26
+msgid "Refresh catalogue"
+msgstr "刷新目录"
+
+#: repos_page.cpp:29
+msgid "Apps, extensions and plugins from 3pp repositories"
+msgstr "来自 3pp 仓库的应用、扩展和插件"
+
+#: repos_page.cpp:40
+msgid "Loading repo catalogue…"
+msgstr "正在加载仓库目录…"
+
+#: repos_page.cpp:55
+msgid "Could not load the catalogue"
+msgstr "无法加载目录"
+
+#: repos_page.cpp:66
+msgid "No package in your repos matches that search."
+msgstr "你的仓库中没有匹配此搜索的软件包。"
+
+#: store_page.cpp:36
+msgid "Search apps, extensions and packages…"
+msgstr "搜索应用、扩展和软件包…"
+
+#: store_page.cpp:74 store_page.cpp:135 store_page.cpp:142
+msgid "Searching…"
+msgstr "正在搜索…"
+
+#: store_page.cpp:99
+msgid "Search with Google AI Mode"
+msgstr "使用 Google AI 模式搜索"
+
+#: store_page.cpp:100
+msgid "Describe what you need and let the AI suggest packages."
+msgstr "描述你的需求，让 AI 推荐软件包。"
+
+#: store_page.cpp:123
+msgid "All"
+msgstr "全部"
+
+#: store_page.cpp:137
+msgid "Search failed"
+msgstr "搜索失败"
+
+#: store_page.cpp:139
+msgid "No results"
+msgstr "无结果"
+
+#: store_page.cpp:139
+msgid "Try another name, or ask Google AI Mode above."
+msgstr "试试其他名称，或在上方询问 Google AI 模式。"
+
+#: store_page.cpp:141
+msgid "Results"
+msgstr "结果"
+
+#: store_page.cpp:167
+msgid "Do you have a local package file?"
+msgstr "你有本地软件包文件吗？"
+
+#: store_page.cpp:168
+msgid "Install .deb, .rpm, .pkg.tar.zst or AppImage files, or turn a website into an app."
+msgstr "安装 .deb、.rpm、.pkg.tar.zst 或 AppImage 文件，或将网站变成应用。"
+
+#: store_page.cpp:173
+msgid "Suggested apps could not be loaded"
+msgstr "无法加载推荐应用"
+
+#: store_page.cpp:174
+msgid "Without an internet connection you can only install local packages."
+msgstr "没有网络连接时，只能安装本地软件包。"
+
+#: store_page.cpp:178
+msgid "Loading suggestions…"
+msgstr "正在加载推荐…"
+
+#: ui.cpp:479
+msgid "No Results"
+msgstr "无结果"
+
+#: ui.cpp:489
+msgid "OK"
+msgstr "确定"
+
+#: updates_page.cpp:16 updates_page.cpp:43
+msgid "Checking for updates…"
+msgstr "正在检查更新…"
+
+#: updates_page.cpp:17
+msgid "Check again"
+msgstr "重新检查"
+
+#: updates_page.cpp:18
+msgid "Update all"
+msgstr "全部更新"
+
+#: updates_page.cpp:26
+msgid "Check for updates in the background and install them."
+msgstr "在后台检查更新并安装。"
+
+#: updates_page.cpp:26
+msgid "Update automatically"
+msgstr "自动更新"
+
+#: updates_page.cpp:53
+msgid "Update check failed"
+msgstr "检查更新失败"
+
+#: updates_page.cpp:79
+msgid "New version available: {latest} (current: {current})"
+msgstr "有新版本：{latest}（当前：{current}）"
+
+#: updates_page.cpp:93
+msgid "GNOME extension: {from} → {to}"
+msgstr "GNOME 扩展：{from} → {to}"
+
+#: updates_page.cpp:101
+msgid "System repositories"
+msgstr "系统仓库"
+
+#: updates_page.cpp:106
+msgid "Your system is up to date"
+msgstr "你的系统已是最新"
+
+#: updates_page.cpp:107
+msgid "Everything is up to date"
+msgstr "一切都是最新的"
+
+#: updates_page.cpp:107
+msgid "No updates are available right now."
+msgstr "目前没有可用更新。"
+
+#: updates_page.cpp:110
+msgid "{n} updates available"
+msgstr "有 {n} 个可用更新"
+
+#: updates_page.cpp:117
+msgid "Updating {name}…"
+msgstr "正在更新 {name}…"
+
+#: updates_page.cpp:126
+msgid "Updating the system…"
+msgstr "正在更新系统…"
+
+#~ msgid "Size"
+#~ msgstr "大小"

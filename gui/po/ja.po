@@ -1,0 +1,1063 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: appinstall-gui\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: antivirus_page.cpp:15
+msgid "Checking ClamAV…"
+msgstr "ClamAV を確認しています…"
+
+#: antivirus_page.cpp:16
+msgid "Install ClamAV"
+msgstr "ClamAV をインストール"
+
+#: antivirus_page.cpp:18
+msgid "Antivirus status"
+msgstr "アンチウイルスの状態"
+
+#: antivirus_page.cpp:20
+msgid "Custom"
+msgstr "カスタム"
+
+#: antivirus_page.cpp:20
+msgid "Full"
+msgstr "フル"
+
+#: antivirus_page.cpp:20
+msgid "Quick"
+msgstr "クイック"
+
+#: antivirus_page.cpp:23
+msgid "Choose folder…"
+msgstr "フォルダを選択…"
+
+#: antivirus_page.cpp:29
+msgid "Scan settings"
+msgstr "スキャン設定"
+
+#: antivirus_page.cpp:31
+msgid "Download the latest virus definitions"
+msgstr "最新のウイルス定義をダウンロードします"
+
+#: antivirus_page.cpp:31
+msgid "Update definitions before scanning"
+msgstr "スキャン前に定義を更新"
+
+#: antivirus_page.cpp:32
+msgid "Deep scan"
+msgstr "ディープスキャン"
+
+#: antivirus_page.cpp:32
+msgid "Include archives and heuristic analysis"
+msgstr "圧縮ファイルとヒューリスティック分析を含めます"
+
+#: antivirus_page.cpp:34 updates_page.cpp:84 updates_page.cpp:91
+msgid "Update"
+msgstr "更新"
+
+#: antivirus_page.cpp:35
+msgid "Start scan"
+msgstr "スキャンを開始"
+
+#: antivirus_page.cpp:36
+msgid "Cancel scan"
+msgstr "スキャンをキャンセル"
+
+#: antivirus_page.cpp:40
+msgid "Ready to scan"
+msgstr "スキャンの準備ができました"
+
+#: antivirus_page.cpp:43
+msgid "Protect your system with antivirus scans."
+msgstr "ウイルススキャンでシステムを保護します。"
+
+#: antivirus_page.cpp:43
+msgid "Scan your system for viruses"
+msgstr "システムをウイルススキャン"
+
+#: antivirus_page.cpp:54
+msgid "Important user folders (~, /tmp, /var/tmp)"
+msgstr "ユーザーの重要なフォルダ (~, /tmp, /var/tmp)"
+
+#: antivirus_page.cpp:54
+msgid "The whole system (it can take a long time)"
+msgstr "システム全体 (時間がかかる場合があります)"
+
+#: antivirus_page.cpp:55
+msgid "Pick the folder you want to scan"
+msgstr "スキャンするフォルダを選択してください"
+
+#: antivirus_page.cpp:64
+msgid "installed"
+msgstr "インストール済み"
+
+#: antivirus_page.cpp:65
+msgid "ClamAV installed · {version}"
+msgstr "ClamAV インストール済み · {version}"
+
+#: antivirus_page.cpp:66
+msgid "ClamAV is not installed"
+msgstr "ClamAV はインストールされていません"
+
+#: antivirus_page.cpp:75
+msgid "Installing ClamAV…"
+msgstr "ClamAV をインストールしています…"
+
+#: antivirus_page.cpp:83 antivirus_page.cpp:85
+msgid "Updating virus definitions…"
+msgstr "ウイルス定義を更新しています…"
+
+#: antivirus_page.cpp:90
+msgid "The virus definitions were not updated."
+msgstr "ウイルス定義を更新できませんでした。"
+
+#: antivirus_page.cpp:90
+msgid "Virus definitions are up to date."
+msgstr "ウイルス定義は最新です。"
+
+#: antivirus_page.cpp:98
+msgid "Choose a folder"
+msgstr "フォルダを選択"
+
+#: antivirus_page.cpp:98
+msgid "Pick the folder you want me to scan first."
+msgstr "まずスキャンするフォルダを選択してください。"
+
+#: antivirus_page.cpp:126
+msgid "Scanning for viruses…"
+msgstr "ウイルスをスキャンしています…"
+
+#: antivirus_page.cpp:143
+msgid "Scan cancelled"
+msgstr "スキャンをキャンセルしました"
+
+#: antivirus_page.cpp:143
+msgid "The scan failed: {error}"
+msgstr "スキャンに失敗しました: {error}"
+
+#: antivirus_page.cpp:147
+msgid "Scan finished. Files scanned: {files} · threats: {threats}"
+msgstr "スキャン完了。スキャンしたファイル: {files} · 脅威: {threats}"
+
+#: antivirus_page.cpp:158
+msgid "Threats found"
+msgstr "検出された脅威"
+
+#: antivirus_page.cpp:159
+msgid "Quarantine"
+msgstr "隔離"
+
+#: antivirus_page.cpp:160
+msgid "Delete"
+msgstr "削除"
+
+#: antivirus_page.cpp:171
+msgid "{n} files deleted"
+msgstr "{n} 個のファイルを削除しました"
+
+#: antivirus_page.cpp:171
+msgid "{n} files moved to quarantine"
+msgstr "{n} 個のファイルを隔離しました"
+
+#: antivirus_page.cpp:172
+msgid "{n} failed"
+msgstr "{n} 件失敗"
+
+#: cleanup_page.cpp:20
+msgid "User application cache"
+msgstr "ユーザーのアプリケーションキャッシュ"
+
+#: cleanup_page.cpp:21
+msgid "User trash"
+msgstr "ユーザーのゴミ箱"
+
+#: cleanup_page.cpp:22
+msgid "System temporary files"
+msgstr "システムの一時ファイル"
+
+#: cleanup_page.cpp:23
+msgid "Image thumbnails"
+msgstr "画像のサムネイル"
+
+#: cleanup_page.cpp:24
+msgid "Variable temporary files"
+msgstr "可変の一時ファイル"
+
+#: cleanup_page.cpp:25
+msgid "Application logs"
+msgstr "アプリケーションのログ"
+
+#: cleanup_page.cpp:26
+msgid "System logs (needs privileges)"
+msgstr "システムログ (権限が必要)"
+
+#: cleanup_page.cpp:27
+msgid "Recent files list"
+msgstr "最近使ったファイルの一覧"
+
+#: cleanup_page.cpp:41
+msgid "Packages nobody needs any more"
+msgstr "もう誰にも必要とされないパッケージ"
+
+#: cleanup_page.cpp:41
+msgid "Remove orphan packages"
+msgstr "孤立したパッケージを削除"
+
+#: cleanup_page.cpp:42
+msgid "Clean the package cache"
+msgstr "パッケージキャッシュを削除"
+
+#: cleanup_page.cpp:42
+msgid "Downloaded installation files"
+msgstr "ダウンロード済みのインストールファイル"
+
+#: cleanup_page.cpp:44
+msgid "Analyse"
+msgstr "分析"
+
+#: cleanup_page.cpp:45
+msgid "Clean now"
+msgstr "今すぐクリーンアップ"
+
+#: cleanup_page.cpp:46
+msgid "Clean the system?"
+msgstr "システムをクリーンアップしますか？"
+
+#: cleanup_page.cpp:47
+msgid "About {size} will be freed. This cannot be undone."
+msgstr "約 {size} が解放されます。この操作は元に戻せません。"
+
+#: cleanup_page.cpp:48
+msgid "Clean"
+msgstr "クリーンアップ"
+
+#: cleanup_page.cpp:53 cleanup_page.cpp:64
+msgid "Choose what to clean and press Analyse"
+msgstr "クリーンアップする項目を選んで「分析」を押してください"
+
+#: cleanup_page.cpp:54
+msgid "System cleanup"
+msgstr "システムのクリーンアップ"
+
+#: cleanup_page.cpp:54
+msgid "Tell me what to clean and I will leave your system tidy."
+msgstr "クリーンアップしたい項目を選ぶと、システムをきれいにします。"
+
+#: cleanup_page.cpp:55
+msgid "Advanced options"
+msgstr "詳細オプション"
+
+#: cleanup_page.cpp:55
+msgid "Folders to clean"
+msgstr "クリーンアップするフォルダ"
+
+#: cleanup_page.cpp:79
+msgid "Analysing files…"
+msgstr "ファイルを分析しています…"
+
+#: cleanup_page.cpp:79
+msgid "Cleaning files…"
+msgstr "ファイルを削除しています…"
+
+#: cleanup_page.cpp:86
+msgid "Cleanup failed: {error}"
+msgstr "クリーンアップに失敗しました: {error}"
+
+#: cleanup_page.cpp:92
+msgid "Analysis finished. You can free: {size}"
+msgstr "分析が完了しました。解放できる容量: {size}"
+
+#: cleanup_page.cpp:95
+msgid "Cleanup finished. Space freed: {size}"
+msgstr "クリーンアップが完了しました。解放した容量: {size}"
+
+#: common.cpp:20
+msgid "System"
+msgstr "システム"
+
+#: common.cpp:26
+msgid "Extension"
+msgstr "拡張機能"
+
+#: context.hpp:45
+msgid "store"
+msgstr "ストア"
+
+#: details_page.cpp:66
+msgid "Loading package information…"
+msgstr "パッケージ情報を読み込んでいます…"
+
+#: details_page.cpp:74
+msgid "Package information is not available"
+msgstr "パッケージ情報を取得できません"
+
+#: details_page.cpp:75 installed_page.cpp:73 repos_page.cpp:55
+#: store_page.cpp:137
+msgid "The AppInstall service is not running."
+msgstr "AppInstall サービスが実行されていません。"
+
+#: details_page.cpp:76
+msgid "I could not read this package."
+msgstr "このパッケージを読み取れませんでした。"
+
+#: details_page.cpp:105
+msgid "Verified author"
+msgstr "確認済みの作者"
+
+#: details_page.cpp:108
+msgid "Compatible with your GNOME version"
+msgstr "お使いの GNOME バージョンに対応"
+
+#: details_page.cpp:108
+msgid "Version not verified for your GNOME"
+msgstr "お使いの GNOME では未確認のバージョン"
+
+#: details_page.cpp:114 details_page.cpp:437 extensions_page.cpp:123
+#: repos_page.cpp:78
+msgid "Get"
+msgstr "入手"
+
+#: details_page.cpp:114 details_page.cpp:210 details_page.cpp:437
+#: dialogs.cpp:106
+msgid "Install"
+msgstr "インストール"
+
+#: details_page.cpp:114 details_page.cpp:375 details_page.cpp:437
+#: extensions_page.cpp:78
+msgid "Uninstall"
+msgstr "アンインストール"
+
+#: details_page.cpp:135 details_page.cpp:222
+msgid "Format"
+msgstr "形式"
+
+#: details_page.cpp:136 details_page.cpp:137
+msgid "Downloads"
+msgstr "ダウンロード数"
+
+#: details_page.cpp:140
+msgid "Security"
+msgstr "セキュリティ"
+
+#: details_page.cpp:142
+msgid "Developer"
+msgstr "開発元"
+
+#: details_page.cpp:166
+msgid "Screenshots and demo"
+msgstr "スクリーンショットとデモ"
+
+#: details_page.cpp:180
+msgid "Information"
+msgstr "情報"
+
+#: details_page.cpp:186
+msgid "Security audit"
+msgstr "セキュリティ監査"
+
+#: details_page.cpp:191
+msgid "Loading README…"
+msgstr "README を読み込んでいます…"
+
+#: details_page.cpp:192
+msgid "README"
+msgstr "README"
+
+#: details_page.cpp:196
+msgid "Could not load README: {error}"
+msgstr "README を読み込めませんでした: {error}"
+
+#: details_page.cpp:210
+msgid "Reinstall"
+msgstr "再インストール"
+
+#: details_page.cpp:214
+msgid "Plugins and extensions"
+msgstr "プラグインと拡張機能"
+
+#: details_page.cpp:221
+msgid "Installed size"
+msgstr "インストール後のサイズ"
+
+#: details_page.cpp:223
+msgid "Dependencies"
+msgstr "依存関係"
+
+#: details_page.cpp:223
+msgid "None"
+msgstr "なし"
+
+#: details_page.cpp:224
+msgid "Technical details"
+msgstr "技術的な詳細"
+
+#: details_page.cpp:228
+msgid "Review PKGBUILD…"
+msgstr "PKGBUILD を確認…"
+
+#: details_page.cpp:229
+msgid "PKGBUILD"
+msgstr "PKGBUILD"
+
+#: details_page.cpp:230
+msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
+msgstr "このパッケージは AUR からビルドされます。インストール前に PKGBUILD を確認してください。内容はすべてあなたの権限で実行されます。"
+
+#: details_page.cpp:250
+msgid "Loading ratings and reviews…"
+msgstr "評価とレビューを読み込み中…"
+
+#: details_page.cpp:257
+msgid "Could not load ratings and reviews."
+msgstr "評価とレビューを読み込めませんでした。"
+
+#: details_page.cpp:266
+msgid "Ratings and reviews"
+msgstr "評価とレビュー"
+
+#: details_page.cpp:271
+msgid "Rating"
+msgstr "評価"
+
+#: details_page.cpp:283
+msgid "{count} ratings"
+msgstr "{count} 件の評価"
+
+#: details_page.cpp:308
+msgid "Anonymous"
+msgstr "匿名"
+
+#: details_page.cpp:318
+msgid "There are no ratings or reviews for this app yet."
+msgstr "このアプリにはまだ評価もレビューもありません。"
+
+#: details_page.cpp:320
+msgid "There are no written reviews yet."
+msgstr "まだ文章のレビューはありません。"
+
+#: details_page.cpp:323
+msgid "Source: {source}"
+msgstr "ソース: {source}"
+
+#: details_page.cpp:374 extensions_page.cpp:80 installed_page.cpp:98
+msgid "Uninstall {name}?"
+msgstr "{name} をアンインストールしますか？"
+
+#: details_page.cpp:375 installed_page.cpp:99
+msgid "The app and its package will be removed from your system."
+msgstr "アプリとそのパッケージがシステムから削除されます。"
+
+#: details_page.cpp:392 dialogs.cpp:111 extensions_page.cpp:137 main.cpp:221
+msgid "Installing {name}…"
+msgstr "{name} をインストールしています…"
+
+#: details_page.cpp:405 installed_page.cpp:130
+msgid "Uninstalling {name}…"
+msgstr "{name} をアンインストールしています…"
+
+#: details_page.cpp:418
+msgid "Installing plugin {name}…"
+msgstr "プラグイン {name} をインストールしています…"
+
+#: details_page.cpp:427
+msgid "Could not read the PKGBUILD"
+msgstr "PKGBUILD を読み取れませんでした"
+
+#: details_page.cpp:427
+msgid "The AUR did not return it."
+msgstr "AUR から取得できませんでした。"
+
+#: dialogs.cpp:30 dialogs.cpp:38
+msgid "Create PWA"
+msgstr "PWA を作成"
+
+#: dialogs.cpp:33 dialogs.cpp:95
+msgid "App name"
+msgstr "アプリ名"
+
+#: dialogs.cpp:34
+msgid "Enter a web address and I will fetch its name and icon."
+msgstr "Web アドレスを入力すると、名前とアイコンを取得します。"
+
+#: dialogs.cpp:39
+msgid "Fetch name and icon"
+msgstr "名前とアイコンを取得"
+
+#: dialogs.cpp:49
+msgid "Fetching…"
+msgstr "取得しています…"
+
+#: dialogs.cpp:56
+msgid "Ready. You can adjust the name before creating it."
+msgstr "準備完了。作成前に名前を調整できます。"
+
+#: dialogs.cpp:66 dialogs.cpp:103
+msgid "Choose icon…"
+msgstr "アイコンを選択…"
+
+#: dialogs.cpp:67 dialogs.cpp:104
+msgid "Images"
+msgstr "画像"
+
+#: dialogs.cpp:72
+msgid "Creating PWA {name}…"
+msgstr "PWA {name} を作成しています…"
+
+#: dialogs.cpp:81 dialogs.cpp:118 dialogs.cpp:151 dialogs.cpp:243
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: dialogs.cpp:82
+msgid "Create a PWA"
+msgstr "PWA を作成"
+
+#: dialogs.cpp:83 local_page.cpp:69
+msgid "Turn a website into an app with its own window and icon."
+msgstr "Web サイトを、専用のウィンドウとアイコンを持つアプリにします。"
+
+#: dialogs.cpp:84
+msgid "Address"
+msgstr "アドレス"
+
+#: dialogs.cpp:84 dialogs.cpp:121
+msgid "Name"
+msgstr "名前"
+
+#: dialogs.cpp:93
+msgid "Install AppImage"
+msgstr "AppImage をインストール"
+
+#: dialogs.cpp:119
+msgid "Install an AppImage"
+msgstr "AppImage をインストール"
+
+#: dialogs.cpp:130 dialogs.cpp:152
+msgid "Search priority"
+msgstr "検索の優先順位"
+
+#: dialogs.cpp:146
+msgid "Save"
+msgstr "保存"
+
+#: dialogs.cpp:153
+msgid "Choose which source appears first in search results."
+msgstr "検索結果で最初に表示するソースを選択します。"
+
+#: dialogs.cpp:161 main.cpp:188
+msgid "About AppInstall"
+msgstr "AppInstall について"
+
+#: dialogs.cpp:163 dialogs.cpp:226 dialogs.cpp:262 operations.cpp:121
+msgid "Close"
+msgstr "閉じる"
+
+#: dialogs.cpp:164
+msgid "GitHub"
+msgstr "GitHub"
+
+#: dialogs.cpp:165 main.cpp:187
+msgid "Report an issue"
+msgstr "問題を報告"
+
+#: dialogs.cpp:166
+msgid "AppInstall"
+msgstr "AppInstall"
+
+#: dialogs.cpp:168
+msgid "Install apps from system repositories, Flatpak, Snap, AUR, Homebrew, GNOME extensions and Pulsar repos."
+msgstr "システムのリポジトリ、Flatpak、Snap、AUR、Homebrew、GNOME 拡張機能、Pulsar リポジトリからアプリをインストールします。"
+
+#: dialogs.cpp:178 dialogs.cpp:227
+msgid "Repo sources"
+msgstr "リポジトリのソース"
+
+#: dialogs.cpp:191
+msgid "{n} packages"
+msgstr "{n} 個のパッケージ"
+
+#: dialogs.cpp:196
+msgid "Remove"
+msgstr "削除"
+
+#: dialogs.cpp:210
+msgid "Add"
+msgstr "追加"
+
+#: dialogs.cpp:213
+msgid "Adding repo…"
+msgstr "リポジトリを追加しています…"
+
+#: dialogs.cpp:215
+msgid "Repo added."
+msgstr "リポジトリを追加しました。"
+
+#: dialogs.cpp:219
+msgid "Refresh all"
+msgstr "すべて更新"
+
+#: dialogs.cpp:220
+msgid "Refreshing…"
+msgstr "更新しています…"
+
+#: dialogs.cpp:222
+msgid "Catalogues refreshed."
+msgstr "カタログを更新しました。"
+
+#: dialogs.cpp:228
+msgid "Add or remove repositories of apps, extensions and plugins."
+msgstr "アプリ、拡張機能、プラグインのリポジトリを追加または削除します。"
+
+#: dialogs.cpp:237
+msgid "Review PKGBUILD"
+msgstr "PKGBUILD を確認"
+
+#: dialogs.cpp:240
+msgid "Analyse with AI"
+msgstr "AI で分析"
+
+#: dialogs.cpp:245
+msgid "Install anyway"
+msgstr "それでもインストール"
+
+#: dialogs.cpp:246
+msgid "Review the PKGBUILD"
+msgstr "PKGBUILD を確認"
+
+#: dialogs.cpp:247
+msgid "Anything in a PKGBUILD runs with your permissions. Read it before you continue."
+msgstr "PKGBUILD の内容はすべてあなたの権限で実行されます。続ける前に内容を確認してください。"
+
+#: dialogs.cpp:256
+msgid "AppInstall updates"
+msgstr "AppInstall のアップデート"
+
+#: dialogs.cpp:258
+msgid "A new version is available"
+msgstr "新しいバージョンがあります"
+
+#: dialogs.cpp:258 updates_page.cpp:52
+msgid "Could not check for updates"
+msgstr "アップデートを確認できませんでした"
+
+#: dialogs.cpp:258
+msgid "You are up to date"
+msgstr "最新の状態です"
+
+#: dialogs.cpp:259
+msgid "Check your internet connection and try again."
+msgstr "インターネット接続を確認して、もう一度お試しください。"
+
+#: dialogs.cpp:260
+msgid "Version {latest} is available. You have {current}."
+msgstr "バージョン {latest} が利用可能です。現在は {current} です。"
+
+#: dialogs.cpp:261
+msgid "You have the latest version: {current}"
+msgstr "最新バージョンです: {current}"
+
+#: dialogs.cpp:263 updates_page.cpp:73
+msgid "View release"
+msgstr "リリースを表示"
+
+#: extensions_page.cpp:21
+msgid "Browse"
+msgstr "参照"
+
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
+msgid "Installed"
+msgstr "インストール済み"
+
+#: extensions_page.cpp:22
+msgid "Search extensions.gnome.org…"
+msgstr "extensions.gnome.org を検索…"
+
+#: extensions_page.cpp:25
+msgid "Toggle all"
+msgstr "すべて切り替え"
+
+#: extensions_page.cpp:38
+msgid "Loading extensions…"
+msgstr "拡張機能を読み込んでいます…"
+
+#: extensions_page.cpp:48
+msgid "Could not list extensions"
+msgstr "拡張機能を一覧表示できません"
+
+#: extensions_page.cpp:52
+msgid "No extensions installed"
+msgstr "インストール済みの拡張機能はありません"
+
+#: extensions_page.cpp:52
+msgid "Use Browse to find extensions for GNOME Shell."
+msgstr "「参照」から GNOME Shell の拡張機能を探せます。"
+
+#: extensions_page.cpp:67
+msgid "Preferences"
+msgstr "環境設定"
+
+#: extensions_page.cpp:70
+msgid "Diagnosis"
+msgstr "診断"
+
+#: extensions_page.cpp:80
+msgid "The extension will be removed."
+msgstr "拡張機能が削除されます。"
+
+#: extensions_page.cpp:110
+msgid "Searching extensions.gnome.org…"
+msgstr "extensions.gnome.org を検索しています…"
+
+#: extensions_page.cpp:116
+msgid "Could not reach extensions.gnome.org"
+msgstr "extensions.gnome.org に接続できません"
+
+#: extensions_page.cpp:130
+msgid "No extensions found"
+msgstr "拡張機能が見つかりません"
+
+#: extensions_page.cpp:130
+msgid "Try another search."
+msgstr "別の検索語をお試しください。"
+
+#: installed_page.cpp:24
+msgid "Filter installed apps…"
+msgstr "インストール済みアプリを絞り込む…"
+
+#: installed_page.cpp:48
+msgid "Loading installed apps…"
+msgstr "インストール済みアプリを読み込んでいます…"
+
+#: installed_page.cpp:73
+msgid "Could not list installed apps"
+msgstr "インストール済みアプリを一覧表示できません"
+
+#: installed_page.cpp:80
+msgid "{n} installed"
+msgstr "{n} 件インストール済み"
+
+#: installed_page.cpp:82 repos_page.cpp:66
+msgid "No apps found"
+msgstr "アプリが見つかりません"
+
+#: installed_page.cpp:82
+msgid "Nothing installed matches that name."
+msgstr "その名前に一致するインストール済みアプリはありません。"
+
+#: installed_page.cpp:89
+msgid "Show more"
+msgstr "さらに表示"
+
+#: local_page.cpp:53 store_page.cpp:161
+msgid "Select file…"
+msgstr "ファイルを選択…"
+
+#: local_page.cpp:54 store_page.cpp:162
+msgid "Packages"
+msgstr "パッケージ"
+
+#: local_page.cpp:59
+msgid "Refresh"
+msgstr "更新"
+
+#: local_page.cpp:60
+msgid "Install a package file"
+msgstr "パッケージファイルをインストール"
+
+#: local_page.cpp:61
+msgid "Install .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak or Snap files. You can also drop a file on this window."
+msgstr ".deb、.rpm、.pkg.tar.zst、AppImage、Flatpak、Snap のファイルをインストールします。このウインドウにファイルをドロップすることもできます。"
+
+#: local_page.cpp:67 main.cpp:186 store_page.cpp:166
+msgid "Create PWA…"
+msgstr "PWA を作成…"
+
+#: local_page.cpp:68
+msgid "Web apps (PWA)"
+msgstr "Web アプリ (PWA)"
+
+#: local_page.cpp:73
+msgid "Downloaded packages"
+msgstr "ダウンロード済みパッケージ"
+
+#: local_page.cpp:88
+msgid "Looking for downloaded packages…"
+msgstr "ダウンロード済みパッケージを検索中…"
+
+#: local_page.cpp:94
+msgid "No downloaded packages"
+msgstr "ダウンロード済みパッケージはありません"
+
+#: local_page.cpp:95
+msgid "Package files in your Downloads folder will show up here."
+msgstr "「ダウンロード」フォルダのパッケージファイルがここに表示されます。"
+
+#: main.cpp:82
+msgid "GNOME Extensions"
+msgstr "GNOME 拡張機能"
+
+#: main.cpp:82 repos_page.cpp:28
+msgid "Repos"
+msgstr "リポジトリ"
+
+#: main.cpp:82
+msgid "Search"
+msgstr "検索"
+
+#: main.cpp:82
+msgid "extensions"
+msgstr "拡張機能"
+
+#: main.cpp:82
+msgid "repos"
+msgstr "リポジトリ"
+
+#: main.cpp:83
+msgid "Cleanup"
+msgstr "クリーンアップ"
+
+#: main.cpp:83
+msgid "Installed apps"
+msgstr "インストール済みアプリ"
+
+#: main.cpp:83
+msgid "Local packages"
+msgstr "ローカルパッケージ"
+
+#: main.cpp:83
+msgid "Updates"
+msgstr "アップデート"
+
+#: main.cpp:83
+msgid "cleanup"
+msgstr "クリーンアップ"
+
+#: main.cpp:83
+msgid "updates"
+msgstr "アップデート"
+
+#: main.cpp:84
+msgid "Antivirus"
+msgstr "アンチウイルス"
+
+#: main.cpp:84
+msgid "antivirus"
+msgstr "アンチウイルス"
+
+#: main.cpp:133
+msgid "AppInstall could not start"
+msgstr "AppInstall を起動できませんでした"
+
+#: main.cpp:134
+msgid "The AppInstall service is not available. Reinstall the appinstall package."
+msgstr "AppInstall サービスを利用できません。appinstall パッケージを再インストールしてください。"
+
+#: main.cpp:170
+msgid "Menu"
+msgstr "メニュー"
+
+#: main.cpp:180
+msgid "Search priority…"
+msgstr "検索の優先順位…"
+
+#: main.cpp:181
+msgid "Check for AppInstall updates"
+msgstr "AppInstall のアップデートを確認"
+
+#: operations.cpp:31
+msgid "Working…"
+msgstr "処理中…"
+
+#: operations.cpp:35
+msgid "Yes"
+msgstr "はい"
+
+#: operations.cpp:36
+msgid "No"
+msgstr "いいえ"
+
+#: operations.cpp:50
+msgid "Cancelling…"
+msgstr "キャンセルしています…"
+
+#: operations.cpp:88
+msgid "The AppInstall service stopped unexpectedly."
+msgstr "AppInstall サービスが予期せず停止しました。"
+
+#: operations.cpp:89
+msgid "The operation could not be completed. The log below has the details."
+msgstr "操作を完了できませんでした。詳細は下のログをご覧ください。"
+
+#: operations.cpp:113
+msgid "Something went wrong"
+msgstr "問題が発生しました"
+
+#: operations.cpp:118
+msgid "Copy log"
+msgstr "ログをコピー"
+
+#: operations.cpp:119
+msgid "Open in terminal"
+msgstr "ターミナルで開く"
+
+#: repos_page.cpp:21
+msgid "Search repos…"
+msgstr "リポジトリを検索…"
+
+#: repos_page.cpp:23
+msgid "Add or remove repositories"
+msgstr "リポジトリを追加または削除"
+
+#: repos_page.cpp:23
+msgid "Sources"
+msgstr "ソース"
+
+#: repos_page.cpp:26
+msgid "Refresh catalogue"
+msgstr "カタログを更新"
+
+#: repos_page.cpp:29
+msgid "Apps, extensions and plugins from 3pp repositories"
+msgstr "3pp リポジトリのアプリ、拡張機能、プラグイン"
+
+#: repos_page.cpp:40
+msgid "Loading repo catalogue…"
+msgstr "リポジトリのカタログを読み込んでいます…"
+
+#: repos_page.cpp:55
+msgid "Could not load the catalogue"
+msgstr "カタログを読み込めませんでした"
+
+#: repos_page.cpp:66
+msgid "No package in your repos matches that search."
+msgstr "この検索に一致するパッケージはリポジトリにありません。"
+
+#: store_page.cpp:36
+msgid "Search apps, extensions and packages…"
+msgstr "アプリ、拡張機能、パッケージを検索…"
+
+#: store_page.cpp:74 store_page.cpp:135 store_page.cpp:142
+msgid "Searching…"
+msgstr "検索しています…"
+
+#: store_page.cpp:99
+msgid "Search with Google AI Mode"
+msgstr "Google AI モードで検索"
+
+#: store_page.cpp:100
+msgid "Describe what you need and let the AI suggest packages."
+msgstr "必要なものを説明すると、AI がパッケージを提案します。"
+
+#: store_page.cpp:123
+msgid "All"
+msgstr "すべて"
+
+#: store_page.cpp:137
+msgid "Search failed"
+msgstr "検索に失敗しました"
+
+#: store_page.cpp:139
+msgid "No results"
+msgstr "結果なし"
+
+#: store_page.cpp:139
+msgid "Try another name, or ask Google AI Mode above."
+msgstr "別の名前を試すか、上の Google AI モードに尋ねてください。"
+
+#: store_page.cpp:141
+msgid "Results"
+msgstr "結果"
+
+#: store_page.cpp:167
+msgid "Do you have a local package file?"
+msgstr "ローカルのパッケージファイルをお持ちですか？"
+
+#: store_page.cpp:168
+msgid "Install .deb, .rpm, .pkg.tar.zst or AppImage files, or turn a website into an app."
+msgstr ".deb、.rpm、.pkg.tar.zst、AppImage ファイルをインストールしたり、Web サイトをアプリにできます。"
+
+#: store_page.cpp:173
+msgid "Suggested apps could not be loaded"
+msgstr "おすすめのアプリを読み込めませんでした"
+
+#: store_page.cpp:174
+msgid "Without an internet connection you can only install local packages."
+msgstr "インターネットに接続していない場合は、ローカルのパッケージのみインストールできます。"
+
+#: store_page.cpp:178
+msgid "Loading suggestions…"
+msgstr "おすすめを読み込んでいます…"
+
+#: ui.cpp:479
+msgid "No Results"
+msgstr "結果なし"
+
+#: ui.cpp:489
+msgid "OK"
+msgstr "OK"
+
+#: updates_page.cpp:16 updates_page.cpp:43
+msgid "Checking for updates…"
+msgstr "アップデートを確認しています…"
+
+#: updates_page.cpp:17
+msgid "Check again"
+msgstr "もう一度確認"
+
+#: updates_page.cpp:18
+msgid "Update all"
+msgstr "すべて更新"
+
+#: updates_page.cpp:26
+msgid "Check for updates in the background and install them."
+msgstr "バックグラウンドでアップデートを確認してインストールします。"
+
+#: updates_page.cpp:26
+msgid "Update automatically"
+msgstr "自動的に更新"
+
+#: updates_page.cpp:53
+msgid "Update check failed"
+msgstr "アップデートの確認に失敗しました"
+
+#: updates_page.cpp:79
+msgid "New version available: {latest} (current: {current})"
+msgstr "新しいバージョン: {latest} (現在: {current})"
+
+#: updates_page.cpp:93
+msgid "GNOME extension: {from} → {to}"
+msgstr "GNOME 拡張機能: {from} → {to}"
+
+#: updates_page.cpp:101
+msgid "System repositories"
+msgstr "システムのリポジトリ"
+
+#: updates_page.cpp:106
+msgid "Your system is up to date"
+msgstr "システムは最新です"
+
+#: updates_page.cpp:107
+msgid "Everything is up to date"
+msgstr "すべて最新です"
+
+#: updates_page.cpp:107
+msgid "No updates are available right now."
+msgstr "現在利用できるアップデートはありません。"
+
+#: updates_page.cpp:110
+msgid "{n} updates available"
+msgstr "{n} 件のアップデートがあります"
+
+#: updates_page.cpp:117
+msgid "Updating {name}…"
+msgstr "{name} を更新しています…"
+
+#: updates_page.cpp:126
+msgid "Updating the system…"
+msgstr "システムを更新しています…"
+
+#~ msgid "Size"
+#~ msgstr "サイズ"
