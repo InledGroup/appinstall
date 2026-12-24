@@ -1,3 +1,4 @@
+import shlex
 import threading
 import os
 from gi.repository import GLib
@@ -31,19 +32,21 @@ class UninstallService:
             pkg_name = package_name.replace('aur:', '', 1)
             return self.aur_adapter.uninstall(pkg_name)
         elif is_appimage:
+            q = shlex.quote
             return [
                 'pkexec', 'bash', '-c',
-                f'rm -f /usr/bin/{package_name} && ' +
-                f'rm -f /usr/share/applications/{package_name}.desktop && ' +
-                f'rm -f /usr/share/pixmaps/{package_name}.*'
+                f'rm -f -- {q("/usr/bin/" + package_name)} && ' +
+                f'rm -f -- {q("/usr/share/applications/" + package_name + ".desktop")} && ' +
+                f'rm -f -- {q("/usr/share/pixmaps/" + package_name)}.*'
             ]
         elif is_pwa:
             user_desktop = os.path.expanduser(f"~/.local/share/applications/{package_name}.desktop")
+            q = shlex.quote
             return [
                 'pkexec', 'bash', '-c',
-                f'rm -f /usr/share/applications/{package_name}.desktop && ' +
-                f'rm -f /usr/share/pixmaps/{package_name}.* && ' +
-                f'rm -f "{user_desktop}"'
+                f'rm -f -- {q("/usr/share/applications/" + package_name + ".desktop")} && ' +
+                f'rm -f -- {q("/usr/share/pixmaps/" + package_name)}.* && ' +
+                f'rm -f -- {q(user_desktop)}'
             ]
         elif is_brew:
             return [brew_path, 'uninstall', package_name]

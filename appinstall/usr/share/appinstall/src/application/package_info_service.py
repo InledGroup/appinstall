@@ -38,6 +38,10 @@ class PackageInfoService:
                 return self.package_manager.get_local_file_info(identifier)
             elif ext == '.appimage':
                 return self._get_appimage_info(identifier)
+            elif ext in ('.flatpakref', '.flatpak'):
+                return self.flatpak_adapter.get_local_file_info(identifier)
+            elif ext == '.snap':
+                return self.snap_adapter.get_local_file_info(identifier)
         else:
             # Repository package
             if identifier.startswith('flatpak:'):

@@ -2,6 +2,7 @@ import os
 import threading
 import shutil
 import re
+import shlex
 from gi.repository import GLib
 from src.application import prompt_engine
 from src.utils.system import HAS_BREW, BREW_PATH
@@ -94,7 +95,11 @@ X-SwiftInstall={install_type}
             file_path.lower().endswith('.pkg.tar')
         )
 
-        if is_local_package:
+        if file_extension in ('.flatpakref', '.flatpak'):
+            return self.flatpak_adapter.install_local(file_path)
+        elif file_extension == '.snap':
+            return self.snap_adapter.install_local(file_path)
+        elif is_local_package:
             return self.package_manager.install_local(file_path)
         elif is_brew_file:
             return [BREW_PATH, 'install', '--formula', file_path]
@@ -112,7 +117,7 @@ X-SwiftInstall={install_type}
 
     def get_appimage_install_command(self, file_path, display_name, icon_path):
         filename = os.path.basename(file_path)
-        app_name = os.path.splitext(filename)[0].replace(" ", "_").lower()
+        app_name = re.sub(r'[^a-z0-9_-]+', '_', os.path.splitext(filename)[0].lower()).strip('_') or 'appimage'
         
         icon_ext = os.path.splitext(icon_path)[1].lower()
         if not icon_ext or icon_ext not in ['.png', '.jpg', '.jpeg', '.svg', '.ico']:
@@ -126,13 +131,14 @@ X-SwiftInstall={install_type}
         
         return [
             'pkexec', 'bash', '-c',
-            f'chmod +x "{file_path}" && ' +
-            f'cp "{file_path}" /usr/bin/{app_name} && ' +
-            f"cp '{icon_path}' '{target_icon_path}' && echo '{escaped_content}' > '{desktop_path}'"
+            f"chmod +x -- {shlex.quote(file_path)} && "
+            f"cp -- {shlex.quote(file_path)} {shlex.quote('/usr/bin/' + app_name)} && "
+            f"cp -- {shlex.quote(icon_path)} {shlex.quote(target_icon_path)} && "
+            f"printf '%s\\n' {shlex.quote(desktop_content)} > {shlex.quote(desktop_path)}"
         ]
 
     def get_pwa_install_command(self, display_name, url, icon_path):
-        app_name = display_name.lower().replace(" ", "_").replace(".", "_")
+        app_name = re.sub(r'[^a-z0-9_-]+', '_', display_name.lower()).strip('_')
         if not app_name:
             import time
             app_name = f"pwa_{int(time.time())}"
@@ -149,7 +155,8 @@ X-SwiftInstall={install_type}
         
         return [
             'pkexec', 'bash', '-c',
-            f"cp '{icon_path}' '{target_icon_path}' && echo '{escaped_content}' > '{desktop_path}'"
+            f"cp -- {shlex.quote(icon_path)} {shlex.quote(target_icon_path)} && "
+            f"printf '%s\\n' {shlex.quote(desktop_content)} > {shlex.quote(desktop_path)}"
         ]
 
     def get_gnome_extension_install_command(self, uuid: str):

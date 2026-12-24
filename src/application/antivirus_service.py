@@ -133,29 +133,36 @@ class AntivirusService:
         thread.daemon = True
         thread.start()
 
-    def update_definitions(self, on_progress, on_complete, cancel_token=None):
+    def update_definitions(self, on_progress, on_complete, cancel_token=None, on_log=None):
+        """freshclam (via pkexec). on_log(line) gets every output line, on_progress() a tick per line."""
         def _run():
+            process = None
             try:
-                process = subprocess.Popen(['pkexec', 'freshclam'],
-                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
-                
-                while True:
-                    if cancel_token is not None and cancel_token.is_cancelled():
-                        process.terminate()
+                process = subprocess.Popen(['pkexec', 'freshclam'], stdout=subprocess.PIPE,
+                                           stderr=subprocess.STDOUT, universal_newlines=True,
+                                           start_new_session=True)
+                if cancel_token is not None:
+                    cancel_token.attach(process)
+                tail = []
+                for line in process.stdout:
+                    line = line.rstrip()
+                    if not line:
+                        continue
+                    tail.append(line)
+                    del tail[:-40]
+                    if on_log:
+                        GLib.idle_add(on_log, line)
+                    GLib.idle_add(on_progress)
+                process.wait()
+                if cancel_token is not None:
+                    cancel_token.detach(process)
+                    if cancel_token.was_terminated():
                         GLib.idle_add(on_complete, False, "cancelled")
                         return
-                    output = process.stdout.readline()
-                    if output == '' and process.poll() is not None:
-                        break
-                    if output:
-                        GLib.idle_add(on_progress)
-                
-                _, stderr = process.communicate()
-                
                 if process.returncode == 0:
                     GLib.idle_add(on_complete, True, None)
                 else:
-                    GLib.idle_add(on_complete, False, stderr)
+                    GLib.idle_add(on_complete, False, "\n".join(tail))
             except Exception as e:
                 GLib.idle_add(on_complete, False, str(e))
 
@@ -170,34 +177,37 @@ class AntivirusService:
                 if deep_scan:
                     cmd.extend(['--scan-archive', '--heuristic-scan-precedence'])
                 cmd.extend(scan_paths)
-                
+
                 GLib.idle_add(on_result, f"Ejecutando: {' '.join(cmd)}\n\n")
-                
-                process = subprocess.Popen(cmd, stdout=subprocess.PIPE, 
-                                         stderr=subprocess.PIPE, universal_newlines=True)
-                
+
+                # Own process group, attached to the token: cancelling really stops clamscan.
+                process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                           universal_newlines=True, start_new_session=True)
+                if cancel_token is not None:
+                    cancel_token.attach(process)
+
                 infected_files = []
                 scanned_files = 0
-                
-                while True:
-                    output = process.stdout.readline()
-                    if output == '' and process.poll() is not None:
-                        break
-                    if output:
-                        line = output.strip()
-                        scanned_files += 1
-                        
-                        if scanned_files % 100 == 0:
-                            GLib.idle_add(on_progress)
-                        
-                        if "FOUND" in line:
-                            infected_files.append(line)
-                            GLib.idle_add(on_result, f"🦠 INFECTADO: {line}\n")
-                        elif scanned_files % 1000 == 0:
-                            GLib.idle_add(on_result, f"Analizados: {scanned_files} archivos...\n")
-                
-                _, stderr = process.communicate()
-                GLib.idle_add(on_complete, True, len(infected_files), scanned_files, stderr)
+                for output in process.stdout:
+                    line = output.strip()
+                    if not line:
+                        continue
+                    scanned_files += 1
+                    if scanned_files % 100 == 0:
+                        GLib.idle_add(on_progress)
+                    if "FOUND" in line:
+                        infected_files.append(line)
+                        GLib.idle_add(on_result, f"🦠 INFECTADO: {line}\n")
+                    elif scanned_files % 1000 == 0:
+                        GLib.idle_add(on_result, f"Analizados: {scanned_files} archivos...\n")
+
+                process.wait()
+                if cancel_token is not None:
+                    cancel_token.detach(process)
+                    if cancel_token.was_terminated():
+                        GLib.idle_add(on_complete, False, len(infected_files), scanned_files, "cancelled")
+                        return
+                GLib.idle_add(on_complete, True, len(infected_files), scanned_files, "")
             except Exception as e:
                 GLib.idle_add(on_complete, False, 0, 0, str(e))
 

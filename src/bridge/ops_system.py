@@ -429,10 +429,16 @@ def op_av_update(ctx, args):
         elif ok:
             ctx.done(True, {})
         else:
-            ctx.done(False, error=err or "update failed")
+            ctx.done(False, {"stderr": err or ""}, error=err or "update failed")
+
+    def on_log(line):
+        ctx.log(line)
+        m = re.search(r"(\d{1,3}(?:\.\d+)?)%", line)
+        if m:
+            ctx.progress(min(float(m.group(1)), 100.0) / 100.0)
 
     AntivirusService(services()["pm"]).update_definitions(
-        lambda *a: None, on_complete, cancel_token=ctx.token)
+        lambda *a: None, on_complete, cancel_token=ctx.token, on_log=on_log)
     return ASYNC
 
 
@@ -456,6 +462,8 @@ def op_av_scan(ctx, args):
     def on_complete(ok, infected_count, scanned, stderr):
         if ok:
             ctx.done(True, {"infected": infected, "count": infected_count, "scanned": scanned})
+        elif stderr == "cancelled" or ctx.token.was_terminated():
+            ctx.done(False, error="cancelled")
         else:
             ctx.done(False, error=stderr or "scan failed")
 
@@ -483,3 +491,78 @@ def op_av_threats(ctx, args):
         except OSError as exc:
             failed.append({"path": path, "error": str(exc)})
     return {"done": done, "failed": failed}
+
+
+# ---------------------------------------------------------------- local packages
+
+_LOCAL_SUFFIXES = (".deb", ".rpm", ".pkg.tar.zst", ".pkg.tar.xz", ".pkg.tar.gz", ".pkg.tar", ".pacman",
+                   ".appimage", ".flatpakref", ".flatpak", ".snap")
+
+
+def local_package_kind(path):
+    """Kind of a downloadable package file, or '' when it is not one AppInstall installs."""
+    low = path.lower()
+    if low.endswith(".deb"):
+        return "deb"
+    if low.endswith(".rpm"):
+        return "rpm"
+    if low.endswith((".pkg.tar.zst", ".pkg.tar.xz", ".pkg.tar.gz", ".pkg.tar", ".pacman")):
+        return "pacman"
+    if low.endswith(".appimage"):
+        return "appimage"
+    if low.endswith((".flatpakref", ".flatpak")):
+        return "flatpak"
+    if low.endswith(".snap"):
+        return "snap"
+    return ""
+
+
+def _download_dirs():
+    dirs = []
+    try:
+        out = subprocess.check_output(["xdg-user-dir", "DOWNLOAD"], timeout=3, stderr=subprocess.DEVNULL).decode().strip()
+        if out:
+            dirs.append(out)
+    except Exception:  # noqa: BLE001
+        pass
+    home = os.path.expanduser("~")
+    for name in ("Downloads", "Descargas", "Téléchargements", "Scaricati", "Transfers"):
+        dirs.append(os.path.join(home, name))
+    seen, res = set(), []
+    for d in dirs:
+        real = os.path.realpath(d)
+        if real not in seen and os.path.isdir(real) and real != home:
+            seen.add(real)
+            res.append(real)
+    return res
+
+
+@op("local.scan")
+def op_local_scan(ctx, args):
+    """Package files found in the downloads folder (two levels deep), newest first."""
+    extra = [d for d in (args.get("dirs") or []) if isinstance(d, str) and os.path.isdir(d)]
+    found = []
+    for base in _download_dirs() + extra:
+        for root, dirs, files in os.walk(base):
+            depth = root[len(base):].count(os.sep)
+            if depth >= 2:
+                dirs[:] = []
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
+            for fn in files:
+                kind = local_package_kind(fn)
+                if not kind:
+                    continue
+                full = os.path.join(root, fn)
+                try:
+                    st = os.stat(full)
+                except OSError:
+                    continue
+                found.append({"name": fn, "path": full, "kind": kind, "size": st.st_size, "mtime": int(st.st_mtime)})
+    found.sort(key=lambda f: f["mtime"], reverse=True)
+    return {"files": found[:200], "dirs": _download_dirs()}
+
+
+@op("local.detect")
+def op_local_detect(ctx, args):
+    path = args.get("path") or ""
+    return {"kind": local_package_kind(path), "exists": os.path.exists(path)}
