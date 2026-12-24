@@ -257,7 +257,9 @@ def op_updates_check(ctx, args):
         pass
     ctx.progress(0.25)
     latest = sv["update"].get_latest_version()
-    app_update = bool(latest and latest != CURRENT_VERSION)
+    def _vkey(v):
+        return [int(x) if x.isdigit() else 0 for x in re.split(r"[.\-]", str(v))]
+    app_update = bool(latest and _vkey(latest) > _vkey(CURRENT_VERSION))
     pkgs = []
     try:
         if shutil.which("pacman"):

@@ -154,7 +154,7 @@ def _reader(pool, loop):
 
 
 def run():
-    from src.bridge import ops_catalog, ops_system, ops_extra  # noqa: F401  (register operations)
+    from src.bridge import ops_catalog, ops_system, ops_extra, ops_icons  # noqa: F401  (register operations)
 
     prompt_engine.set_prompt_handler(_question_router)
     loop = GLib.MainLoop()
