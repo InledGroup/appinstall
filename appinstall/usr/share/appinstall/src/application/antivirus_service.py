@@ -133,7 +133,7 @@ class AntivirusService:
         thread.daemon = True
         thread.start()
 
-    def update_definitions(self, on_progress, on_complete):
+    def update_definitions(self, on_progress, on_complete, cancel_token=None):
         def _run():
             try:
                 process = subprocess.Popen(['pkexec', 'freshclam'],
@@ -142,7 +142,7 @@ class AntivirusService:
                 while True:
                     if cancel_token is not None and cancel_token.is_cancelled():
                         process.terminate()
-                        GLib.idle_add(on_complete, False, len(infected_files), scanned_files, "cancelled")
+                        GLib.idle_add(on_complete, False, "cancelled")
                         return
                     output = process.stdout.readline()
                     if output == '' and process.poll() is not None:

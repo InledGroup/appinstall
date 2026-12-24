@@ -44,7 +44,7 @@ def _show_help():
     """
     from src.utils.constants import CURRENT_VERSION
     print(f"""
-{_c('bold', CLI_NAME)} {_c('dim', f'v{CURRENT_VERSION}')}  {_c('dim', '— Your friendly package manager')}
+{_c('bold', CLI_NAME)} {_c('dim', f'v{CURRENT_VERSION}')}  {_c('dim', '- Your friendly package manager')}
 
 {_c('bold', ' USAGE')}
     {CLI_NAME} <command> [arguments]

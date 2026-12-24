@@ -210,6 +210,15 @@ def find_cached_icon(package_id: str) -> str:
             return candidate
     return ""
 
+_lazy = threading.local()
+
+
+def set_lazy_icons(flag: bool):
+    """While set (per thread), get_cached_icon returns the URL of an icon that is not cached yet instead of
+    downloading it: a search shows its rows at once and the front-end fetches the icons afterwards."""
+    _lazy.on = bool(flag)
+
+
 def get_cached_icon(icon_url: str, package_id: str) -> str:
     """Descarga un icono de forma segura (PNG, SVG, GIF, JPG, ICO, WebP) y lo guarda en caché local."""
     if not icon_url:
@@ -217,6 +226,8 @@ def get_cached_icon(icon_url: str, package_id: str) -> str:
     cached = find_cached_icon(package_id)
     if cached:
         return cached
+    if getattr(_lazy, "on", False):
+        return icon_url
 
     import urllib.parse
     import requests

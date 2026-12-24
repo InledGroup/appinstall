@@ -423,8 +423,16 @@ def op_av_install(ctx, args):
 @op("antivirus.update")
 def op_av_update(ctx, args):
     from src.application.antivirus_service import AntivirusService
+    def on_complete(ok, err=None):
+        if ctx.token.was_terminated():
+            ctx.done(True, {"cancelled": True})
+        elif ok:
+            ctx.done(True, {})
+        else:
+            ctx.done(False, error=err or "update failed")
+
     AntivirusService(services()["pm"]).update_definitions(
-        lambda *a: None, lambda ok, err: ctx.done(True, {}) if ok else ctx.done(False, error=err or "update failed"))
+        lambda *a: None, on_complete, cancel_token=ctx.token)
     return ASYNC
 
 

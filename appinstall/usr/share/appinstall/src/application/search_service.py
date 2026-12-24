@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import concurrent.futures
 from typing import List, Dict
@@ -49,69 +50,78 @@ class SearchService:
         except Exception as e:
             print(f"Error saving priority configuration: {e}")
 
+    def _tasks(self, query: str):
+        """(source, callable) for every source that can answer on this system."""
+        tasks = []
+        if self.pulsar_adapter.is_available():
+            tasks.append(("pulsar", lambda: self.pulsar_adapter.search(query)))
+        tasks.append(("system", lambda: self.system_pm.search(query)))
+        if self.flatpak_adapter.is_available():
+            tasks.append(("flatpak", lambda: self.flatpak_adapter.search(query)))
+        if self.snap_adapter.is_available():
+            tasks.append(("snap", lambda: self.snap_adapter.search(query)))
+        if self.aur_adapter.is_available():
+            tasks.append(("aur", lambda: self.aur_adapter.search(query)))
+        if self.brew_adapter.is_available():
+            tasks.append(("brew", lambda: self.brew_adapter.search(query)))
+        from src.utils.system import is_gnome_desktop
+        if is_gnome_desktop():
+            tasks.append(("gnome-extension", lambda: self._search_gnome_extensions(query)))
+        return tasks
+
+    def priority_rank(self, source: str) -> int:
+        if source in ['apt', 'dnf', 'pacman']:
+            source = 'system'
+        try:
+            return self.priority_order.index(source)
+        except ValueError:
+            return len(self.priority_order)
+
+    def search_stream(self, queries, on_batch, is_cancelled=None, lazy_icons=False):
+        """Runs every source for every query at once and calls on_batch(source, results) as each one finishes.
+
+        With lazy_icons the results carry icon URLs instead of downloaded files (the caller fetches them
+        later, one by one, as the rows appear). Stops delivering as soon as is_cancelled() is true."""
+        from src.utils import system as sysutil
+        jobs = []
+        for q in queries:
+            if q and len(q) >= 3:
+                jobs.extend(self._tasks(q))
+        if not jobs:
+            return
+
+        def run(fn):
+            sysutil.set_lazy_icons(lazy_icons)
+            try:
+                return fn()
+            finally:
+                sysutil.set_lazy_icons(False)
+
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs))
+        try:
+            future_to_source = {executor.submit(run, fn): source for source, fn in jobs}
+            for future in concurrent.futures.as_completed(future_to_source):
+                if is_cancelled is not None and is_cancelled():
+                    break
+                source = future_to_source[future]
+                try:
+                    source_results = future.result()
+                except Exception as e:
+                    print(f"Error in search task for source '{source}': {e}", file=sys.stderr)
+                    continue
+                if source_results:
+                    # Limitar resultados por fuente para mantener la UI limpia (máx. 10 por fuente)
+                    on_batch(source, source_results[:10])
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
+
     def search(self, query: str) -> List[Dict[str, str]]:
         """Busca paquetes de forma concurrente en todas las fuentes disponibles."""
         if not query or len(query) < 3:
             return []
-            
         results = []
-        
-        # Lista de tareas a ejecutar en paralelo
-        tasks = []
-
-        # 1. Pulsar Store
-        if self.pulsar_adapter.is_available():
-            tasks.append(("pulsar", lambda: self.pulsar_adapter.search(query)))
-        
-        # 2. System Package Manager (APT/DNF/Pacman)
-        tasks.append(("system", lambda: self.system_pm.search(query)))
-        
-        # 3. Flatpak (si está disponible)
-        if self.flatpak_adapter.is_available():
-            tasks.append(("flatpak", lambda: self.flatpak_adapter.search(query)))
-            
-        # 4. Snap (si está disponible)
-        if self.snap_adapter.is_available():
-            tasks.append(("snap", lambda: self.snap_adapter.search(query)))
-            
-        # 5. AUR (si estamos en Arch Linux)
-        if self.aur_adapter.is_available():
-            tasks.append(("aur", lambda: self.aur_adapter.search(query)))
-            
-        # 6. Homebrew (si está disponible)
-        if self.brew_adapter.is_available():
-            tasks.append(("brew", lambda: self.brew_adapter.search(query)))
-
-        # 7. GNOME Extensions (si el entorno es GNOME)
-        from src.utils.system import is_gnome_desktop
-        if is_gnome_desktop():
-            tasks.append(("gnome-extension", lambda: self._search_gnome_extensions(query)))
-            
-        # Ejecutar búsquedas en paralelo con ThreadPoolExecutor
-        with concurrent.futures.ThreadPoolExecutor(max_workers=len(tasks)) as executor:
-            future_to_source = {executor.submit(fn): source for source, fn in tasks}
-            for future in concurrent.futures.as_completed(future_to_source):
-                source = future_to_source[future]
-                try:
-                    source_results = future.result()
-                    if source_results:
-                        # Limitar resultados por fuente para mantener la UI limpia (máx. 10 por fuente)
-                        results.extend(source_results[:10])
-                except Exception as e:
-                    print(f"Error in search task for source '{source}': {e}")
-                    
-        # Ordenar resultados de acuerdo con la prioridad del usuario
-        def get_sort_key(res):
-            res_source = res.get('source', 'system')
-            # Mapear gestores nativos a 'system'
-            if res_source in ['apt', 'dnf', 'pacman']:
-                res_source = 'system'
-            try:
-                return self.priority_order.index(res_source)
-            except ValueError:
-                return len(self.priority_order)
-                
-        results.sort(key=get_sort_key)
+        self.search_stream([query], lambda source, res: results.extend(res))
+        results.sort(key=lambda res: self.priority_rank(res.get('source', 'system')))
         return results
 
     def _search_gnome_extensions(self, query: str) -> List[Dict[str, str]]:

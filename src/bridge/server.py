@@ -26,6 +26,7 @@ from src.application import prompt_engine
 
 _OPS = {}
 _out_lock = threading.Lock()
+_proto_out = sys.stdout  # the protocol channel; stray print() calls of the services go to stderr (see run)
 _ctx_lock = threading.Lock()
 _contexts = {}
 
@@ -41,8 +42,8 @@ def op(name):
 def send(obj):
     line = json.dumps(obj, ensure_ascii=False, default=str)
     with _out_lock:
-        sys.stdout.write(line + "\n")
-        sys.stdout.flush()
+        _proto_out.write(line + "\n")
+        _proto_out.flush()
 
 
 class Context:
@@ -156,6 +157,7 @@ def _reader(pool, loop):
 def run():
     from src.bridge import ops_catalog, ops_system, ops_extra, ops_icons  # noqa: F401  (register operations)
 
+    sys.stdout = sys.stderr
     prompt_engine.set_prompt_handler(_question_router)
     loop = GLib.MainLoop()
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=12)

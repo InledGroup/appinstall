@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pulsar Store — App Store-style frontend rendered with PulsarUI.
+"""Pulsar Store - App Store-style frontend rendered with PulsarUI.
 
 Design notes
 ------------
@@ -781,16 +781,16 @@ class PulsarStoreUI:
                             font="body", lines=20))
 
         meta_rows = [
-            ("Versión", str(item.get("version") or "—")),
+            ("Versión", str(item.get("version") or "-")),
             ("Canal", str(item.get("channel") or "stable")),
-            ("Tamaño", str(item.get("size_label") or "—")),
+            ("Tamaño", str(item.get("size_label") or "-")),
             ("Tipo", _type_label(item)),
             ("Fuente", str(item.get("repo_name") or item.get("repo") or "Pulsar Store")),
-            ("Licencia", str(item.get("license") or "—")),
+            ("Licencia", str(item.get("license") or "-")),
         ]
         if item.get("sha256"):
             meta_rows.append(("SHA-256", str(item["sha256"])[:16] + "…"))
-        meta_rows.append(("Desarrollador", str(item.get("author") or "—")))
+        meta_rows.append(("Desarrollador", str(item.get("author") or "-")))
         blocks.append(VStack([
             HStack([
                 Label(label, font="subheadline", color=TEXT_SECONDARY, width=110),
