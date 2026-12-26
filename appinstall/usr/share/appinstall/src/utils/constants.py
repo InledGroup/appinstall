@@ -1,2 +1,2 @@
-CURRENT_VERSION = "22.32"
+CURRENT_VERSION = "22.33"
 GITHUB_REPO = "InledGroup/appinstall"
