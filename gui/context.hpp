@@ -18,6 +18,8 @@ struct SystemInfo {
     std::string pm;  // pacman | apt | dnf
     bool flatpak = false, snap = false, aur = false, brew = false, gnome = false, online = true;
     bool autoUpdate = true;
+    std::string aurSource = "vaur";  // vaur (AI-verified AUR, default) | aur (classic)
+    bool aurNotice = false;           // show the one-time 'AppInstall now uses VAUR' message
     std::vector<std::string> priority;
 };
 

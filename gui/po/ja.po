@@ -1061,3 +1061,51 @@ msgstr "システムを更新しています…"
 
 #~ msgid "Size"
 #~ msgstr "サイズ"
+
+#: details_page.cpp operations.cpp
+msgid "{name} was installed successfully."
+msgstr "{name} が正常にインストールされました。"
+
+#: dialogs.cpp main.cpp
+msgid "AUR source"
+msgstr "AURのソース"
+
+#: dialogs.cpp main.cpp
+msgid "AUR source…"
+msgstr "AURのソース…"
+
+#: dialogs.cpp main.cpp
+msgid "Choose where AppInstall gets Arch User Repository packages."
+msgstr "AppInstall が Arch User Repository のパッケージを取得する場所を選びます。"
+
+#: dialogs.cpp main.cpp
+msgid "Use VAUR"
+msgstr "VAUR を使う"
+
+#: dialogs.cpp main.cpp
+msgid "The AUR with every package reviewed by AI. Turn it off to use the classic AUR."
+msgstr "すべてのパッケージを AI が審査した AUR。オフにすると従来の AUR を使います。"
+
+#: dialogs.cpp main.cpp
+msgid "AI review lowers the risk but does not guarantee a package is safe. Always read the PKGBUILD before installing."
+msgstr "AI の審査はリスクを減らしますが、安全を保証するものではありません。インストール前に必ず PKGBUILD を確認してください。"
+
+#: dialogs.cpp main.cpp
+msgid "About VAUR"
+msgstr "VAUR について"
+
+#: dialogs.cpp main.cpp
+msgid "AppInstall now uses VAUR"
+msgstr "AppInstall は VAUR を使うようになりました"
+
+#: dialogs.cpp main.cpp
+msgid "From this update, AppInstall gets AUR packages from VAUR instead of the classic AUR. VAUR is the AUR with every package reviewed by AI before it is published."
+msgstr "このアップデートから、AppInstall は従来の AUR ではなく VAUR から AUR パッケージを取得します。VAUR は、公開前にすべてのパッケージを AI が審査する AUR です。"
+
+#: dialogs.cpp main.cpp
+msgid "You can switch back to the classic AUR at any time from the menu (…) › AUR source."
+msgstr "メニュー (…) › AURのソース から、いつでも従来の AUR に戻せます。"
+
+#: dialogs.cpp main.cpp
+msgid "Use the classic AUR"
+msgstr "従来の AUR を使う"

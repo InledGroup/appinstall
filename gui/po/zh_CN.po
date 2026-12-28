@@ -1061,3 +1061,51 @@ msgstr "正在更新系统…"
 
 #~ msgid "Size"
 #~ msgstr "大小"
+
+#: details_page.cpp operations.cpp
+msgid "{name} was installed successfully."
+msgstr "{name} 已成功安装。"
+
+#: dialogs.cpp main.cpp
+msgid "AUR source"
+msgstr "AUR 来源"
+
+#: dialogs.cpp main.cpp
+msgid "AUR source…"
+msgstr "AUR 来源…"
+
+#: dialogs.cpp main.cpp
+msgid "Choose where AppInstall gets Arch User Repository packages."
+msgstr "选择 AppInstall 从哪里获取 Arch User Repository 软件包。"
+
+#: dialogs.cpp main.cpp
+msgid "Use VAUR"
+msgstr "使用 VAUR"
+
+#: dialogs.cpp main.cpp
+msgid "The AUR with every package reviewed by AI. Turn it off to use the classic AUR."
+msgstr "所有软件包均经 AI 审查的 AUR。关闭后将使用经典 AUR。"
+
+#: dialogs.cpp main.cpp
+msgid "AI review lowers the risk but does not guarantee a package is safe. Always read the PKGBUILD before installing."
+msgstr "AI 审查可降低风险，但不能保证软件包安全。安装前请务必阅读 PKGBUILD。"
+
+#: dialogs.cpp main.cpp
+msgid "About VAUR"
+msgstr "关于 VAUR"
+
+#: dialogs.cpp main.cpp
+msgid "AppInstall now uses VAUR"
+msgstr "AppInstall 现在使用 VAUR"
+
+#: dialogs.cpp main.cpp
+msgid "From this update, AppInstall gets AUR packages from VAUR instead of the classic AUR. VAUR is the AUR with every package reviewed by AI before it is published."
+msgstr "从此次更新起，AppInstall 将从 VAUR 而不是经典 AUR 获取 AUR 软件包。VAUR 是在发布前由 AI 审查每个软件包的 AUR。"
+
+#: dialogs.cpp main.cpp
+msgid "You can switch back to the classic AUR at any time from the menu (…) › AUR source."
+msgstr "你可以随时通过菜单 (…) › AUR 来源 切换回经典 AUR。"
+
+#: dialogs.cpp main.cpp
+msgid "Use the classic AUR"
+msgstr "使用经典 AUR"

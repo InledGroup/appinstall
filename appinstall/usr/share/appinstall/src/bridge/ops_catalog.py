@@ -15,6 +15,7 @@ from src.application.uninstall_service import UninstallService
 from src.infrastructure.adapters.factory import get_package_manager
 from src.utils.constants import CURRENT_VERSION
 from src.utils import system as sysutil
+from src.utils import aur_source
 
 _services = {}
 
@@ -76,8 +77,24 @@ def op_init(ctx, args):
         "gnome": bool(sysutil.is_gnome_desktop()),
         "priority": sv["search"].priority_order,
         "auto_update": auto_update_enabled(),
+        "aur_source": aur_source.get_source(),
+        "aur_notice": bool(sv["search"].aur_adapter.is_available()) and aur_source.notice_pending(),
         "online": bool(sysutil.has_internet(2.0)),
     }
+
+
+@op("aur_source.set")
+def op_aur_source_set(ctx, args):
+    """Switch between VAUR (AI-verified AUR) and the classic AUR."""
+    aur_source.set_source(args.get("source", ""))
+    _search_cache.clear()  # results from the other source must not be served from the cache
+    return {"aur_source": aur_source.get_source()}
+
+
+@op("aur_notice.seen")
+def op_aur_notice_seen(ctx, args):
+    aur_source.mark_notice_seen()
+    return {}
 
 
 _search_cache = {}  # query -> (time, results); repeated searches answer at once

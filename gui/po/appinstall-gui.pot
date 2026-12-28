@@ -1056,3 +1056,51 @@ msgstr ""
 #: updates_page.cpp:126
 msgid "Updating the system…"
 msgstr ""
+
+#: details_page.cpp operations.cpp
+msgid "{name} was installed successfully."
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "AUR source"
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "AUR source…"
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "Choose where AppInstall gets Arch User Repository packages."
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "Use VAUR"
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "The AUR with every package reviewed by AI. Turn it off to use the classic AUR."
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "AI review lowers the risk but does not guarantee a package is safe. Always read the PKGBUILD before installing."
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "About VAUR"
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "AppInstall now uses VAUR"
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "From this update, AppInstall gets AUR packages from VAUR instead of the classic AUR. VAUR is the AUR with every package reviewed by AI before it is published."
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "You can switch back to the classic AUR at any time from the menu (…) › AUR source."
+msgstr ""
+
+#: dialogs.cpp main.cpp
+msgid "Use the classic AUR"
+msgstr ""

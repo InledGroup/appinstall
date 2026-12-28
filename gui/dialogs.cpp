@@ -154,6 +154,45 @@ void showPriorityDialog(Context& ctx) {
                            *list, Spacer(), HStack({Spacer(), cancel, save}).spacing(8)}).spacing(12).padding(18));
 }
 
+// ---- AUR source (VAUR / classic AUR) ----------------------------------------------------------------------------
+
+namespace {
+void setAurSource(Context* c, bool vaur) {
+    c->info.aurSource = vaur ? "vaur" : "aur";
+    c->backend->call("aur_source.set", Obj().s("source", c->info.aurSource).str(), [](bool, const Json&, const std::string&) {});
+}
+}  // namespace
+
+void showAurSourceDialog(Context& ctx) {
+    Context* c = &ctx;
+    auto& win = openWindow(ctx, uikit::i18n::tr("AUR source"), 460, 360);
+    Window* w = &win;
+    auto toggle = Toggle("", ctx.info.aurSource != "aur").onChange([c](bool on) { setAurSource(c, on); });
+    auto about = Button(Icon::ArrowUpRight, "About VAUR").onClick([c] { c->openUrl("https://vaur.butterfly.so"); });
+    auto close = Button("Close").onClick([w] { w->close(); });
+    win.setContent(VStack({Label("AUR source").font(TextStyle::Title3).weight(FontWeight::Semibold),
+                           Label("Choose where AppInstall gets Arch User Repository packages.").secondary(),
+                           ui::section("", {FormRow("Use VAUR", toggle, uikit::i18n::tr("The AUR with every package reviewed by AI. Turn it off to use the classic AUR."))}),
+                           Label("AI review lowers the risk but does not guarantee a package is safe. Always read the PKGBUILD before installing.")
+                               .secondary().font(TextStyle::Caption).lineLimit(4),
+                           HStack({about}), Spacer(), HStack({Spacer(), close})}).spacing(12).padding(18));
+}
+
+void showVaurNoticeDialog(Context& ctx) {
+    Context* c = &ctx;
+    c->backend->call("aur_notice.seen", "{}", [](bool, const Json&, const std::string&) {});
+    c->info.aurNotice = false;
+    auto& win = openWindow(ctx, uikit::i18n::tr("AppInstall now uses VAUR"), 460, 330);
+    Window* w = &win;
+    auto ok = Button("OK").style(ButtonStyle::Prominent).onClick([w] { w->close(); });
+    auto classic = Button("Use the classic AUR").onClick([c, w] { setAurSource(c, false); w->close(); });
+    win.setContent(VStack({Label("AppInstall now uses VAUR").font(TextStyle::Title3).weight(FontWeight::Semibold),
+                           Label("From this update, AppInstall gets AUR packages from VAUR instead of the classic AUR. VAUR is the AUR with every package reviewed by AI before it is published.")
+                               .secondary().lineLimit(6),
+                           Label("You can switch back to the classic AUR at any time from the menu (…) › AUR source.").secondary().lineLimit(4),
+                           Spacer(), HStack({Spacer(), classic, ok}).spacing(8)}).spacing(12).padding(20));
+}
+
 // ---- About -------------------------------------------------------------------------------------------------
 
 void showAboutDialog(Context& ctx) {

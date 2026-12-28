@@ -1061,3 +1061,51 @@ msgstr "A atualizar o sistema…"
 
 #~ msgid "Size"
 #~ msgstr "Tamanho"
+
+#: details_page.cpp operations.cpp
+msgid "{name} was installed successfully."
+msgstr "{name} foi instalado com sucesso."
+
+#: dialogs.cpp main.cpp
+msgid "AUR source"
+msgstr "Fonte do AUR"
+
+#: dialogs.cpp main.cpp
+msgid "AUR source…"
+msgstr "Fonte do AUR…"
+
+#: dialogs.cpp main.cpp
+msgid "Choose where AppInstall gets Arch User Repository packages."
+msgstr "Escolha de onde o AppInstall obtém os pacotes do Arch User Repository."
+
+#: dialogs.cpp main.cpp
+msgid "Use VAUR"
+msgstr "Usar VAUR"
+
+#: dialogs.cpp main.cpp
+msgid "The AUR with every package reviewed by AI. Turn it off to use the classic AUR."
+msgstr "O AUR com todos os pacotes revistos por IA. Desative para usar o AUR clássico."
+
+#: dialogs.cpp main.cpp
+msgid "AI review lowers the risk but does not guarantee a package is safe. Always read the PKGBUILD before installing."
+msgstr "A revisão por IA reduz o risco, mas não garante que um pacote seja seguro. Leia sempre o PKGBUILD antes de instalar."
+
+#: dialogs.cpp main.cpp
+msgid "About VAUR"
+msgstr "Sobre o VAUR"
+
+#: dialogs.cpp main.cpp
+msgid "AppInstall now uses VAUR"
+msgstr "O AppInstall agora usa o VAUR"
+
+#: dialogs.cpp main.cpp
+msgid "From this update, AppInstall gets AUR packages from VAUR instead of the classic AUR. VAUR is the AUR with every package reviewed by AI before it is published."
+msgstr "A partir desta atualização, o AppInstall obtém os pacotes do AUR a partir do VAUR em vez do AUR clássico. O VAUR é o AUR com todos os pacotes revistos por IA antes de serem publicados."
+
+#: dialogs.cpp main.cpp
+msgid "You can switch back to the classic AUR at any time from the menu (…) › AUR source."
+msgstr "Pode voltar ao AUR clássico a qualquer momento no menu (…) › Fonte do AUR."
+
+#: dialogs.cpp main.cpp
+msgid "Use the classic AUR"
+msgstr "Usar o AUR clássico"

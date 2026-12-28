@@ -5,10 +5,16 @@ import tempfile
 import requests
 from typing import List, Dict
 from src.domain.ports import PackageManager
+from src.utils import aur_source
 
 class AurAdapter(PackageManager):
     def __init__(self):
         self._meta_cache = {}
+
+    @staticmethod
+    def _reviewed(pkg) -> bool:
+        """VAUR lists the AI models that reviewed a package; the classic AUR has no such review."""
+        return aur_source.is_vaur() and bool(pkg.get('ReviewedBy'))
 
     def is_available(self) -> bool:
         """Comprueba si el sistema es Arch Linux y tiene pacman."""
@@ -21,7 +27,7 @@ class AurAdapter(PackageManager):
         results = []
         try:
             # Consultar la API RPC v5 de AUR
-            url = f"https://aur.archlinux.org/rpc/v5/search/{query}"
+            url = aur_source.rpc_url("search", query)
             r = requests.get(url, timeout=5)
             if r.status_code == 200:
                 data = r.json()
@@ -37,7 +43,7 @@ class AurAdapter(PackageManager):
                     # Guardar en caché para detalles rápidos
                     self._meta_cache[name] = {
                         'developer': pkg.get('Maintainer', ''),
-                        'verified': False,
+                        'verified': self._reviewed(pkg),
                         'version': version,
                         'description': desc
                     }
@@ -69,7 +75,7 @@ class AurAdapter(PackageManager):
         """Obtiene el contenido del PKGBUILD de un paquete del AUR."""
         # 1. Intentar descargar el PKGBUILD directamente desde el git del AUR
         try:
-            url = f"https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h={package}"
+            url = aur_source.pkgbuild_url(package)
             r = requests.get(url, timeout=10)
             if r.status_code == 200 and r.text.strip():
                 return r.text
@@ -80,7 +86,7 @@ class AurAdapter(PackageManager):
         tmp_dir = tempfile.mkdtemp(prefix=f"appinstall_pkgbuild_")
         try:
             subprocess.run(
-                ['git', 'clone', '--depth', '1', f'https://aur.archlinux.org/{package}.git', tmp_dir],
+                ['git', 'clone', *aur_source.clone_depth_args(), aur_source.git_url(package), tmp_dir],
                 check=True, timeout=60, capture_output=True
             )
             pkgbuild_path = os.path.join(tmp_dir, 'PKGBUILD')
@@ -106,7 +112,7 @@ class AurAdapter(PackageManager):
         script = f"""\
 if ! command -v git >/dev/null 2>&1; then ${{APPINSTALL_SUDO:-sudo}} pacman -S --needed --noconfirm git; fi && \\
 rm -rf "{temp_dir}" && \\
-git clone --depth 1 https://aur.archlinux.org/{package}.git "{temp_dir}" && \\
+git clone {" ".join(aur_source.clone_depth_args())} {aur_source.git_url(package)} "{temp_dir}" && \\
 cd "{temp_dir}" && \\
 if ! pacman -Qi base-devel >/dev/null 2>&1; then ${{APPINSTALL_SUDO:-sudo}} pacman -S --needed --noconfirm base-devel; fi && \\
 if ! makepkg -s --noconfirm --needed; then
@@ -160,7 +166,7 @@ exit "$rc"
         info = {
             'name': package_name,
             'version': 'N/A',
-            'description': 'Paquete del Arch User Repository (AUR).',
+            'description': 'Paquete del Arch User Repository (VAUR, verificado por IA).' if aur_source.is_vaur() else 'Paquete del Arch User Repository (AUR).',
             'size': 'N/A',
             'icon': 'system-software-install-symbolic',
             'source': 'aur',
@@ -176,7 +182,7 @@ exit "$rc"
             info['verified'] = cached.get('verified', False)
         
         try:
-            url = f"https://aur.archlinux.org/rpc/v5/info/{package_name}"
+            url = aur_source.rpc_url("info", package_name)
             r = requests.get(url, timeout=5)
             if r.status_code == 200:
                 data = r.json()
@@ -187,7 +193,7 @@ exit "$rc"
                     info['version'] = pkg.get('Version', 'N/A')
                     info['description'] = pkg.get('Description', '')
                     info['developer'] = pkg.get('Maintainer', '')
-                    info['verified'] = False
+                    info['verified'] = self._reviewed(pkg)
                     
                     licenses = pkg.get('License', [])
                     if licenses:

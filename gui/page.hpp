@@ -33,6 +33,8 @@ void showPwaDialog(Context& ctx, const std::string& initialUrl = {});
 void showAppImageDialog(Context& ctx, const std::string& path, std::function<void()> afterInstall = {});
 void showPriorityDialog(Context& ctx);
 void showAboutDialog(Context& ctx);
+void showAurSourceDialog(Context& ctx);
+void showVaurNoticeDialog(Context& ctx);
 void showSourcesDialog(Context& ctx, std::function<void()> changed);
 void showPkgbuildDialog(Context& ctx, const std::string& name, const std::string& pkgbuild, std::function<void()> install);
 void showUpdateDialog(Context& ctx, bool newer, const std::string& latest, const std::string& url, bool error);

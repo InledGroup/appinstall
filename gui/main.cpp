@@ -35,7 +35,7 @@ Launch parseArgs(int argc, char** argv) {
         else if (a == "--search") l.search = next();
         else if (a == "--open") l.open = next();
         else if (a == "--file") l.file = next();
-        else if (a == "--dialog") l.dialog = next();    // pwa | appimage:<path> | priority | about | sources | pkgbuild
+        else if (a == "--dialog") l.dialog = next();    // pwa | appimage:<path> | priority | about | aur-source | vaur-notice | sources | pkgbuild
         else if (a == "--install") l.install = next();  // open the package and start installing it
         else if (!a.empty() && a[0] != '-') {
             if (std::filesystem::exists(a)) l.file = std::filesystem::absolute(a).string();
@@ -128,6 +128,9 @@ int main(int argc, char** argv) {
             ctx.info.gnome = d["gnome"].boolean();
             ctx.info.online = d["online"].boolean(true);
             ctx.info.autoUpdate = d["auto_update"].boolean(true);
+            ctx.info.aurSource = d["aur_source"].str();
+            if (ctx.info.aurSource.empty()) ctx.info.aurSource = "vaur";
+            ctx.info.aurNotice = d["aur_notice"].boolean();
             for (const auto& p : d["priority"].array()) ctx.info.priority.push_back(p.str());
         } else {
             window.setContent(VStack({Spacer(), ui::unavailable(Icon::Info, uikit::i18n::tr("AppInstall could not start"),
@@ -177,16 +180,18 @@ int main(int argc, char** argv) {
                     fn();
                 });
             };
-            auto pop = Popover(VStack({item(Icon::Sparkles, "Search priority…", [&ctx] { ai::showPriorityDialog(ctx); }),
-                                       item(Icon::ArrowDownCircle, "Check for AppInstall updates", [&ctx] {
-                                           ctx.backend->call("version.check", "{}", [&ctx](bool ok, const ai::Json& d, const std::string&) {
-                                               ai::showUpdateDialog(ctx, ok && d["newer"].boolean(), d["latest"].str(), d["url"].str(), !ok || d["error"].boolean());
-                                           });
-                                       }),
-                                       item(Icon::Globe, "Create PWA…", [&ctx] { ai::showPwaDialog(ctx); }),
-                                       item(Icon::Info, "Report an issue", [&ctx] { ctx.openUrl("https://github.com/InledGroup/appinstall/issues"); }),
-                                       item(Icon::Info, "About AppInstall", [&ctx] { ai::showAboutDialog(ctx); })})
-                               .spacing(0).width(250));
+            std::vector<Element> rows;
+            rows.push_back(item(Icon::Sparkles, "Search priority…", [&ctx] { ai::showPriorityDialog(ctx); }));
+            if (ctx.info.aur) rows.push_back(item(Icon::Shield, "AUR source…", [&ctx] { ai::showAurSourceDialog(ctx); }));
+            rows.push_back(item(Icon::ArrowDownCircle, "Check for AppInstall updates", [&ctx] {
+                ctx.backend->call("version.check", "{}", [&ctx](bool ok, const ai::Json& d, const std::string&) {
+                    ai::showUpdateDialog(ctx, ok && d["newer"].boolean(), d["latest"].str(), d["url"].str(), !ok || d["error"].boolean());
+                });
+            }));
+            rows.push_back(item(Icon::Globe, "Create PWA…", [&ctx] { ai::showPwaDialog(ctx); }));
+            rows.push_back(item(Icon::Info, "Report an issue", [&ctx] { ctx.openUrl("https://github.com/InledGroup/appinstall/issues"); }));
+            rows.push_back(item(Icon::Info, "About AppInstall", [&ctx] { ai::showAboutDialog(ctx); }));
+            auto pop = Popover(VStack(rows).spacing(0).width(250));
             *weak = pop.node();
             pop.show(menuAnchor);
         });
@@ -210,6 +215,7 @@ int main(int argc, char** argv) {
 
         const std::string start = pages.count(launch.page) ? launch.page : "store";
         show(start);
+        if (ctx.info.aur && ctx.info.aurNotice && launch.dialog.empty()) app.post([&ctx] { ai::showVaurNoticeDialog(ctx); });
         if (!launch.search.empty()) {
             show("store");
             std::static_pointer_cast<ai::StorePage>(pages["store"])->search(launch.search);
@@ -227,6 +233,8 @@ int main(int argc, char** argv) {
         else if (launch.dialog.rfind("appimage:", 0) == 0) ai::showAppImageDialog(ctx, launch.dialog.substr(9));
         else if (launch.dialog == "priority") ai::showPriorityDialog(ctx);
         else if (launch.dialog == "about") ai::showAboutDialog(ctx);
+        else if (launch.dialog == "aur-source") ai::showAurSourceDialog(ctx);
+        else if (launch.dialog == "vaur-notice") ai::showVaurNoticeDialog(ctx);
         else if (launch.dialog == "sources") ai::showSourcesDialog(ctx, [] {});
         else if (launch.dialog == "pkgbuild") ai::showPkgbuildDialog(ctx, "demo", "pkgname=demo\npkgver=1.0\nbuild() {\n  make\n}\n", [] {});
         else if (launch.dialog == "update") ai::showUpdateDialog(ctx, true, "22.28", "https://github.com/InledGroup/appinstall/releases", false);
