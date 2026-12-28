@@ -71,6 +71,7 @@ void showPwaDialog(Context& ctx, const std::string& initialUrl) {
         OperationSpec s;
         s.title = uikit::i18n::message("Creating PWA {name}…", {{"name", name->text()}});
         s.op = "install.pwa";
+        s.doneText = uikit::i18n::message("{name} was installed successfully.", {{"name", name->text()}});
         std::string u = ui::trim(url->text());
         if (u.rfind("http", 0) != 0) u = "https://" + u;
         s.args = Obj().s("name", ui::trim(name->text())).s("url", u).s("icon", *iconPath).str();
@@ -110,6 +111,7 @@ void showAppImageDialog(Context& ctx, const std::string& path, std::function<voi
         OperationSpec s;
         s.title = uikit::i18n::message("Installing {name}…", {{"name", n}});
         s.op = "install.appimage";
+        s.doneText = uikit::i18n::message("{name} was installed successfully.", {{"name", n}});
         s.args = Obj().s("path", path).s("name", n).s("icon", *iconPath).str();
         s.onFinish = [c, after](bool ok, const Json&) { if (ok) { c->requestInstalledRefresh(); if (after) after(); } };
         c->ops->start(std::move(s));

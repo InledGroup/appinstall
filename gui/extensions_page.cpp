@@ -136,6 +136,7 @@ private:
         OperationSpec s;
         s.title = uikit::i18n::message("Installing {name}…", {{"name", name}});
         s.op = "install";
+        s.doneText = uikit::i18n::message("{name} was installed successfully.", {{"name", name}});
         s.args = Obj().s("identifier", "gnome-ext:" + uuid).str();
         s.onFinish = [this](bool ok, const Json&) { if (ok) browse(m_ego.query); };
         c.ops->start(std::move(s));

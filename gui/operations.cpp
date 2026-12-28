@@ -91,6 +91,7 @@ void Operations::finish(Op& op, bool ok, const Json& data, const std::string& er
         if (!blocked.empty()) message = blocked;
         showFailure(op.spec.title, message, log, data["can_terminal"].boolean());
     }
+    if (ok && !cancelled && !op.spec.doneText.empty()) notifyDesktop(uikit::i18n::tr("AppInstall"), op.spec.doneText);
     if (op.spec.onFinish) op.spec.onFinish(ok && !cancelled, data);
     Op* p = &op;
     remove(p);

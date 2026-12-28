@@ -226,6 +226,7 @@ int main(int argc, char** argv) {
             ai::OperationSpec s;
             s.title = i18n::message("Installing {name}…", {{"name", launch.install}});
             s.op = "install";
+            s.doneText = i18n::message("{name} was installed successfully.", {{"name", launch.install}});
             s.args = ai::Obj().s("identifier", launch.install).str();
             ops.start(std::move(s));
         }

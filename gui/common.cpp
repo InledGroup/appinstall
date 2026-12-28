@@ -3,11 +3,44 @@
 #include <uikit/app_icons.hpp>
 
 #include <cstdlib>
+#include <fcntl.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #include "jsonw.hpp"
 
 using namespace uikit;
 
 namespace ai {
+
+namespace {
+// GVariant text form of a string ('...' with \ and ' escaped), so any package name is passed safely.
+std::string gvString(const std::string& s) {
+    std::string o = "'";
+    for (char ch : s) {
+        if (ch == '\\' || ch == '\'') o += '\\';
+        o += (ch == '\n') ? ' ' : ch;
+    }
+    return o + "'";
+}
+}  // namespace
+
+void notifyDesktop(const std::string& summary, const std::string& body) {
+    const pid_t child = fork();
+    if (child < 0) return;
+    if (child == 0) {
+        if (fork() != 0) _exit(0);  // detach: no zombie, the UI never waits for the notification daemon
+        const int dn = open("/dev/null", O_RDWR);
+        if (dn >= 0) { dup2(dn, 0); dup2(dn, 1); dup2(dn, 2); }
+        const std::string s = gvString(summary), b = gvString(body);
+        execlp("gdbus", "gdbus", "call", "--session", "--dest", "org.freedesktop.Notifications", "--object-path",
+               "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify", "'AppInstall'", "0",
+               "'es.inled.AppInstall'", s.c_str(), b.c_str(), "[]", "{}", "6000", static_cast<char*>(nullptr));
+        execlp("notify-send", "notify-send", "-a", "AppInstall", "-i", "es.inled.AppInstall", summary.c_str(), body.c_str(),
+               static_cast<char*>(nullptr));
+        _exit(127);
+    }
+    waitpid(child, nullptr, 0);
+}
 
 std::string sourceBucket(const std::string& s) {
     if (s == "pacman" || s == "apt" || s == "dnf" || s == "system" || s == "official") return "system";

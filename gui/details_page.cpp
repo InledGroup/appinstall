@@ -391,6 +391,7 @@ private:
         OperationSpec s;
         s.title = uikit::i18n::message("Installing {name}…", {{"name", m_name}});
         s.op = "install";
+        s.doneText = uikit::i18n::message("{name} was installed successfully.", {{"name", m_name}});
         s.args = Obj().s("identifier", m_id).str();
         auto weak = std::weak_ptr<bool>(m_alive);
         s.onFinish = [this, weak](bool ok, const Json&) {
@@ -434,8 +435,12 @@ private:
     void markInstalled(bool installed) {
         m_installed = installed;
         const bool removable = installed && !m_local;
-        actionBtn.setTitle(removable ? uikit::i18n::tr("Uninstall") : m_local ? uikit::i18n::tr("Install") : uikit::i18n::tr("Get"));
-        actionBtn.style(removable ? ButtonStyle::Destructive : ButtonStyle::Prominent);
+        // A package file that has just been installed shows "Installed" (it is not offered for removal here).
+        const bool localDone = installed && m_local;
+        actionBtn.setTitle(localDone ? uikit::i18n::tr("Installed")
+                                     : removable ? uikit::i18n::tr("Uninstall") : m_local ? uikit::i18n::tr("Install") : uikit::i18n::tr("Get"));
+        actionBtn.style(localDone ? ButtonStyle::Default : removable ? ButtonStyle::Destructive : ButtonStyle::Prominent);
+        actionBtn.setDisabled(localDone);
     }
 
     Context& c;

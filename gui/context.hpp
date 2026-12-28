@@ -57,6 +57,8 @@ struct Context {
 
 /// Source badge text and colour (pulsar, flatpak…).
 std::string sourceLabel(const std::string& source);
+/// Desktop notification (org.freedesktop.Notifications) without blocking the UI; silent if no daemon runs.
+void notifyDesktop(const std::string& summary, const std::string& body);
 uikit::Color sourceColor(const std::string& source);
 
 }  // namespace ai
